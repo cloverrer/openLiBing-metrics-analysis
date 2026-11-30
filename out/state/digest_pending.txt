@@ -1,0 +1,116 @@
+# ===== 待 AI 根因分析 · 纯文本取证包 =====
+# 分析只做两件事：① 定位（哪一行原文是失败点，写进 cites）② 定性（分类 + 根因 + 建议）。
+# 结论写成纯文本块（比 JSON 省 token，不用转义换行），交给 write_analysis.py 写回：
+#
+#   === 组件|流水线#构建号
+#   分类: 十选一（见下）
+#   简述: 40 字以内「是什么坏了」
+#   错误: 最能说明问题的那行报错原文（必须能在「引用」那一行里找到）
+#   根因: 自由多行文本：在哪失败 → 为什么 → 所以谁去修
+#   建议: 动手做什么 + 空行 + 验证方式：复跑什么、通过标准是什么
+#   引用: job_logs/x.log:L902, job_logs/x.log:L910
+#
+#   python tools/write_analysis.py --file out/state/analysis_result.txt --dry-run
+#   python tools/write_analysis.py --file out/state/analysis_result.txt
+#   分类白名单：代码编译错误 / 单元测试失败 / 依赖/环境缺失 / 网络/下载失败 / 资源不足 /
+#               超时 / 权限问题 / 配置/参数错误 / 基础设施/平台 / 无法判定
+# ===========================================
+
+# 归档范围: 最近归档日 2026-11-27   analysis.status=pending 的记录: 5 条（本次打印 5 条）
+────────────────────────────────────────────────────────────────────────────────────────────────────
+[1/5] Ascend-CANN|Mindformers#3
+  组件/流水线: Ascend-CANN / Mindformers（Nightly-CI-Version-pipeline_Mindformers）
+  构建/状态  : #3 FAILED · 失败任务类型=其他任务 · 归属日 2026-11-27
+  起止时间   : 2026-11-27T07:00:59 → 2026-11-27T08:28:55
+  影响维度   : va（当日指标 版本可用度 0% / 构建成功率 100%，track=va）
+  计数       : {"tasks": 0, "testTasks": 0, "logTasks": 0, "buildTasks": 0, "cases": 0, "errorMessages": 0, "evidenceFiles": 0}
+  规则分类   : job_failure（仅供参考，页面分类列读你写的 issueType）
+  证据原文   : 本记录没有可读的证据文件（按记录里的任务清单与错误信息定性）
+  记录位置   : archive/2026/2026-11/2026-11-27/Ascend-CANN/Mindformers/pipeline.json records[0]
+────────────────────────────────────────────────────────────────────────────────────────────────────
+[2/5] MindStudio|Mindformers#3
+  组件/流水线: MindStudio / Mindformers（Nightly-CI-Version-pipeline_Mindformers）
+  构建/状态  : #3 FAILED · 失败任务类型=其他任务 · 归属日 2026-11-27
+  起止时间   : 2026-11-27T07:00:59 → 2026-11-27T08:28:55
+  影响维度   : va（当日指标 版本可用度 0% / 构建成功率 100%，track=va）
+  计数       : {"tasks": 0, "testTasks": 0, "logTasks": 0, "buildTasks": 0, "cases": 0, "errorMessages": 0, "evidenceFiles": 0}
+  规则分类   : job_failure（仅供参考，页面分类列读你写的 issueType）
+  证据原文   : 本记录没有可读的证据文件（按记录里的任务清单与错误信息定性）
+  记录位置   : archive/2026/2026-11/2026-11-27/MindStudio/Mindformers/pipeline.json records[0]
+────────────────────────────────────────────────────────────────────────────────────────────────────
+[3/5] openGauss|autobuild-opengauss-openeuler-x86#1882
+  组件/流水线: openGauss / autobuild-opengauss-openeuler-x86（openEuler 20.03 x86）
+  构建/状态  : #1882 FAILED · 失败任务类型=版本构建任务 · 归属日 2026-11-27
+  起止时间   : 2026-11-27T06:04:00 → 2026-11-27T06:04:07
+  影响维度   : bs（当日指标 版本可用度 -- / 构建成功率 0%，track=va）
+  计数       : {"tasks": 1, "testTasks": 0, "logTasks": 1, "buildTasks": 0, "cases": 0, "errorMessages": 2, "evidenceFiles": 1}
+  规则分类   : build_failed（仅供参考，页面分类列读你写的 issueType）
+  失败任务   :
+    [log] autobuild-opengauss-openeuler-x86 → job_logs/openGauss_autobuild-opengauss-openeuler-x86_1882.log（抽取报错行 2 条）
+  报错点（原文见下，可直接写进 cites）:
+    · LOG                job_logs/openGauss_autobuild-opengauss-openeuler-x86_1882.lo…  Build step 'Execute shell' marked build as failure
+    · LOG                job_logs/openGauss_autobuild-opengauss-openeuler-x86_1882.lo…  Finished: FAILURE
+  证据原文（行号即原文行号，可直接写进 cites）:
+    · job_logs/openGauss_autobuild-opengauss-openeuler-x86_1882.log:L14~L21（该文件共 21 行）
+    L14    | Step 1/20 : FROM openeuler/openeuler:20.03-lts
+    L15    | Get "https://registry-1.docker.io/v2/": x509: certificate is valid for *.filecloudonline.com, filecloudonline.com, not registry-1.docker.io
+    L16    | Build step 'Execute shell' marked build as failure
+    L17    | Started calculate disk usage of build
+    L18    | Finished Calculation of disk usage of build in 0 seconds
+    L19    | Started calculate disk usage of workspace
+    L20    | Finished Calculation of disk usage of workspace in 0 seconds
+    L21    | Finished: FAILURE
+  记录位置   : archive/2026/2026-11/2026-11-27/openGauss/autobuild-opengauss-openeuler-x86/pipeline.json records[0]
+────────────────────────────────────────────────────────────────────────────────────────────────────
+[4/5] openGauss|autobuild-opengauss-openeuler2203-x86#1579
+  组件/流水线: openGauss / autobuild-opengauss-openeuler2203-x86（openEuler 22.03 x86）
+  构建/状态  : #1579 FAILED · 失败任务类型=版本构建任务 · 归属日 2026-11-27
+  起止时间   : 2026-11-27T06:04:07 → 2026-11-27T06:04:14
+  影响维度   : bs（当日指标 版本可用度 -- / 构建成功率 0%，track=va）
+  计数       : {"tasks": 1, "testTasks": 0, "logTasks": 1, "buildTasks": 0, "cases": 0, "errorMessages": 2, "evidenceFiles": 1}
+  规则分类   : build_failed（仅供参考，页面分类列读你写的 issueType）
+  失败任务   :
+    [log] autobuild-opengauss-openeuler2203-x86 → job_logs/openGauss_autobuild-opengauss-openeuler2203-x86_1579.log（抽取报错行 2 条）
+  报错点（原文见下，可直接写进 cites）:
+    · LOG                job_logs/openGauss_autobuild-opengauss-openeuler2203-x86_157…  Build step 'Execute shell' marked build as failure
+    · LOG                job_logs/openGauss_autobuild-opengauss-openeuler2203-x86_157…  Finished: FAILURE
+  证据原文（行号即原文行号，可直接写进 cites）:
+    · job_logs/openGauss_autobuild-opengauss-openeuler2203-x86_1579.log:L14~L21（该文件共 21 行）
+    L14    | Step 1/18 : FROM openeuler/openeuler:22.03-lts
+    L15    | Get "https://registry-1.docker.io/v2/": x509: certificate is valid for turn-livekit.prod-cells.factor-labs.com, not registry-1.docker.io
+    L16    | Build step 'Execute shell' marked build as failure
+    L17    | Started calculate disk usage of build
+    L18    | Finished Calculation of disk usage of build in 0 seconds
+    L19    | Started calculate disk usage of workspace
+    L20    | Finished Calculation of disk usage of workspace in 0 seconds
+    L21    | Finished: FAILURE
+  记录位置   : archive/2026/2026-11/2026-11-27/openGauss/autobuild-opengauss-openeuler2203-x86/pipeline.json records[0]
+────────────────────────────────────────────────────────────────────────────────────────────────────
+[5/5] openGauss|autobuild-opengauss-openeuler24.03-arm#774
+  组件/流水线: openGauss / autobuild-opengauss-openeuler24.03-arm（openEuler 24.03 arm）
+  构建/状态  : #774 FAILED · 失败任务类型=版本构建任务 · 归属日 2026-11-27
+  起止时间   : 2026-11-27T00:04:00 → 2026-11-27T00:04:05
+  影响维度   : bs（当日指标 版本可用度 -- / 构建成功率 0%，track=va）
+  计数       : {"tasks": 1, "testTasks": 0, "logTasks": 1, "buildTasks": 0, "cases": 0, "errorMessages": 4, "evidenceFiles": 1}
+  规则分类   : build_failed（仅供参考，页面分类列读你写的 issueType）
+  失败任务   :
+    [log] autobuild-opengauss-openeuler24.03-arm → job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_774.log（抽取报错行 4 条）
+  报错点（原文见下，可直接写进 cites）:
+    · LOG                job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_77…  Get "https://registry-1.docker.io/v2/": tls: failed to verify certificate: x509: certificate is valid for support.objectfirst.com, zenlink.objectfirst…
+    · LOG                job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_77…  build opengauss-build image failed..
+    · LOG                job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_77…  Build step 'Execute shell' marked build as failure
+    · LOG                job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_77…  Finished: FAILURE
+  证据原文（行号即原文行号，可直接写进 cites）:
+    · job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_774.log:L20~L29（该文件共 29 行）
+    L20    | Sending build context to Docker daemon  1.613GB
+    L21    | Step 1/19 : FROM openeuler-24.03-lts:latest
+    L22    | Get "https://registry-1.docker.io/v2/": tls: failed to verify certificate: x509: certificate is valid for support.objectfirst.com, zenlink.objectfirst.com, *.zenlink.objectfirst.com, *.gears.objectfir…
+    L23    | build opengauss-build image failed..
+    L24    | Build step 'Execute shell' marked build as failure
+    L25    | Started calculate disk usage of build
+    L26    | Finished Calculation of disk usage of build in 0 seconds
+    L27    | Started calculate disk usage of workspace
+    L28    | Finished Calculation of disk usage of workspace in 0 seconds
+    L29    | Finished: FAILURE
+  记录位置   : archive/2026/2026-11/2026-11-27/openGauss/autobuild-opengauss-openeuler24.03-arm/pipeline.json records[0]
+────────────────────────────────────────────────────────────────────────────────────────────────────

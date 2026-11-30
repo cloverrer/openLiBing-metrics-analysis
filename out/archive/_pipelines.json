@@ -3,10 +3,10 @@
     "step": "step_1_nightly",
     "title": "流水线身份注册表",
     "criteria": "每个开源组件下 pipelineId -> 唯一短名的持久映射（跨次运行累积、只增不删）：短名同时是归档目录名与页面聚合键的一半，已登记的一律沿用，保证同一条流水线跨日不会换目录 / 换 key",
-    "generatedAt": "2026-11-28 08:29:07",
+    "generatedAt": "2026-11-30 09:03:56",
     "pathBase": "products.<开源组件名>.<pipelineId> = {pipelineName, platform, short, firstSeen, lastSeen}"
   },
-  "generatedAt": "2026-11-28 08:29:07",
+  "generatedAt": "2026-11-30 09:03:56",
   "productCount": 13,
   "pipelineCount": 66,
   "products": {

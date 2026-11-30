@@ -5,7 +5,7 @@
   "source": "第 1~6 步中间产物（out/work/）",
   "criteria": "同一条流水线在同一个归档日的全部内容装进两份文件：每步正文见 steps，逐条执行记录见 records，证据原文见同目录 pipeline.evidence.json 的 files（键=相对本目录的路径，行号 1 起）",
   "dateField": "pipelineRunEndtime",
-  "generatedAt": "2026-11-28 08:29:22",
+  "generatedAt": "2026-11-30 09:04:15",
   "component": "MindStudio",
   "pipeline": "Mindformers",
   "date": "2026-11-27",
@@ -46,7 +46,7 @@
  },
  "source": {
   "workDir": "work",
-  "generatedAt": "2026-11-28 08:29:22",
+  "generatedAt": "2026-11-30 09:04:15",
   "note": "由 steps/step_7_archive.py 从第 1~6 步产物逐层归档"
  },
  "pathBase": "steps[].正文 / records[] 均在本文件；证据正文见同目录 pipeline.evidence.json 的 files；本目录路径见 _day.json 与 _index.json",
@@ -58,7 +58,7 @@
     "source": "openLiBing 夜间统计看板（产品维度指标）",
     "criteria": "默认取「前一个工作日」单日（跳过周末与法定节假日，config.date_range 留空时生效）：取 config.products 指定的开源组件在该日的版本可用度/编译成功率，比率按我们采集到的执行记录重算（归档只存数值，不存黄/绿/红）；本产品下任一指标未达 100%（或版本不可用）的流水线进入待分析集合",
     "dateField": "统计区间（start~end，含端点）",
-    "generatedAt": "2026-11-28 08:29:22",
+    "generatedAt": "2026-11-30 09:04:15",
     "component": "MindStudio",
     "pipeline": "Mindformers",
     "date": "2026-11-27"
@@ -129,7 +129,7 @@
     "source": "openLiBing 流水线 N2 执行列表",
     "criteria": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）；仅保留工作日；VA 轨道=当日无 isVersionAvailable=true 的待查运行，BS 轨道=豁免日补圈的 Build* 失败运行",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:22",
+    "generatedAt": "2026-11-30 09:04:15",
     "component": "MindStudio",
     "pipeline": "Mindformers",
     "date": "2026-11-27"
@@ -220,7 +220,7 @@
     "source": "openLiBing 流水线运行详情（任务列表）",
     "criteria": "仅取状态为失败的任务；UNSELECTED/CANCELED/IGNORED/INIT 跳过；含测试结果的任务走测试取证（第 4 步），其余走日志取证（第 5 步），github 平台运行改走第 5c 步",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:22",
+    "generatedAt": "2026-11-30 09:04:15",
     "component": "MindStudio",
     "pipeline": "Mindformers",
     "date": "2026-11-27"
@@ -248,7 +248,7 @@
     "source": "openLiBing 测试报告页 + 用例日志下载",
     "criteria": "取失败任务的失败用例、错误信息、深度学习命中行，并下载用例日志到 case_logs/",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:22",
+    "generatedAt": "2026-11-30 09:04:15",
     "component": "MindStudio",
     "pipeline": "Mindformers",
     "date": "2026-11-27"
@@ -270,7 +270,7 @@
     "source": "openLiBing 任务日志导出/分页接口",
     "criteria": "对每个失败任务导出整份日志落 job_logs/，并按关键字扫描错误行",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:22",
+    "generatedAt": "2026-11-30 09:04:15",
     "component": "MindStudio",
     "pipeline": "Mindformers",
     "date": "2026-11-27"
@@ -290,7 +290,7 @@
     "source": "openLiBing buildflow 子任务页",
     "criteria": "对 buildflow 任务的失败子任务逐个取真实编译报错与子任务日志",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:22",
+    "generatedAt": "2026-11-30 09:04:15",
     "component": "MindStudio",
     "pipeline": "Mindformers",
     "date": "2026-11-27"
@@ -310,7 +310,7 @@
     "source": "GitHub Actions API（jobs / logs / 测试结果）",
     "criteria": "对 github 平台运行按 job 分流取日志，测试 job 解析测试结果定位到用例",
     "dateField": "run.updated_at（等价于执行结束时间）",
-    "generatedAt": "2026-11-28 08:29:22",
+    "generatedAt": "2026-11-30 09:04:15",
     "component": "MindStudio",
     "pipeline": "Mindformers",
     "date": "2026-11-27"
@@ -330,7 +330,7 @@
     "source": "第 2~5c 步归档产物",
     "criteria": "以「一次执行」为最小单位合并任务、用例、错误信息、证据与构建编号，形成可直接展示与逐条分析的记录",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:22",
+    "generatedAt": "2026-11-30 09:04:15",
     "component": "MindStudio",
     "pipeline": "Mindformers",
     "date": "2026-11-27",
@@ -483,15 +483,15 @@
    "analysis": {
     "status": "done",
     "keyError": null,
-    "issueType": "无法判定",
-    "issueDetail": "运行被判失败，平台未回填失败任务明细",
-    "rootCause": "平台侧在运行收尾阶段判定失败，且未回填任何失败明细。本次运行 07:00:59 启动、08:28:55 结束，持续约 88 分钟后被判 FAILED，服务端只把失败任务类型标记为「其他任务」，接口没有返回任何 job 日志、失败用例或错误信息，证据止于任务类型这一层，无法再往下定位到具体环节。该条与 Ascend-CANN 产品下的同名归档是同一次运行，两条同因，反映的是平台侧记录缺失，而非被测组件缺陷。",
-    "advice": "在 openLiBing 的运行详情里按本次运行查看阶段流水与执行机分配记录，确认失败落在调度、环境拉起还是任务下发环节；平台侧记录补齐或流水线重跑后再复核定性。\n\n验证方式：复跑后要求运行走到最后一个阶段并正常结束、平台不再回填「其他任务」失败类型、当日版本可用度恢复为 100%。",
+    "issueType": "基础设施/平台",
+    "issueDetail": "任务级详情完全缺失，运行在编排阶段被整体判失败",
+    "rootCause": "本次运行从 07:00:59 跑到 08:28:55（约 1 小时 28 分）后被判 FAILED，平台把失败任务类型归为「其他任务」，没有给出具体失败任务，也没有留存任何任务日志、失败用例与报错明细，逐任务查询同样没有返回失败任务列表，证据止于任务类型这一层。从运行时长完整而任务级信息完全空缺这两个特征看，更像运行在任务编排或收尾阶段被平台整体判失败，而不是被测版本里某个编译或用例环节出了具体报错。该运行与 Ascend-CANN 组件下的 Mindformers 同属一次执行，两处计数是同一次失败。",
+    "advice": "在运行平台侧调出这次运行的任务编排与调度记录，确认失败落在哪个环节（是否卡在 runner 调度、容器启动或结果回传），并核对采集接口为何取不到失败任务列表，否则后续同类失败都只能停在任务类型这一层。\n\n验证方式：重跑 Nightly-CI-Version-pipeline_Mindformers，要求能正常返回任务列表与任务日志、运行状态为成功、版本可用度恢复到 100%。",
     "cites": [],
     "possibilities": [],
     "keyErrorCheck": "无 keyError",
-    "updatedAt": "2026-11-28 08:34:15",
-    "firstAnalyzedAt": "2026-11-28 08:34:15",
+    "updatedAt": "2026-11-30 09:09:50",
+    "firstAnalyzedAt": "2026-11-30 09:09:50",
     "revisions": 1,
     "source": "agent"
    }

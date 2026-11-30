@@ -47,7 +47,7 @@
  },
  "source": {
   "step": "tools/collect_community_nightly.py",
-  "generatedAt": "2026-11-28 08:29:34",
+  "generatedAt": "2026-11-30 09:04:35",
   "note": "数据来源: jenkins.opengauss.org/view/AUTO-BUILD 视图的 release 变体 AUTO-BUILD 版本级任务（buildHistory/ajax，每次取最新 25 条并做区间覆盖校验），参考 pr-ci-board 的 version_tasks.json 中 variant=release 的 7 条任务。"
  },
  "steps": {
@@ -58,7 +58,7 @@
     "source": "openLiBing 夜间统计看板（产品维度指标）",
     "criteria": "社区 Nightly 流水线点灯依据（口径参考 pr-ci-board）",
     "dateField": "统计区间（start~end，含端点）",
-    "generatedAt": "2026-11-28 08:29:34",
+    "generatedAt": "2026-11-30 09:04:35",
     "component": "openGauss",
     "pipeline": "autobuild-opengauss-openeuler2203-x86",
     "date": "2026-11-27"
@@ -92,7 +92,7 @@
     "source": "openLiBing 流水线 N2 执行列表",
     "criteria": "当日构建清单（按构建结束时间归属北京自然日）",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:34",
+    "generatedAt": "2026-11-30 09:04:35",
     "component": "openGauss",
     "pipeline": "autobuild-opengauss-openeuler2203-x86",
     "date": "2026-11-27"
@@ -160,7 +160,7 @@
     "source": "openLiBing 任务日志导出/分页接口",
     "criteria": "失败构建控制台日志取证（consoleText 整份内嵌）",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:34",
+    "generatedAt": "2026-11-30 09:04:35",
     "component": "openGauss",
     "pipeline": "autobuild-opengauss-openeuler2203-x86",
     "date": "2026-11-27"
@@ -199,7 +199,7 @@
     "source": "第 2~5c 步归档产物",
     "criteria": "以「一次构建」为最小单位合并记录（社区 Nightly）",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:34",
+    "generatedAt": "2026-11-30 09:04:35",
     "component": "openGauss",
     "pipeline": "autobuild-opengauss-openeuler2203-x86",
     "date": "2026-11-27"
@@ -327,26 +327,16 @@
     "status": "done",
     "keyError": "Get \"https://registry-1.docker.io/v2/\": x509: certificate is valid for turn-livekit.prod-cells.factor-labs.com, not registry-1.docker.io",
     "issueType": "网络/下载失败",
-    "issueDetail": "拉取 Docker Hub 基础镜像时证书域名不匹配",
-    "rootCause": "构建机到 Docker Hub 的出网链路异常，基础镜像拉不下来。流水线用 FROM openeuler/openeuler:22.03-lts 起 docker build，第一步访问 registry-1.docker.io 时返回的证书归属另一个业务域名，与目标域名不匹配，docker 直接中止，镜像没构建出来，整条运行 7 秒内即失败。更像是构建机所在网络的 DNS 解析或出网代理把该域名指到了别的站点，问题在执行环境侧，与 openGauss 代码无关。",
-    "advice": "修正该构建节点的 DNS 与出网代理配置，使 registry-1.docker.io 解析到真实站点并返回与域名一致的证书；更稳妥的是给构建机配置可用的镜像加速器或内网镜像仓库，并预热 openeuler/openeuler:22.03-lts，避免构建时直接依赖公网拉取。同批 openGauss 构建的另外两条是同类出网问题，一次改节点网络配置即可覆盖。",
+    "issueDetail": "拉基础镜像时 HTTPS 证书域名不符，TLS 校验失败",
+    "rootCause": "构建在第一个构建步骤就失败：按 Dockerfile 的 FROM 拉取 openeuler/openeuler:22.03-lts 基础镜像时，向 registry-1.docker.io 发起请求拿到的是属于 turn-livekit.prod-cells.factor-labs.com 的证书，域名与目标仓库对不上，TLS 校验失败，镜像未下载，shell 步骤被判失败，整次构建 7 秒结束。问题在执行机出网访问 registry 的链路上（代理或中间设备返回了错误证书，或域名解析被指向别处），与 openGauss 代码和该 openEuler 版本无关。同批 20.03 x86 与 24.03 arm 两条 autobuild 是同一现象。",
+    "advice": "修执行机的出网链路：把 registry-1.docker.io 的解析与出口代理改成可直连通道，或改用内部镜像仓库 mirror 并在构建参数里指定该 registry，避免继续走过当前返回其他域名证书的中间设备；改完后在同一节点手工 docker pull 一次该基础镜像确认 TLS 校验通过。\n\n验证方式：重跑 openEuler 22.03 x86 的 autobuild 流水线（连同同批 20.03 x86、24.03 arm），要求镜像拉取成功、构建任务退出码为 0、构建成功率回到 100%。",
     "cites": [
-     "job_logs/openGauss_autobuild-opengauss-openeuler2203-x86_1579.log:L14-L15",
-     "验证方式：在同一节点手工",
-     "docker",
-     "pull",
-     "openeuler/openeuler:22.03-lts",
-     "能成功",
-     "再重跑该流水线",
-     "要求镜像构建阶段完成",
-     "运行以",
-     "SUCCESS",
-     "结束。"
+     "job_logs/openGauss_autobuild-opengauss-openeuler2203-x86_1579.log:L15"
     ],
     "possibilities": [],
-    "keyErrorCheck": "命中 job_logs/openGauss_autobuild-opengauss-openeuler2203-x86_1579.log:L14-L15",
-    "updatedAt": "2026-11-28 08:34:15",
-    "firstAnalyzedAt": "2026-11-28 08:34:15",
+    "keyErrorCheck": "命中 job_logs/openGauss_autobuild-opengauss-openeuler2203-x86_1579.log:L15",
+    "updatedAt": "2026-11-30 09:09:50",
+    "firstAnalyzedAt": "2026-11-30 09:09:50",
     "revisions": 1,
     "source": "agent"
    },

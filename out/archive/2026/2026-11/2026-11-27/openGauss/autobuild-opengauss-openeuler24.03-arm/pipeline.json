@@ -47,7 +47,7 @@
  },
  "source": {
   "step": "tools/collect_community_nightly.py",
-  "generatedAt": "2026-11-28 08:29:37",
+  "generatedAt": "2026-11-30 09:04:41",
   "note": "数据来源: jenkins.opengauss.org/view/AUTO-BUILD 视图的 release 变体 AUTO-BUILD 版本级任务（buildHistory/ajax，每次取最新 25 条并做区间覆盖校验），参考 pr-ci-board 的 version_tasks.json 中 variant=release 的 7 条任务。"
  },
  "steps": {
@@ -58,7 +58,7 @@
     "source": "openLiBing 夜间统计看板（产品维度指标）",
     "criteria": "社区 Nightly 流水线点灯依据（口径参考 pr-ci-board）",
     "dateField": "统计区间（start~end，含端点）",
-    "generatedAt": "2026-11-28 08:29:37",
+    "generatedAt": "2026-11-30 09:04:41",
     "component": "openGauss",
     "pipeline": "autobuild-opengauss-openeuler24.03-arm",
     "date": "2026-11-27"
@@ -92,7 +92,7 @@
     "source": "openLiBing 流水线 N2 执行列表",
     "criteria": "当日构建清单（按构建结束时间归属北京自然日）",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:37",
+    "generatedAt": "2026-11-30 09:04:41",
     "component": "openGauss",
     "pipeline": "autobuild-opengauss-openeuler24.03-arm",
     "date": "2026-11-27"
@@ -160,7 +160,7 @@
     "source": "openLiBing 任务日志导出/分页接口",
     "criteria": "失败构建控制台日志取证（consoleText 整份内嵌）",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:37",
+    "generatedAt": "2026-11-30 09:04:41",
     "component": "openGauss",
     "pipeline": "autobuild-opengauss-openeuler24.03-arm",
     "date": "2026-11-27"
@@ -201,7 +201,7 @@
     "source": "第 2~5c 步归档产物",
     "criteria": "以「一次构建」为最小单位合并记录（社区 Nightly）",
     "dateField": "pipelineRunEndtime",
-    "generatedAt": "2026-11-28 08:29:37",
+    "generatedAt": "2026-11-30 09:04:41",
     "component": "openGauss",
     "pipeline": "autobuild-opengauss-openeuler24.03-arm",
     "date": "2026-11-27"
@@ -343,28 +343,18 @@
    "suggestions": [],
    "analysis": {
     "status": "done",
-    "keyError": "Get \"https://registry-1.docker.io/v2/\": tls: failed to verify certificate: x509: certificate is valid for support.objectfirst.com",
+    "keyError": "Get \"https://registry-1.docker.io/v2/\": tls: failed to verify certificate: x509: certificate is valid for support.objectfirst.com, zenlink.objectfirst.com, *.zenlink.objectfirst.com, *.gears.objectfirst.com, gears.objectfirst.com, *.support.objectfirst.com, not registry-1.docker.io",
     "issueType": "网络/下载失败",
-    "issueDetail": "拉取 Docker Hub 基础镜像时证书域名不匹配",
-    "rootCause": "构建机到 Docker Hub 的出网链路异常，基础镜像拉不下来。流水线执行 docker build 时，第一步访问 registry-1.docker.io 返回的证书归属对象存储业务域名，与目标域名不匹配，TLS 校验直接失败并报出镜像构建失败，随后构建步骤被判为失败，整条运行 5 秒内即结束。更像是该 arm 构建机所在网络的 DNS 解析或出网代理把该域名指到了别的站点，问题在执行环境侧，与 openGauss 代码无关。",
-    "advice": "修正该 arm 构建节点的 DNS 与出网代理配置，使 registry-1.docker.io 解析到真实站点并返回与域名一致的证书；更稳妥的是给构建机配置可用的镜像加速器或内网镜像仓库，并预热 openeuler-24.03-lts 基础镜像，避免构建时直接依赖公网拉取。同批 openGauss 构建的另外两条是同类出网问题，一次改节点网络配置即可覆盖。",
+    "issueDetail": "拉基础镜像时 HTTPS 证书域名不符，TLS 校验失败",
+    "rootCause": "构建在第一个构建步骤就失败：按 Dockerfile 的 FROM 拉取 openeuler-24.03-lts:latest 镜像时，向 registry-1.docker.io 的请求返回了属于 *.objectfirst.com 域的证书，证书域名与目标仓库不符，TLS 证书校验直接失败，镜像没有拉下来，脚本随即打印构建镜像失败并判失败，整次构建 5 秒结束。原因在执行机出网访问 registry 的链路：出口被代理或中间设备接管，域名被解析到返回该证书的主机，问题不在 openGauss 代码。同批 20.03 x86、22.03 x86 两条 autobuild 是同一现象。",
+    "advice": "修执行机的出网链路：把 registry-1.docker.io 的解析与出口代理改为可直连通道，或改用内部镜像仓库 mirror 并在构建参数里指定该 registry，不要再经过返回 objectfirst 域证书的中间设备；改完后在同一 arm 节点手工 docker pull 一次该基础镜像确认 TLS 校验通过。\n\n验证方式：重跑 openEuler 24.03 arm 的 autobuild 流水线（连同同批 20.03 x86、22.03 x86），要求基础镜像拉取成功、构建任务退出码为 0、构建成功率回到 100%。",
     "cites": [
-     "job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_774.log:L21-L23",
-     "验证方式：在同一节点手工",
-     "docker",
-     "pull",
-     "openeuler-24.03-lts",
-     "能成功",
-     "再重跑该流水线",
-     "要求镜像构建阶段完成",
-     "运行以",
-     "SUCCESS",
-     "结束。"
+     "job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_774.log:L22"
     ],
     "possibilities": [],
-    "keyErrorCheck": "命中 job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_774.log:L21-L23",
-    "updatedAt": "2026-11-28 08:34:15",
-    "firstAnalyzedAt": "2026-11-28 08:34:15",
+    "keyErrorCheck": "命中 job_logs/openGauss_autobuild-opengauss-openeuler24.03-arm_774.log:L22",
+    "updatedAt": "2026-11-30 09:09:50",
+    "firstAnalyzedAt": "2026-11-30 09:09:50",
     "revisions": 1,
     "source": "agent"
    },
