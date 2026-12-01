@@ -1,0 +1,35 @@
+{
+ "schema": "pipeline-evidence/1",
+ "files": {
+  "job_logs/90_BeiMing_290_Deploy_Test_ubs-virt.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "205d3036bc2789ccc9413dfceff9940a98760e46",
+   "lines": [
+    "[2026/11/30 00:59:37.668 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/11/30 00:59:37.668 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/11/30 00:59:37.762 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  }
+ },
+ "counts": {
+  "files": 1,
+  "bytes": 370,
+  "lines": 3
+ },
+ "_doc": {
+  "step": "step_7_archive",
+  "title": "证据原文（单文件）",
+  "source": "job_logs/ case_logs/ github_logs/ 下的原始文件逐行内嵌",
+  "criteria": "files 的键 = 相对本流水线目录的证据路径（与各步 JSON 里的引用一致）；values.lines 是原文逐行内容（1 起，行号与原文件相同）；bytes/sha1/eol 可无损还原并校验",
+  "date": "2026-11-30",
+  "component": "BeiMing-I",
+  "pipeline": "BeiMing"
+ },
+ "pathBase": "files 的键相对本流水线目录（与 pipeline.json 里 logFile/cites 的写法一致）",
+ "lineBase": 1,
+ "date": "2026-11-30",
+ "component": "BeiMing-I",
+ "pipeline": "BeiMing"
+}
