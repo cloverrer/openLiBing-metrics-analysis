@@ -1,0 +1,46 @@
+{
+ "schema": "pipeline-evidence/1",
+ "files": {
+  "job_logs/92_BeiMing_293_Deploy_Test_ubturbo_smap.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "5b4e0084c264f984a2548e9cea795926e0288ccd",
+   "lines": [
+    "[2026/12/01 13:36:08.766 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/12/01 13:36:08.766 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/12/01 13:36:08.848 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  },
+  "job_logs/93_BeiMing_293_Deploy_Test_ubturbo_smap_memory_fragment.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "15fc1d223c201a775204481799b6fac2c4e0b3f3",
+   "lines": [
+    "[2026/12/01 14:29:09.178 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/12/01 14:29:09.179 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/12/01 14:29:09.271 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  }
+ },
+ "counts": {
+  "files": 2,
+  "bytes": 740,
+  "lines": 6
+ },
+ "_doc": {
+  "step": "step_7_archive",
+  "title": "证据原文（单文件）",
+  "source": "job_logs/ case_logs/ github_logs/ 下的原始文件逐行内嵌",
+  "criteria": "files 的键 = 相对本流水线目录的证据路径（与各步 JSON 里的引用一致）；values.lines 是原文逐行内容（1 起，行号与原文件相同）；bytes/sha1/eol 可无损还原并校验",
+  "date": "2026-12-01",
+  "component": "BeiMing-I",
+  "pipeline": "BeiMing"
+ },
+ "pathBase": "files 的键相对本流水线目录（与 pipeline.json 里 logFile/cites 的写法一致）",
+ "lineBase": 1,
+ "date": "2026-12-01",
+ "component": "BeiMing-I",
+ "pipeline": "BeiMing"
+}

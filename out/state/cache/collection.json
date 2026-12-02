@@ -1,24 +1,24 @@
 {
  "version": 2,
  "lastFetch": {
-  "at": "2026-12-01 09:39:23",
-  "start": "2026-11-30",
-  "end": "2026-11-30",
-  "runsWritten": 5,
-  "runsComplete": 3
+  "at": "2026-12-02 09:21:34",
+  "start": "2026-12-01",
+  "end": "2026-12-01",
+  "runsWritten": 4,
+  "runsComplete": 2
  },
  "runs": {
-  "MindStudio|Mindformers#b72f3b39574f4746bd96006ce2e30bd4": {
+  "MindStudio|Mindformers#6e7e6dc634534e81bdfb7c9b626bc97d": {
    "key": "MindStudio|Mindformers",
-   "rn": 6,
-   "rid": "b72f3b39574f4746bd96006ce2e30bd4",
+   "rn": 7,
+   "rid": "6e7e6dc634534e81bdfb7c9b626bc97d",
    "status": "FAILED",
-   "st": "11-30 07:00",
-   "startISO": "2026-11-30T07:00:17",
-   "endISO": "2026-11-30T08:08:44",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=6841f28235e24fa19107eec6f0c1753a&projectId=300037&pipelineRunId=b72f3b39574f4746bd96006ce2e30bd4",
+   "st": "12-01 07:01",
+   "startISO": "2026-12-01T07:01:07",
+   "endISO": "2026-12-01T08:10:13",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=6841f28235e24fa19107eec6f0c1753a&projectId=300037&pipelineRunId=6e7e6dc634534e81bdfb7c9b626bc97d",
    "detailUrl": null,
-   "collectedAt": "2026-12-01 09:39:23",
+   "collectedAt": "2026-12-02 09:21:34",
    "pipelineMeta": {
     "product": "MindStudio",
     "projectId": 300037,
@@ -36,201 +36,24 @@
     {
      "src": "step3",
      "key": "MindStudio|Mindformers",
-     "rn": 6,
+     "rn": 7,
      "err": "T4 重试 2 次后仍失败"
     }
    ],
    "complete": false,
-   "archiveDir": "archive/2026/2026-11/2026-11-30/MindStudio/Mindformers"
+   "archiveDir": "archive/2026/2026-12/2026-12-01/MindStudio/Mindformers"
   },
-  "MindCluster|ascend-deployer#f12a56b70d0f449d8288573088a7e177": {
-   "key": "MindCluster|ascend-deployer",
-   "rn": 303,
-   "rid": "f12a56b70d0f449d8288573088a7e177",
-   "status": "FAILED",
-   "st": "11-30 02:35",
-   "startISO": "2026-11-30T02:35:46",
-   "endISO": "2026-11-30T22:45:39",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=3bf413db452e4b2d8e26dd521bc9b78b&projectId=300038&pipelineRunId=f12a56b70d0f449d8288573088a7e177",
-   "detailUrl": null,
-   "collectedAt": "2026-12-01 09:39:23",
-   "pipelineMeta": {
-    "product": "MindCluster",
-    "projectId": 300038,
-    "pipelineId": "3bf413db452e4b2d8e26dd521bc9b78b",
-    "pipeline": "ascend-deployer",
-    "pipelineName": "Nightly-CI-Component-pipeline_ascend-deployer",
-    "platform": "codearts"
-   },
-   "tasks": [
-    {
-     "key": "MindCluster|ascend-deployer",
-     "pipeline": "ascend-deployer",
-     "pipelineName": "Nightly-CI-Component-pipeline_ascend-deployer",
-     "projectId": 300038,
-     "pipelineId": "3bf413db452e4b2d8e26dd521bc9b78b",
-     "rid": "f12a56b70d0f449d8288573088a7e177",
-     "rn": 303,
-     "st": "11-30 02:35",
-     "jobId": "d50a7ffd581d45d1ade3e895c1329c80",
-     "jobName": "Test_nightlySmoke_01",
-     "stepIds": [
-      "fadef80c51c744ee8d6e092c543e2369"
-     ],
-     "steps": [
-      {
-       "id": "fadef80c51c744ee8d6e092c543e2369",
-       "name": "Test_nightlySmoke_01",
-       "status": "FAILED",
-       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-       "lastDispatchId": "ffa8c8c458574990815f83b07d5af79b",
-       "jobIdParam": "ec5a96eabf1342d2b03401cfb6ac35ea"
-      }
-     ],
-     "jobErrMsg": "步骤Test_nightlySmoke_01执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-     "jobLastDispatchId": "731c5ee710e24d299df6572ecc0c69f3",
-     "route": "test",
-     "isBuild": false,
-     "buildJobId": "ec5a96eabf1342d2b03401cfb6ac35ea"
-    }
-   ],
-   "testEvidence": [
-    {
-     "route": "test",
-     "key": "MindCluster|ascend-deployer",
-     "pipeline": "ascend-deployer",
-     "pipelineName": "Nightly-CI-Component-pipeline_ascend-deployer",
-     "rn": 303,
-     "st": "11-30 02:35",
-     "projectId": 300038,
-     "pipelineId": "3bf413db452e4b2d8e26dd521bc9b78b",
-     "rid": "f12a56b70d0f449d8288573088a7e177",
-     "jobId": "d50a7ffd581d45d1ade3e895c1329c80",
-     "jobName": "Test_nightlySmoke_01",
-     "stepIds": [
-      "fadef80c51c744ee8d6e092c543e2369"
-     ],
-     "steps": [
-      {
-       "id": "fadef80c51c744ee8d6e092c543e2369",
-       "name": "Test_nightlySmoke_01",
-       "status": "FAILED",
-       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-       "lastDispatchId": "ffa8c8c458574990815f83b07d5af79b",
-       "jobIdParam": "ec5a96eabf1342d2b03401cfb6ac35ea"
-      }
-     ],
-     "jobErrMsg": "步骤Test_nightlySmoke_01执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-     "jobLastDispatchId": "731c5ee710e24d299df6572ecc0c69f3",
-     "code": 200,
-     "summary": {
-      "total": 12,
-      "passed": 9,
-      "failed": 3,
-      "passRate": "75.00%"
-     },
-     "failedCases": [
-      {
-       "name": "test_ascend_deployer_check_0010",
-       "number": "test_ascend_deployer_check_0010",
-       "state": "failed",
-       "description": "AssertionError: Does not contain the check information: Check connectivity to target hosts",
-       "beginTime": "2026-11-30 20:50:25",
-       "endTime": "2026-11-30 20:50:36",
-       "resultDownloadUrl": "https://mindcluster.obs.cn-north-4.myhuaweicloud.com/MultimodalSDK/nightly_smoke_log/609138a9ed7049aa975c6b857c7234fc2026113027511/test_ascend_deployer_check_0010.html",
-       "envDownloadUrl": null
-      },
-      {
-       "name": "test_Ascend_Deployer_install_function_0026",
-       "number": "test_Ascend_Deployer_install_function_0026",
-       "state": "failed",
-       "description": "AssertionError: No test result is matched.",
-       "beginTime": "2026-11-30 20:50:25",
-       "endTime": "2026-11-30 21:27:05",
-       "resultDownloadUrl": "https://mindcluster.obs.cn-north-4.myhuaweicloud.com/MultimodalSDK/nightly_smoke_log/609138a9ed7049aa975c6b857c7234fc2026113027511/test_Ascend_Deployer_install_function_0026.html",
-       "envDownloadUrl": "https://mindcluster.obs.cn-north-4.myhuaweicloud.com/MultimodalSDK/nightly_smoke_log/609138a9ed7049aa975c6b857c7234fc2026113027511/test_Ascend_Deployer_install_function_0026_log.zip"
-      },
-      {
-       "name": "test_ascend_deployer_check_0008",
-       "number": "test_ascend_deployer_check_0008",
-       "state": "failed",
-       "description": "AssertionError: Does not contain the check information: Check connectivity to target hosts",
-       "beginTime": "2026-11-30 20:50:25",
-       "endTime": "2026-11-30 20:50:45",
-       "resultDownloadUrl": "https://mindcluster.obs.cn-north-4.myhuaweicloud.com/MultimodalSDK/nightly_smoke_log/609138a9ed7049aa975c6b857c7234fc2026113027511/test_ascend_deployer_check_0008.html",
-       "envDownloadUrl": null
-      }
-     ],
-     "empty": false
-    }
-   ],
-   "logEvidence": [],
-   "github": null,
-   "caseErrors": [
-    {
-     "url": "https://mindcluster.obs.cn-north-4.myhuaweicloud.com/MultimodalSDK/nightly_smoke_log/609138a9ed7049aa975c6b857c7234fc2026113027511/test_ascend_deployer_check_0010.html",
-     "file": "case_0283.html",
-     "localLog": "case_logs/case_0283.html",
-     "downloadStatus": "ok",
-     "caseId": "testcase/mindcluster/toolbox/ascend_deployer/param_check/check/normal_scene/test_check_normal.py::TestCheckNormal::test_ascend_deployer_check_0010",
-     "status": "Failed",
-     "duration": "11.37s",
-     "fileBytes": 41254,
-     "fileLines": 793,
-     "errors": [],
-     "deepHits": [
-      "Test FAILED: testcase/mindcluster/toolbox/ascend_deployer/param_check/check/normal_scene/test_check_normal.py::TestCheckNormal::test_ascend_deployer_check_0010\nException: AssertionError\nMessage: Does not contain the check information: Check connectivity to target hosts",
-      "Traceback:\ntestcase/mindcluster/toolbox/ascend_deployer/param_check/check/normal_scene/test_check_normal.py:104: in test_ascend_deployer_check_0010\n    deployer.exec_other_options(command, check_point, is_pip_install=True)\nlib/mindcluster/toolbox/deployer/AscendDeployerWorkerBase.py:2006: in exec_other_options\n    assert info in ret, f\"Does not contain the check information: {info}\"\nE   AssertionError: Does not contain the check information: Check connectivity to target hosts"
-     ]
-    },
-    {
-     "url": "https://mindcluster.obs.cn-north-4.myhuaweicloud.com/MultimodalSDK/nightly_smoke_log/609138a9ed7049aa975c6b857c7234fc2026113027511/test_Ascend_Deployer_install_function_0026.html",
-     "file": "case_0284.html",
-     "localLog": "case_logs/case_0284.html",
-     "downloadStatus": "ok",
-     "caseId": "testcase/mindcluster/toolbox/ascend_deployer/install_scene/test_install_scene.py::TestInstallScene::test_Ascend_Deployer_install_function_0026",
-     "status": "Failed",
-     "duration": "2200.25s",
-     "fileBytes": 127186,
-     "fileLines": 1725,
-     "errors": [],
-     "deepHits": [
-      "Test FAILED: testcase/mindcluster/toolbox/ascend_deployer/install_scene/test_install_scene.py::TestInstallScene::test_Ascend_Deployer_install_function_0026\nException: AssertionError\nMessage: No test result is matched.",
-      "Traceback:\ntestcase/mindcluster/toolbox/ascend_deployer/install_scene/test_install_scene.py:45: in test_Ascend_Deployer_install_function_0026\n    deployer.install_of_scene(\nlib/mindcluster/toolbox/deployer/AscendDeployerWorker.py:439: in install_of_scene\n    self.test_check(bat_ssh_con_list=bat_ssh_con_list, is_pip_ways=is_pip_ways, pkg=test_items, mode=mode)\nlib/mindcluster/toolbox/deployer/AscendDeployerWorker.py:995: in test_check\n    self._test_check_of_cann(\nlib/mindcluster/toolbox/deployer/AscendDeployerWorkerBase.py:280: in _test_check_of_cann\n    assert False, 'No test result is matched.'\nE   AssertionError: No test result is matched."
-     ]
-    },
-    {
-     "url": "https://mindcluster.obs.cn-north-4.myhuaweicloud.com/MultimodalSDK/nightly_smoke_log/609138a9ed7049aa975c6b857c7234fc2026113027511/test_ascend_deployer_check_0008.html",
-     "file": "case_0285.html",
-     "localLog": "case_logs/case_0285.html",
-     "downloadStatus": "ok",
-     "caseId": "testcase/mindcluster/toolbox/ascend_deployer/param_check/check/normal_scene/test_check_normal.py::TestCheckNormal::test_ascend_deployer_check_0008",
-     "status": "Failed",
-     "duration": "19.67s",
-     "fileBytes": 44544,
-     "fileLines": 850,
-     "errors": [],
-     "deepHits": [
-      "Test FAILED: testcase/mindcluster/toolbox/ascend_deployer/param_check/check/normal_scene/test_check_normal.py::TestCheckNormal::test_ascend_deployer_check_0008\nException: AssertionError\nMessage: Does not contain the check information: Check connectivity to target hosts",
-      "Traceback:\ntestcase/mindcluster/toolbox/ascend_deployer/param_check/check/normal_scene/test_check_normal.py:64: in test_ascend_deployer_check_0008\n    deployer.exec_other_options(command, check_point, is_pip_install=True)\nlib/mindcluster/toolbox/deployer/AscendDeployerWorkerBase.py:2006: in exec_other_options\n    assert info in ret, f\"Does not contain the check information: {info}\"\nE   AssertionError: Does not contain the check information: Check connectivity to target hosts"
-     ]
-    }
-   ],
-   "errors": [],
-   "complete": true,
-   "archiveDir": "archive/2026/2026-11/2026-11-30/MindCluster/ascend-deployer"
-  },
-  "Ascend-CANN|Mindformers#b72f3b39574f4746bd96006ce2e30bd4": {
+  "Ascend-CANN|Mindformers#6e7e6dc634534e81bdfb7c9b626bc97d": {
    "key": "Ascend-CANN|Mindformers",
-   "rn": 6,
-   "rid": "b72f3b39574f4746bd96006ce2e30bd4",
+   "rn": 7,
+   "rid": "6e7e6dc634534e81bdfb7c9b626bc97d",
    "status": "FAILED",
-   "st": "11-30 07:00",
-   "startISO": "2026-11-30T07:00:17",
-   "endISO": "2026-11-30T08:08:44",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=6841f28235e24fa19107eec6f0c1753a&projectId=300057&pipelineRunId=b72f3b39574f4746bd96006ce2e30bd4",
+   "st": "12-01 07:01",
+   "startISO": "2026-12-01T07:01:07",
+   "endISO": "2026-12-01T08:10:13",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=6841f28235e24fa19107eec6f0c1753a&projectId=300057&pipelineRunId=6e7e6dc634534e81bdfb7c9b626bc97d",
    "detailUrl": null,
-   "collectedAt": "2026-12-01 09:39:23",
+   "collectedAt": "2026-12-02 09:21:34",
    "pipelineMeta": {
     "product": "Ascend-CANN",
     "projectId": 300057,
@@ -248,150 +71,24 @@
     {
      "src": "step3",
      "key": "Ascend-CANN|Mindformers",
-     "rn": 6,
+     "rn": 7,
      "err": "T4 重试 2 次后仍失败"
     }
    ],
    "complete": false,
-   "archiveDir": "archive/2026/2026-11/2026-11-30/Ascend-CANN/Mindformers"
+   "archiveDir": "archive/2026/2026-12/2026-12-01/Ascend-CANN/Mindformers"
   },
-  "boostkit|OmniStream#0b403baee6aa4ac58f4bccfa2c7ea211": {
-   "key": "boostkit|OmniStream",
-   "rn": 204,
-   "rid": "0b403baee6aa4ac58f4bccfa2c7ea211",
-   "status": "FAILED",
-   "st": "11-30 22:41",
-   "startISO": "2026-11-30T22:41:22",
-   "endISO": "2026-11-30T23:09:46",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=636f9465b49d4a6591d5572ad6f9456f&projectId=300059&pipelineRunId=0b403baee6aa4ac58f4bccfa2c7ea211",
-   "detailUrl": null,
-   "collectedAt": "2026-12-01 09:39:23",
-   "pipelineMeta": {
-    "product": "boostkit",
-    "projectId": 300059,
-    "pipelineId": "636f9465b49d4a6591d5572ad6f9456f",
-    "pipeline": "OmniStream",
-    "pipelineName": "Nightly-CI-Component-pipeline_OmniStream",
-    "platform": "codearts"
-   },
-   "tasks": [
-    {
-     "key": "boostkit|OmniStream",
-     "pipeline": "OmniStream",
-     "pipelineName": "Nightly-CI-Component-pipeline_OmniStream",
-     "projectId": 300059,
-     "pipelineId": "636f9465b49d4a6591d5572ad6f9456f",
-     "rid": "0b403baee6aa4ac58f4bccfa2c7ea211",
-     "rn": 204,
-     "st": "11-30 22:41",
-     "jobId": "201efd1d36274adfa8391d4bf963e394",
-     "jobName": "test",
-     "stepIds": [
-      "8f6143dc21854109ba908a2c9a3a700d"
-     ],
-     "steps": [
-      {
-       "id": "8f6143dc21854109ba908a2c9a3a700d",
-       "name": "test",
-       "status": "FAILED",
-       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-       "lastDispatchId": "9cc9fcd254554359a131bf87eb56a65d",
-       "jobIdParam": "eabd451c2dfe49d1b508913e9419ef38"
-      }
-     ],
-     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-     "jobLastDispatchId": "b694a915dc0e4333a596a91f27b7bc52",
-     "route": "test",
-     "isBuild": false,
-     "buildJobId": "eabd451c2dfe49d1b508913e9419ef38"
-    }
-   ],
-   "testEvidence": [
-    {
-     "route": "test",
-     "key": "boostkit|OmniStream",
-     "pipeline": "OmniStream",
-     "pipelineName": "Nightly-CI-Component-pipeline_OmniStream",
-     "rn": 204,
-     "st": "11-30 22:41",
-     "projectId": 300059,
-     "pipelineId": "636f9465b49d4a6591d5572ad6f9456f",
-     "rid": "0b403baee6aa4ac58f4bccfa2c7ea211",
-     "jobId": "201efd1d36274adfa8391d4bf963e394",
-     "jobName": "test",
-     "stepIds": [
-      "8f6143dc21854109ba908a2c9a3a700d"
-     ],
-     "steps": [
-      {
-       "id": "8f6143dc21854109ba908a2c9a3a700d",
-       "name": "test",
-       "status": "FAILED",
-       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-       "lastDispatchId": "9cc9fcd254554359a131bf87eb56a65d",
-       "jobIdParam": "eabd451c2dfe49d1b508913e9419ef38"
-      }
-     ],
-     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-     "jobLastDispatchId": "b694a915dc0e4333a596a91f27b7bc52",
-     "code": 200,
-     "summary": {
-      "total": 0,
-      "passed": 0,
-      "failed": 0,
-      "passRate": "0.00%"
-     },
-     "failedCases": [],
-     "empty": true
-    }
-   ],
-   "logEvidence": [
-    {
-     "route": "log",
-     "key": "boostkit|OmniStream",
-     "pipeline": "OmniStream",
-     "rn": 204,
-     "st": "11-30 22:41",
-     "rid": "0b403baee6aa4ac58f4bccfa2c7ea211",
-     "jobId": "201efd1d36274adfa8391d4bf963e394",
-     "jobName": "test",
-     "fallback": true,
-     "stepErrMsgs": [
-      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
-     ],
-     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-     "logFile": "job_logs/89_OmniStream_204_test.log",
-     "logBytes": 7530,
-     "logLines": 66,
-     "download": "export",
-     "truncated": false,
-     "excerpt": null,
-     "errorLines": [
-      "L60: [2026/11/30 23:09:39.886 GMT+08:00] [FAIL] [部署] 部署用例执行失败(returncode=1)，详见日志: /automated/tests/kunpeng_BIGDATA/APACHE/OmniFlink/logs/20261130_230835/Flink_Native_Deploy_001.log",
-      "L62: [2026/11/30 23:09:39.886 GMT+08:00] [FAIL]",
-      "L63: [2026/11/30 23:09:39.886 GMT+08:00] 本次任务中止(部署失败)。",
-      "L64: [2026/11/30 23:09:40.031 GMT+08:00] [ERROR]  : script returned exit code 1, exitMessage is: command run failed",
-      "L66: [2026/11/30 23:09:46.290 GMT+08:00] Finished: FAILURE"
-     ]
-    }
-   ],
-   "github": null,
-   "caseErrors": [],
-   "errors": [],
-   "complete": true,
-   "archiveDir": "archive/2026/2026-11/2026-11-30/boostkit/OmniStream"
-  },
-  "BeiMing-I|BeiMing#0b0706341ead4795ace85ff57544fe15": {
+  "BeiMing-I|BeiMing#79b8196217ad4039bc02baf7ffcb114a": {
    "key": "BeiMing-I|BeiMing",
-   "rn": 290,
-   "rid": "0b0706341ead4795ace85ff57544fe15",
+   "rn": 293,
+   "rid": "79b8196217ad4039bc02baf7ffcb114a",
    "status": "FAILED",
-   "st": "11-30 00:00",
-   "startISO": "2026-11-30T00:00:17",
-   "endISO": "2026-11-30T10:14:31",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=b51d159e1b9d4c6798dcda723e1876db&projectId=300122&pipelineRunId=0b0706341ead4795ace85ff57544fe15",
+   "st": "12-01 12:00",
+   "startISO": "2026-12-01T12:00:48",
+   "endISO": "2026-12-01T14:49:00",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=b51d159e1b9d4c6798dcda723e1876db&projectId=300122&pipelineRunId=79b8196217ad4039bc02baf7ffcb114a",
    "detailUrl": null,
-   "collectedAt": "2026-12-01 09:39:23",
+   "collectedAt": "2026-12-02 09:21:34",
    "pipelineMeta": {
     "product": "BeiMing-I",
     "projectId": 300122,
@@ -407,26 +104,56 @@
      "pipelineName": "Nightly-CI-Version-pipeline_BeiMing",
      "projectId": 300122,
      "pipelineId": "b51d159e1b9d4c6798dcda723e1876db",
-     "rid": "0b0706341ead4795ace85ff57544fe15",
-     "rn": 290,
-     "st": "11-30 00:00",
-     "jobId": "3677e1f0585343c9b9ae7239117bb048",
-     "jobName": "Deploy_Test_ubs-virt",
+     "rid": "79b8196217ad4039bc02baf7ffcb114a",
+     "rn": 293,
+     "st": "12-01 12:00",
+     "jobId": "f5efbeb7a306423a928b70359030ea23",
+     "jobName": "Deploy_Test_ubturbo_smap",
      "stepIds": [
-      "f4d48f920b494a5cb3ba3f097cfc1688"
+      "09929c25d63a4fe6a1a8b14fb9e2a44a"
      ],
      "steps": [
       {
-       "id": "f4d48f920b494a5cb3ba3f097cfc1688",
-       "name": "Deploy_Test_ubs-virt",
+       "id": "09929c25d63a4fe6a1a8b14fb9e2a44a",
+       "name": "Deploy_Test_ubturbo_smap",
        "status": "FAILED",
        "errMsg": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-       "lastDispatchId": "a447bb09d2834b4dbffaaf19efe67b3c",
+       "lastDispatchId": "90d64e2d49234edeafd5236560e7f02f",
        "jobIdParam": null
       }
      ],
-     "jobErrMsg": "步骤Deploy_Test_ubs-virt执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-     "jobLastDispatchId": "b8b5c7e7ee7e438187daeb42f2c09ee3",
+     "jobErrMsg": "步骤Deploy_Test_ubturbo_smap执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "jobLastDispatchId": "8c65c45e869e4dadbaeb72da988a0fda",
+     "route": "log",
+     "isBuild": false,
+     "buildJobId": null
+    },
+    {
+     "key": "BeiMing-I|BeiMing",
+     "pipeline": "BeiMing",
+     "pipelineName": "Nightly-CI-Version-pipeline_BeiMing",
+     "projectId": 300122,
+     "pipelineId": "b51d159e1b9d4c6798dcda723e1876db",
+     "rid": "79b8196217ad4039bc02baf7ffcb114a",
+     "rn": 293,
+     "st": "12-01 12:00",
+     "jobId": "b318d54fc301493891429a2a0079cb79",
+     "jobName": "Deploy_Test_ubturbo_smap_memory_fragment",
+     "stepIds": [
+      "73592d570f194c73ab1324a16b1fae95"
+     ],
+     "steps": [
+      {
+       "id": "73592d570f194c73ab1324a16b1fae95",
+       "name": "Deploy_Test_ubturbo_smap_memory_fragment",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+       "lastDispatchId": "14b0ad2dd5594230b1e278494e9202d6",
+       "jobIdParam": null
+      }
+     ],
+     "jobErrMsg": "步骤Deploy_Test_ubturbo_smap_memory_fragment执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "jobLastDispatchId": "c201a918d591471bb125a7f32131666e",
      "route": "log",
      "isBuild": false,
      "buildJobId": null
@@ -438,25 +165,51 @@
      "route": "log",
      "key": "BeiMing-I|BeiMing",
      "pipeline": "BeiMing",
-     "rn": 290,
-     "st": "11-30 00:00",
-     "rid": "0b0706341ead4795ace85ff57544fe15",
-     "jobId": "3677e1f0585343c9b9ae7239117bb048",
-     "jobName": "Deploy_Test_ubs-virt",
+     "rn": 293,
+     "st": "12-01 12:00",
+     "rid": "79b8196217ad4039bc02baf7ffcb114a",
+     "jobId": "f5efbeb7a306423a928b70359030ea23",
+     "jobName": "Deploy_Test_ubturbo_smap",
      "fallback": false,
      "stepErrMsgs": [
       "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}"
      ],
-     "jobErrMsg": "步骤Deploy_Test_ubs-virt执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-     "logFile": "job_logs/90_BeiMing_290_Deploy_Test_ubs-virt.log",
+     "jobErrMsg": "步骤Deploy_Test_ubturbo_smap执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "logFile": "job_logs/92_BeiMing_293_Deploy_Test_ubturbo_smap.log",
      "logBytes": 370,
      "logLines": 3,
      "download": "paging",
      "truncated": true,
      "excerpt": null,
      "errorLines": [
-      "L1: [2026/11/30 00:59:37.668 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.",
-      "L2: [2026/11/30 00:59:37.668 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
+      "L1: [2026/12/01 13:36:08.766 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.",
+      "L2: [2026/12/01 13:36:08.766 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
+     ],
+     "subTasks": []
+    },
+    {
+     "route": "log",
+     "key": "BeiMing-I|BeiMing",
+     "pipeline": "BeiMing",
+     "rn": 293,
+     "st": "12-01 12:00",
+     "rid": "79b8196217ad4039bc02baf7ffcb114a",
+     "jobId": "b318d54fc301493891429a2a0079cb79",
+     "jobName": "Deploy_Test_ubturbo_smap_memory_fragment",
+     "fallback": false,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}"
+     ],
+     "jobErrMsg": "步骤Deploy_Test_ubturbo_smap_memory_fragment执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "logFile": "job_logs/93_BeiMing_293_Deploy_Test_ubturbo_smap_memory_fragment.log",
+     "logBytes": 370,
+     "logLines": 3,
+     "download": "paging",
+     "truncated": true,
+     "excerpt": null,
+     "errorLines": [
+      "L1: [2026/12/01 14:29:09.178 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.",
+      "L2: [2026/12/01 14:29:09.179 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
      ],
      "subTasks": []
     }
@@ -467,13 +220,150 @@
     {
      "src": "step5",
      "key": "BeiMing-I|BeiMing",
-     "rn": 290,
-     "jobName": "Deploy_Test_ubs-virt",
+     "rn": 293,
+     "jobName": "Deploy_Test_ubturbo_smap",
+     "err": "export failed: create: 查询执行任务日志信息失败（已重试 3 次）"
+    },
+    {
+     "src": "step5",
+     "key": "BeiMing-I|BeiMing",
+     "rn": 293,
+     "jobName": "Deploy_Test_ubturbo_smap_memory_fragment",
      "err": "export failed: create: 查询执行任务日志信息失败（已重试 3 次）"
     }
    ],
    "complete": true,
-   "archiveDir": "archive/2026/2026-11/2026-11-30/BeiMing-I/BeiMing"
+   "archiveDir": "archive/2026/2026-12/2026-12-01/BeiMing-I/BeiMing"
+  },
+  "Triton_Ascend|Ascend#b65e0f93a2444fb98c0eea0570609936": {
+   "key": "Triton_Ascend|Ascend",
+   "rn": 162,
+   "rid": "b65e0f93a2444fb98c0eea0570609936",
+   "status": "FAILED",
+   "st": "12-01 17:00",
+   "startISO": "2026-12-01T17:00:26",
+   "endISO": "2026-12-01T18:10:07",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=b65e0f93a2444fb98c0eea0570609936",
+   "detailUrl": null,
+   "collectedAt": "2026-12-02 09:21:34",
+   "pipelineMeta": {
+    "product": "Triton_Ascend",
+    "projectId": 300130,
+    "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+    "pipeline": "Ascend",
+    "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+    "platform": "codearts"
+   },
+   "tasks": [
+    {
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "b65e0f93a2444fb98c0eea0570609936",
+     "rn": 162,
+     "st": "12-01 17:00",
+     "jobId": "683a71ed022249f986c5af0506a201a4",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "6448153e8345412194a7d4e3f141f0f4"
+     ],
+     "steps": [
+      {
+       "id": "6448153e8345412194a7d4e3f141f0f4",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "0a6f0a0d1f844148a6e9b38693d2cc6f",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "e1b24b5ee50e4e1b9980428885402daf",
+     "route": "test",
+     "isBuild": false,
+     "buildJobId": "48c3b7763886441dafd7fdcb5550116f"
+    }
+   ],
+   "testEvidence": [
+    {
+     "route": "test",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "rn": 162,
+     "st": "12-01 17:00",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "b65e0f93a2444fb98c0eea0570609936",
+     "jobId": "683a71ed022249f986c5af0506a201a4",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "6448153e8345412194a7d4e3f141f0f4"
+     ],
+     "steps": [
+      {
+       "id": "6448153e8345412194a7d4e3f141f0f4",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "0a6f0a0d1f844148a6e9b38693d2cc6f",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "e1b24b5ee50e4e1b9980428885402daf",
+     "code": 200,
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "failedCases": [],
+     "empty": true
+    }
+   ],
+   "logEvidence": [
+    {
+     "route": "log",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "rn": 162,
+     "st": "12-01 17:00",
+     "rid": "b65e0f93a2444fb98c0eea0570609936",
+     "jobId": "683a71ed022249f986c5af0506a201a4",
+     "jobName": "Test_Triton_Ascend",
+     "fallback": true,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "logFile": "job_logs/91_Ascend_162_Test_Triton_Ascend.log",
+     "logBytes": 51948,
+     "logLines": 495,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "errorLines": [
+      "L137: [2026/12/01 18:09:34.775 GMT+08:00] 2026-12-01 18:09:34 ERROR 404: Not Found.",
+      "L433: [2026/12/01 18:09:35.632 GMT+08:00] 2026-12-01 18:09:35 ERROR 404: Not Found.",
+      "L485: [2026/12/01 18:09:55.197 GMT+08:00] 2026-12-01 18:09:52,136 - ERROR - Failed to upload files to OpenLibing: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L486: [2026/12/01 18:09:55.197 GMT+08:00] Traceback (most recent call last):",
+      "L490: [2026/12/01 18:09:55.197 GMT+08:00]     raise HTTPError(http_error_msg, response=self)",
+      "L491: [2026/12/01 18:09:55.198 GMT+08:00] requests.exceptions.HTTPError: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L492: [2026/12/01 18:09:55.198 GMT+08:00] 2026-12-01 18:09:52,138 - ERROR - Upload failed: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L493: [2026/12/01 18:09:55.227 GMT+08:00] [ERROR]  : script returned exit code 1, exitMessage is: command run failed",
+      "L495: [2026/12/01 18:09:59.836 GMT+08:00] Finished: FAILURE"
+     ]
+    }
+   ],
+   "github": null,
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-01/Triton_Ascend/Ascend"
   }
  }
 }
