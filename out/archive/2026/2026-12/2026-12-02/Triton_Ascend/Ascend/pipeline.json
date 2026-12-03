@@ -1,0 +1,1453 @@
+{
+ "_doc": {
+  "step": "step_7_archive",
+  "title": "流水线归档（单文件）",
+  "source": "第 1~6 步中间产物（out/work/）",
+  "criteria": "同一条流水线在同一个归档日的全部内容装进两份文件：每步正文见 steps，逐条执行记录见 records，证据原文见同目录 pipeline.evidence.json 的 files（键=相对本目录的路径，行号 1 起）",
+  "dateField": "pipelineRunEndtime",
+  "generatedAt": "2026-12-03 09:56:51",
+  "component": "Triton_Ascend",
+  "pipeline": "Ascend",
+  "date": "2026-12-02",
+  "recordCount": 3
+ },
+ "schema": "pipeline/1",
+ "date": "2026-12-02",
+ "component": "Triton_Ascend",
+ "pipeline": "Ascend",
+ "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+ "platform": "codearts",
+ "key": "Triton_Ascend|Ascend",
+ "dateBasis": {
+  "field": "pipelineRunEndtime",
+  "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）",
+  "value": "2026-12-02",
+  "runs": [
+   {
+    "rn": 165,
+    "status": "FAILED",
+    "endedAt": "2026-12-02 18:35:59"
+   },
+   {
+    "rn": 164,
+    "status": "FAILED",
+    "endedAt": "2026-12-02 16:06:46"
+   },
+   {
+    "rn": 163,
+    "status": "FAILED",
+    "endedAt": "2026-12-02 14:02:39"
+   }
+  ]
+ },
+ "counts": {
+  "records": 3,
+  "tasks": 8,
+  "cases": 0,
+  "errorMessages": 20
+ },
+ "evidence": {
+  "files": 4,
+  "bytes": 85327,
+  "lines": 848,
+  "missing": [],
+  "pathBase": "证据正文在 pipeline.evidence.json 的 files，键 = 相对本目录的证据路径（与 steps/records 里 logFile / cites 的写法完全一致），行号 1 起与原文件相同",
+  "rule": "证据原文逐行内嵌（lines[] + eol + sha1 可无损还原）；只增不删：重跑不会删掉已归档的历史证据；files/bytes/lines 是本目录累积全量，不是本次新增"
+ },
+ "source": {
+  "workDir": "work",
+  "generatedAt": "2026-12-03 09:56:51",
+  "note": "由 steps/step_7_archive.py 从第 1~6 步产物逐层归档"
+ },
+ "pathBase": "steps[].正文 / records[] 均在本文件；证据正文见同目录 pipeline.evidence.json 的 files；本目录路径见 _day.json 与 _index.json",
+ "steps": {
+  "step_1_lights": {
+   "_doc": {
+    "step": "step_1_lights",
+    "title": "第 1 步 夜间统计与待分析圈定",
+    "source": "openLiBing 夜间统计看板（产品维度指标）",
+    "criteria": "默认取「前一个工作日」单日（跳过周末与法定节假日，config.date_range 留空时生效）：取 config.products 指定的开源组件在该日的版本可用度/编译成功率，比率按我们采集到的执行记录重算（归档只存数值，不存黄/绿/红）；本产品下任一指标未达 100%（或版本不可用）的流水线进入待分析集合",
+    "dateField": "统计区间（start~end，含端点）",
+    "generatedAt": "2026-12-03 09:56:51",
+    "component": "Triton_Ascend",
+    "pipeline": "Ascend",
+    "date": "2026-12-02"
+   },
+   "dateRange": {
+    "start": "2026-12-02",
+    "end": "2026-12-02"
+   },
+   "product": {
+    "product": "Triton_Ascend",
+    "projectId": 300130,
+    "versionAvailabilityRate": 0.0,
+    "buildSuccessRate": 1.0,
+    "pipelineCount": 1,
+    "badPipelineCount": 1,
+    "badPipelineCountVA": 1,
+    "badPipelineCountBS": 0,
+    "analyze": true,
+    "collectedPipelineCount": 1,
+    "rateRule": "runs",
+    "recompute": true,
+    "scheduledOnly": false,
+    "versionAvailabilityDetail": {
+     "pipelineCount": 1,
+     "sumRate": 0.0,
+     "avgRate": 0.0,
+     "workdayCount": 1,
+     "rule": "组件级 = 各流水线版本可用度之和 / 流水线条数（流水线级 = 可用日 / 该流水线有执行记录的天数；当天有运行开始或结束才算「有执行记录」，跨午夜运行的开始日也进分母；当日有 iva=true 的运行结束才算可用日；当天完全没启动、没跑过的日子不进分母；区间内无运行记录的流水线不参与均值）"
+    },
+    "buildSuccessDetail": {
+     "buildPassCount": 36,
+     "buildCount": 36,
+     "rule": "按采集到的全部运行重算：Σ编译通过 / Σ编译次数（不看板 buildSuccess；github 平台无该口径不参与）"
+    }
+   },
+   "pipeline": {
+    "key": "Triton_Ascend|Ascend",
+    "product": "Triton_Ascend",
+    "projectId": 300130,
+    "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+    "pipelineShortName": "Ascend",
+    "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+    "platform": "codearts",
+    "versionAvailabilityRate": 0,
+    "buildSuccessRate": 1,
+    "dims": [
+     "va",
+     "bs"
+    ],
+    "rateRule": "runs",
+    "recompute": true,
+    "scheduledOnly": false
+   },
+   "selection": {
+    "inBadPipelines": true,
+    "dims": [
+     "va",
+     "bs"
+    ],
+    "rateRule": "runs",
+    "reason": "全量采集：该流水线区间内共 3 次运行（当日 3 次），其中 3 次失败/取消进入根因取证；版本可用度与编译成功率一律按全部运行逐日重算（不看板返回值）"
+   }
+  },
+  "step_2_runs": {
+   "_doc": {
+    "step": "step_2_runs",
+    "title": "第 2 步 执行记录圈定（N2）",
+    "source": "openLiBing 流水线 N2 执行列表",
+    "criteria": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）；仅保留工作日；VA 轨道=当日无 isVersionAvailable=true 的待查运行，BS 轨道=豁免日补圈的 Build* 失败运行",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-03 09:56:51",
+    "component": "Triton_Ascend",
+    "pipeline": "Ascend",
+    "date": "2026-12-02"
+   },
+   "dateRange": {
+    "start": "2026-12-02",
+    "end": "2026-12-02"
+   },
+   "date": "2026-12-02",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "failedRuns": [
+    {
+     "rn": 163,
+     "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+     "status": "FAILED",
+     "start": "12-02 08:00",
+     "startISO": "2026-12-02T08:00:40",
+     "endISO": "2026-12-02T14:02:39",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=c94a7cbc365145b5b8087d7aaffc4561",
+     "dims": [
+      "va",
+      "bs"
+     ],
+     "track": "va",
+     "ftt": "测试任务",
+     "cached": false
+    },
+    {
+     "rn": 164,
+     "rid": "900074857a244202abf45147e595f828",
+     "status": "FAILED",
+     "start": "12-02 14:27",
+     "startISO": "2026-12-02T14:27:55",
+     "endISO": "2026-12-02T16:06:46",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=900074857a244202abf45147e595f828",
+     "dims": [
+      "va",
+      "bs"
+     ],
+     "track": "va",
+     "ftt": "测试任务",
+     "cached": false
+    },
+    {
+     "rn": 165,
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "status": "FAILED",
+     "start": "12-02 17:00",
+     "startISO": "2026-12-02T17:00:26",
+     "endISO": "2026-12-02T18:35:59",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=95f2c4caac004b06a9016dd1982f46a1",
+     "dims": [
+      "va",
+      "bs"
+     ],
+     "track": "va",
+     "ftt": "测试任务",
+     "cached": false
+    }
+   ],
+   "days": {
+    "12-02": [
+     "FAILED",
+     "FAILED",
+     "FAILED"
+    ]
+   },
+   "runs": [
+    {
+     "rn": 165,
+     "pipelineRunId": "95f2c4caac004b06a9016dd1982f46a1",
+     "start": "2026-12-02 17:00:26",
+     "end": "2026-12-02 18:35:59",
+     "status": "FAILED",
+     "endedDate": "2026-12-02",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    },
+    {
+     "rn": 164,
+     "pipelineRunId": "900074857a244202abf45147e595f828",
+     "start": "2026-12-02 14:27:55",
+     "end": "2026-12-02 16:06:46",
+     "status": "FAILED",
+     "endedDate": "2026-12-02",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    },
+    {
+     "rn": 163,
+     "pipelineRunId": "c94a7cbc365145b5b8087d7aaffc4561",
+     "start": "2026-12-02 08:00:40",
+     "end": "2026-12-02 14:02:39",
+     "status": "FAILED",
+     "endedDate": "2026-12-02",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    }
+   ],
+   "runHistory": [
+    {
+     "rn": 165,
+     "start": "2026-12-02 17:00:26",
+     "end": "2026-12-02 18:35:59",
+     "status": "FAILED",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=95f2c4caac004b06a9016dd1982f46a1",
+     "bc": 12,
+     "bpc": 12,
+     "cpr": null,
+     "iva": false,
+     "ftt": "测试任务"
+    },
+    {
+     "rn": 164,
+     "start": "2026-12-02 14:27:55",
+     "end": "2026-12-02 16:06:46",
+     "status": "FAILED",
+     "rid": "900074857a244202abf45147e595f828",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=900074857a244202abf45147e595f828",
+     "bc": 12,
+     "bpc": 12,
+     "cpr": null,
+     "iva": false,
+     "ftt": "测试任务"
+    },
+    {
+     "rn": 163,
+     "start": "2026-12-02 08:00:40",
+     "end": "2026-12-02 14:02:39",
+     "status": "FAILED",
+     "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=c94a7cbc365145b5b8087d7aaffc4561",
+     "bc": 12,
+     "bpc": 12,
+     "cpr": null,
+     "iva": false,
+     "ftt": "测试任务"
+    }
+   ],
+   "meta": {
+    "workdays": [
+     "2026-12-02"
+    ],
+    "workdayCount": 1,
+    "skippedNonWorkdayRuns": 0,
+    "skippedRunningRuns": 0,
+    "workdayNotes": [
+     "法定工作日历: timor.tech API（1 年）"
+    ],
+    "vaDayRule": "VA 日可用口径（双指标）：当天任一次运行 服务端 isVersionAvailable=true（任务构建成功且测试用例通过率 100%，casePassRate 为空/-- 视为失败）→ 当天可用；scheduledOnly 产品（config.analysis_policy.scheduled_only）先剔除全部含 PR 的运行，仅以定时任务运行（displayTitle 含 (scheduled)）判定 —— 当天有成功的定时运行才算可用，否则当天全部失败的定时运行都进入根因分析；执行记录即 N2 nightly-dashboard-detail 逐运行明细（同运行多条评估记录保留结束时间最新一条）",
+    "dashFailed": [],
+    "rule": "执行记录取自 N2 nightly-dashboard-detail 逐运行明细（不再调流水线执行历史接口），按结束时间归属统计周期与日期（跨午夜运行归到结束日，无结束时间不纳入），仅统计工作日（含法定调休补班），周末与法定假不分析；VA 轨道按 isVersionAvailable 双指标口径按天豁免，BS 轨道任务级语义补圈豁免日失败运行（dims=bs）；N2 失败的流水线无执行记录（记 dashFailed 待办）；runHistory 附编译次数/编译成功次数/失败任务类型（未失败为 null）与构建号跳转链接（github 平台流水线不计算编译成功率，bc/bpc 置 null 不展示）；缓存复用前校准运行状态（N2 状态/结束时间与缓存记录比对，重试重跑变更即重抓）"
+   },
+   "keptRuns": 3,
+   "keptFailedRuns": 3,
+   "excludedRuns": 0,
+   "note": null
+  },
+  "step_3_tasks": {
+   "_doc": {
+    "step": "step_3_tasks",
+    "title": "第 3 步 失败任务分流（T4）",
+    "source": "openLiBing 流水线运行详情（任务列表）",
+    "criteria": "仅取状态为失败的任务；UNSELECTED/CANCELED/IGNORED/INIT 跳过；含测试结果的任务走测试取证（第 4 步），其余走日志取证（第 5 步），github 平台运行改走第 5c 步",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-03 09:56:51",
+    "component": "Triton_Ascend",
+    "pipeline": "Ascend",
+    "date": "2026-12-02"
+   },
+   "test": [
+    {
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+     "rn": 163,
+     "st": "12-02 08:00",
+     "jobId": "16d2f9eb2d37439db7446b66784dbe39",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "8d464b3b196a40a39cb8c1140cc9b03a"
+     ],
+     "steps": [
+      {
+       "id": "8d464b3b196a40a39cb8c1140cc9b03a",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "5862d927fd2f438193ef10160ab98d24",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "b0a21d94a5e545f3b38f376334f534b7",
+     "route": "test",
+     "isBuild": false,
+     "buildJobId": "48c3b7763886441dafd7fdcb5550116f"
+    },
+    {
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "900074857a244202abf45147e595f828",
+     "rn": 164,
+     "st": "12-02 14:27",
+     "jobId": "67c220094c364f8abbe7235f536531e5",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "423b495093eb4fdbbe50459f3f28236d"
+     ],
+     "steps": [
+      {
+       "id": "423b495093eb4fdbbe50459f3f28236d",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "ac7b4b189973419a92d189130b836d33",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "77673322bc9a42fd94292a79b9cca469",
+     "route": "test",
+     "isBuild": false,
+     "buildJobId": "48c3b7763886441dafd7fdcb5550116f"
+    },
+    {
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "jobId": "146f14bcf5c8479783cef08fc6ddf0f8",
+     "jobName": "test",
+     "stepIds": [
+      "b4fdf87d807c4de5b8da6dd65a047a07"
+     ],
+     "steps": [
+      {
+       "id": "b4fdf87d807c4de5b8da6dd65a047a07",
+       "name": "test",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+       "lastDispatchId": "89ab158dfea34435a3eb0fb6724366d0",
+       "jobIdParam": null
+      }
+     ],
+     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "jobLastDispatchId": "f7d3ed810fc748258c1a73a2199c8a2b",
+     "route": "test",
+     "isBuild": false,
+     "buildJobId": null
+    },
+    {
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "jobId": "148b2a1de0944352a3cfb3110e9f8ff1",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "85890ba675bb4298a87beee0f6af419d"
+     ],
+     "steps": [
+      {
+       "id": "85890ba675bb4298a87beee0f6af419d",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "74413d5ec9ba4b688a7add54ca586823",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "b1b40bb7bafe47249de91c825d14fea6",
+     "route": "test",
+     "isBuild": false,
+     "buildJobId": "48c3b7763886441dafd7fdcb5550116f"
+    }
+   ],
+   "log": [],
+   "skipped": [],
+   "errors": [],
+   "counts": {
+    "test": 4,
+    "log": 0,
+    "skipped": 0
+   }
+  },
+  "step_4_cases": {
+   "_doc": {
+    "step": "step_4_cases",
+    "title": "第 4 步 测试用例取证（T6）",
+    "source": "openLiBing 测试报告页 + 用例日志下载",
+    "criteria": "取失败任务的失败用例、错误信息、深度学习命中行，并下载用例日志到 case_logs/",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-03 09:56:51",
+    "component": "Triton_Ascend",
+    "pipeline": "Ascend",
+    "date": "2026-12-02"
+   },
+   "results": [
+    {
+     "route": "test",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "rn": 163,
+     "st": "12-02 08:00",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+     "jobId": "16d2f9eb2d37439db7446b66784dbe39",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "8d464b3b196a40a39cb8c1140cc9b03a"
+     ],
+     "steps": [
+      {
+       "id": "8d464b3b196a40a39cb8c1140cc9b03a",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "5862d927fd2f438193ef10160ab98d24",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "b0a21d94a5e545f3b38f376334f534b7",
+     "code": 200,
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "failedCases": [],
+     "empty": true
+    },
+    {
+     "route": "test",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "rn": 164,
+     "st": "12-02 14:27",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "900074857a244202abf45147e595f828",
+     "jobId": "67c220094c364f8abbe7235f536531e5",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "423b495093eb4fdbbe50459f3f28236d"
+     ],
+     "steps": [
+      {
+       "id": "423b495093eb4fdbbe50459f3f28236d",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "ac7b4b189973419a92d189130b836d33",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "77673322bc9a42fd94292a79b9cca469",
+     "code": 200,
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "failedCases": [],
+     "empty": true
+    },
+    {
+     "route": "test",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "jobId": "146f14bcf5c8479783cef08fc6ddf0f8",
+     "jobName": "test",
+     "stepIds": [
+      "b4fdf87d807c4de5b8da6dd65a047a07"
+     ],
+     "steps": [
+      {
+       "id": "b4fdf87d807c4de5b8da6dd65a047a07",
+       "name": "test",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+       "lastDispatchId": "89ab158dfea34435a3eb0fb6724366d0",
+       "jobIdParam": null
+      }
+     ],
+     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "jobLastDispatchId": "f7d3ed810fc748258c1a73a2199c8a2b",
+     "code": 200,
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "failedCases": [],
+     "empty": true
+    },
+    {
+     "route": "test",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "jobId": "148b2a1de0944352a3cfb3110e9f8ff1",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "85890ba675bb4298a87beee0f6af419d"
+     ],
+     "steps": [
+      {
+       "id": "85890ba675bb4298a87beee0f6af419d",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "74413d5ec9ba4b688a7add54ca586823",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "b1b40bb7bafe47249de91c825d14fea6",
+     "code": 200,
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "failedCases": [],
+     "empty": true
+    }
+   ],
+   "caseErrors": [],
+   "errors": [],
+   "counts": {
+    "tasks": 4,
+    "failedCases": 0,
+    "caseLogs": 0,
+    "caseErrors": 0
+   }
+  },
+  "step_5_logs": {
+   "_doc": {
+    "step": "step_5_logs",
+    "title": "第 5 步 任务日志取证（T5）",
+    "source": "openLiBing 任务日志导出/分页接口",
+    "criteria": "对每个失败任务导出整份日志落 job_logs/，并按关键字扫描错误行",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-03 09:56:51",
+    "component": "Triton_Ascend",
+    "pipeline": "Ascend",
+    "date": "2026-12-02"
+   },
+   "results": [
+    {
+     "route": "log",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "rn": 163,
+     "st": "12-02 08:00",
+     "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+     "jobId": "16d2f9eb2d37439db7446b66784dbe39",
+     "jobName": "Test_Triton_Ascend",
+     "fallback": true,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "logFile": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "logBytes": 51948,
+     "logLines": 495,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "errorLines": [
+      "L137: [2026/12/02 14:02:25.778 GMT+08:00] 2026-12-02 14:02:25 ERROR 404: Not Found.",
+      "L433: [2026/12/02 14:02:26.353 GMT+08:00] 2026-12-02 14:02:26 ERROR 404: Not Found.",
+      "L485: [2026/12/02 14:02:34.290 GMT+08:00] 2026-12-02 14:02:33,159 - ERROR - Failed to upload files to OpenLibing: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L486: [2026/12/02 14:02:34.290 GMT+08:00] Traceback (most recent call last):",
+      "L490: [2026/12/02 14:02:34.290 GMT+08:00]     raise HTTPError(http_error_msg, response=self)",
+      "L491: [2026/12/02 14:02:34.290 GMT+08:00] requests.exceptions.HTTPError: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L492: [2026/12/02 14:02:34.290 GMT+08:00] 2026-12-02 14:02:33,160 - ERROR - Upload failed: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L493: [2026/12/02 14:02:34.319 GMT+08:00] [ERROR]  : script returned exit code 1, exitMessage is: command run failed",
+      "L495: [2026/12/02 14:02:39.867 GMT+08:00] Finished: FAILURE"
+     ]
+    },
+    {
+     "route": "log",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "rn": 164,
+     "st": "12-02 14:27",
+     "rid": "900074857a244202abf45147e595f828",
+     "jobId": "67c220094c364f8abbe7235f536531e5",
+     "jobName": "Test_Triton_Ascend",
+     "fallback": true,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "logFile": "job_logs/95_Ascend_164_Test_Triton_Ascend.log",
+     "logBytes": 20367,
+     "logLines": 220,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "errorLines": [
+      "L137: [2026/12/02 16:06:38.884 GMT+08:00] 2026-12-02 16:06:38 ERROR 404: Not Found.",
+      "L184: [2026/12/02 16:06:39.168 GMT+08:00] 2026-12-02 16:06:39 ERROR 404: Not Found.",
+      "L216: [2026/12/02 16:06:39.452 GMT+08:00] 2026-12-02 16:06:39 ERROR 429: (no description).",
+      "L218: [2026/12/02 16:06:39.482 GMT+08:00] [ERROR]  : script returned exit code 8, exitMessage is: command run failed",
+      "L220: [2026/12/02 16:06:44.413 GMT+08:00] Finished: FAILURE"
+     ]
+    },
+    {
+     "route": "log",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "jobId": "146f14bcf5c8479783cef08fc6ddf0f8",
+     "jobName": "test",
+     "fallback": true,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}"
+     ],
+     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "logFile": "job_logs/97_Ascend_165_test.log",
+     "logBytes": 370,
+     "logLines": 3,
+     "download": "paging",
+     "truncated": true,
+     "excerpt": null,
+     "errorLines": [
+      "L1: [2026/12/02 18:34:57.607 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.",
+      "L2: [2026/12/02 18:34:57.608 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
+     ]
+    },
+    {
+     "route": "log",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "jobId": "148b2a1de0944352a3cfb3110e9f8ff1",
+     "jobName": "Test_Triton_Ascend",
+     "fallback": true,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "logFile": "job_logs/96_Ascend_165_Test_Triton_Ascend.log",
+     "logBytes": 12642,
+     "logLines": 130,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "errorLines": [
+      "L126: [2026/12/02 18:35:56.971 GMT+08:00] 2026-12-02 18:35:56 ERROR 404: Not Found.",
+      "L128: [2026/12/02 18:35:57.000 GMT+08:00] [ERROR]  : script returned exit code 8, exitMessage is: command run failed",
+      "L130: [2026/12/02 18:36:01.287 GMT+08:00] Finished: FAILURE"
+     ]
+    }
+   ],
+   "errors": [
+    {
+     "key": "Triton_Ascend|Ascend",
+     "rn": 165,
+     "jobName": "test",
+     "err": "export failed: create: 查询执行任务日志信息失败（已重试 3 次）"
+    }
+   ],
+   "counts": {
+    "tasks": 4,
+    "logFiles": 4,
+    "errorLines": 19
+   }
+  },
+  "step_5b_subtasks": {
+   "_doc": {
+    "step": "step_5b_subtasks",
+    "title": "第 5b 步 buildflow 子任务下钻（T7）",
+    "source": "openLiBing buildflow 子任务页",
+    "criteria": "对 buildflow 任务的失败子任务逐个取真实编译报错与子任务日志",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-03 09:56:51",
+    "component": "Triton_Ascend",
+    "pipeline": "Ascend",
+    "date": "2026-12-02"
+   },
+   "items": [],
+   "counts": {
+    "tasks": 0,
+    "subTasks": 0,
+    "failed": 0,
+    "logs": 0
+   }
+  },
+  "step_5c_github": {
+   "_doc": {
+    "step": "step_5c_github",
+    "title": "第 5c 步 GitHub 平台运行取证",
+    "source": "GitHub Actions API（jobs / logs / 测试结果）",
+    "criteria": "对 github 平台运行按 job 分流取日志，测试 job 解析测试结果定位到用例",
+    "dateField": "run.updated_at（等价于执行结束时间）",
+    "generatedAt": "2026-12-03 09:56:51",
+    "component": "Triton_Ascend",
+    "pipeline": "Ascend",
+    "date": "2026-12-02"
+   },
+   "results": [],
+   "errors": [],
+   "counts": {
+    "runs": 0,
+    "jobs": 0,
+    "missing": 0
+   }
+  },
+  "step_6_records": {
+   "_doc": {
+    "step": "step_6_records",
+    "title": "第 6 步 证据合并与执行记录",
+    "source": "第 2~5c 步归档产物",
+    "criteria": "以「一次执行」为最小单位合并任务、用例、错误信息、证据与构建编号，形成可直接展示与逐条分析的记录",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-03 09:56:51",
+    "component": "Triton_Ascend",
+    "pipeline": "Ascend",
+    "date": "2026-12-02",
+    "recordCount": 3
+   },
+   "date": "2026-12-02",
+   "component": "Triton_Ascend",
+   "pipeline": "Ascend",
+   "counts": {
+    "records": 3,
+    "tasks": 8,
+    "cases": 0,
+    "errorMessages": 20
+   },
+   "pathBase": "记录正文在本文件顶层 records[]（不再拆 records/run_<构建号>.json）",
+   "recordDoc": "单条执行记录：任务/用例/错误信息/证据/定性/置信度/构建编号（每条记录不再单独带 _doc，题头见本字段）"
+  }
+ },
+ "stepIndex": [
+  {
+   "step": "step_1_lights",
+   "bytes": 2524,
+   "title": "第 1 步 夜间统计与待分析圈定",
+   "source": "openLiBing 夜间统计看板（产品维度指标）",
+   "criteria": "默认取「前一个工作日」单日（跳过周末与法定节假日，config.date_range 留空时生效）：取 config.products 指定的开源组件在该日的版本可用度/编译成功率，比率按我们采集到的执行记录重算（归档只存数值，不存黄/绿/红）；本产品下任一指标未达 100%（或版本不可用）的流水线进入待分析集合",
+   "dateField": "统计区间（start~end，含端点）"
+  },
+  {
+   "step": "step_2_runs",
+   "bytes": 5871,
+   "title": "第 2 步 执行记录圈定（N2）",
+   "source": "openLiBing 流水线 N2 执行列表",
+   "criteria": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）；仅保留工作日；VA 轨道=当日无 isVersionAvailable=true 的待查运行，BS 轨道=豁免日补圈的 Build* 失败运行",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_3_tasks",
+   "bytes": 4473,
+   "title": "第 3 步 失败任务分流（T4）",
+   "source": "openLiBing 流水线运行详情（任务列表）",
+   "criteria": "仅取状态为失败的任务；UNSELECTED/CANCELED/IGNORED/INIT 跳过；含测试结果的任务走测试取证（第 4 步），其余走日志取证（第 5 步），github 平台运行改走第 5c 步",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_4_cases",
+   "bytes": 4627,
+   "title": "第 4 步 测试用例取证（T6）",
+   "source": "openLiBing 测试报告页 + 用例日志下载",
+   "criteria": "取失败任务的失败用例、错误信息、深度学习命中行，并下载用例日志到 case_logs/",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_5_logs",
+   "bytes": 5451,
+   "title": "第 5 步 任务日志取证（T5）",
+   "source": "openLiBing 任务日志导出/分页接口",
+   "criteria": "对每个失败任务导出整份日志落 job_logs/，并按关键字扫描错误行",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_5b_subtasks",
+   "bytes": 464,
+   "title": "第 5b 步 buildflow 子任务下钻（T7）",
+   "source": "openLiBing buildflow 子任务页",
+   "criteria": "对 buildflow 任务的失败子任务逐个取真实编译报错与子任务日志",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_5c_github",
+   "bytes": 511,
+   "title": "第 5c 步 GitHub 平台运行取证",
+   "source": "GitHub Actions API（jobs / logs / 测试结果）",
+   "criteria": "对 github 平台运行按 job 分流取日志，测试 job 解析测试结果定位到用例",
+   "dateField": "run.updated_at（等价于执行结束时间）"
+  },
+  {
+   "step": "step_6_records",
+   "bytes": 854,
+   "title": "第 6 步 证据合并与执行记录",
+   "source": "第 2~5c 步归档产物",
+   "criteria": "以「一次执行」为最小单位合并任务、用例、错误信息、证据与构建编号，形成可直接展示与逐条分析的记录",
+   "dateField": "pipelineRunEndtime"
+  }
+ ],
+ "records": [
+  {
+   "recordId": "Triton_Ascend|Ascend#163",
+   "date": "2026-12-02",
+   "component": "Triton_Ascend",
+   "pipeline": "Ascend",
+   "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+   "platform": "codearts",
+   "buildNumber": 163,
+   "pipelineRunId": "c94a7cbc365145b5b8087d7aaffc4561",
+   "status": "FAILED",
+   "failedTaskType": "测试任务",
+   "startedAt": "2026-12-02T08:00:40",
+   "endedAt": "2026-12-02T14:02:39",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-02T14:02:39",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": 1,
+    "dims": [
+     "va",
+     "bs"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=c94a7cbc365145b5b8087d7aaffc4561",
+    "detail": null,
+    "github": null
+   },
+   "tasks": [
+    {
+     "jobName": "Test_Triton_Ascend",
+     "type": "test",
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "cases": [],
+     "emptyTestResult": true,
+     "stepErrMsgs": []
+    },
+    {
+     "jobName": "Test_Triton_Ascend",
+     "type": "log",
+     "fallback": true,
+     "logFile": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "logBytes": 51948,
+     "logLines": 495,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "errorLines": [
+      "L137: [2026/12/02 14:02:25.778 GMT+08:00] 2026-12-02 14:02:25 ERROR 404: Not Found.",
+      "L433: [2026/12/02 14:02:26.353 GMT+08:00] 2026-12-02 14:02:26 ERROR 404: Not Found.",
+      "L485: [2026/12/02 14:02:34.290 GMT+08:00] 2026-12-02 14:02:33,159 - ERROR - Failed to upload files to OpenLibing: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L486: [2026/12/02 14:02:34.290 GMT+08:00] Traceback (most recent call last):",
+      "L490: [2026/12/02 14:02:34.290 GMT+08:00]     raise HTTPError(http_error_msg, response=self)",
+      "L491: [2026/12/02 14:02:34.290 GMT+08:00] requests.exceptions.HTTPError: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L492: [2026/12/02 14:02:34.290 GMT+08:00] 2026-12-02 14:02:33,160 - ERROR - Upload failed: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L493: [2026/12/02 14:02:34.319 GMT+08:00] [ERROR]  : script returned exit code 1, exitMessage is: command run failed",
+      "L495: [2026/12/02 14:02:39.867 GMT+08:00] Finished: FAILURE"
+     ],
+     "subTasks": []
+    }
+   ],
+   "cases": [],
+   "errorMessages": [
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "line": 137,
+     "level": "LOG",
+     "text": "[2026/12/02 14:02:25.778 GMT+08:00] 2026-12-02 14:02:25 ERROR 404: Not Found."
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "line": 433,
+     "level": "LOG",
+     "text": "[2026/12/02 14:02:26.353 GMT+08:00] 2026-12-02 14:02:26 ERROR 404: Not Found."
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "line": 485,
+     "level": "LOG",
+     "text": "[2026/12/02 14:02:34.290 GMT+08:00] 2026-12-02 14:02:33,159 - ERROR - Failed to upload files to OpenLibing: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload"
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "line": 486,
+     "level": "LOG",
+     "text": "[2026/12/02 14:02:34.290 GMT+08:00] Traceback (most recent call last):"
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "line": 491,
+     "level": "LOG",
+     "text": "[2026/12/02 14:02:34.290 GMT+08:00] requests.exceptions.HTTPError: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload"
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "line": 492,
+     "level": "LOG",
+     "text": "[2026/12/02 14:02:34.290 GMT+08:00] 2026-12-02 14:02:33,160 - ERROR - Upload failed: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload"
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "line": 493,
+     "level": "LOG",
+     "text": "[2026/12/02 14:02:34.319 GMT+08:00] [ERROR]  : script returned exit code 1, exitMessage is: command run failed"
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
+     "line": 495,
+     "level": "LOG",
+     "text": "[2026/12/02 14:02:39.867 GMT+08:00] Finished: FAILURE"
+    }
+   ],
+   "evidence": {
+    "files": [
+     "job_logs/94_Ascend_163_Test_Triton_Ascend.log"
+    ],
+    "missing": [
+     "Test_Triton_Ascend"
+    ],
+    "github": null
+   },
+   "counts": {
+    "tasks": 2,
+    "testTasks": 1,
+    "logTasks": 1,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 8,
+    "evidenceFiles": 1
+   },
+   "verdict": {
+    "category": "env_not_ready",
+    "text": "用例未拉起（测试环境异常）",
+    "confidence": 0.5,
+    "level": "中",
+    "basis": [
+     "test 任务 Test_Triton_Ascend 测试结果为空（用例未拉起），已回退整 job 日志",
+     "基线 0.30",
+     "证据文件落盘 1 份 +0.25",
+     "任务日志命中错误行 +0.15",
+     "任务 Test_Triton_Ascend 无任何证据 −0.20"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": "Failed to upload files to OpenLibing: 413 Client Error: Request Entity Too Large",
+    "issueType": "基础设施/平台",
+    "issueDetail": "测试结果上传被平台同步接口以请求体过大拒绝",
+    "rootCause": "测试用例本身已跑完并通过，失败发生在结果回传环节：作业把 metadata_all.xml 等结果文件上传到平台的测试元数据同步接口，被网关以「请求实体过大」拒绝，上传脚本抛错退出，作业据此判失败。问题在结果上传通道的请求体上限，不是被测组件或用例的缺陷。",
+    "advice": "该次上传的 metadata_all.xml 约 1MB，已超出平台同步接口的请求体上限：在上传脚本里对大结果文件做压缩或分片后再上传，或放宽平台侧同步接口的请求体上限，落地后重跑确认上传成功。\n\n验证方式：重跑该流水线，结果上传接口返回 200、作业退出码为 0，日志中不再出现请求实体过大的报错。",
+    "cites": [
+     "job_logs/94_Ascend_163_Test_Triton_Ascend.log:L485"
+    ],
+    "possibilities": [],
+    "keyErrorCheck": "命中 job_logs/94_Ascend_163_Test_Triton_Ascend.log:L485",
+    "updatedAt": "2026-12-03 10:05:57",
+    "firstAnalyzedAt": "2026-12-03 10:05:57",
+    "revisions": 1,
+    "source": "agent"
+   }
+  },
+  {
+   "recordId": "Triton_Ascend|Ascend#164",
+   "date": "2026-12-02",
+   "component": "Triton_Ascend",
+   "pipeline": "Ascend",
+   "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+   "platform": "codearts",
+   "buildNumber": 164,
+   "pipelineRunId": "900074857a244202abf45147e595f828",
+   "status": "FAILED",
+   "failedTaskType": "测试任务",
+   "startedAt": "2026-12-02T14:27:55",
+   "endedAt": "2026-12-02T16:06:46",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-02T16:06:46",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": 1,
+    "dims": [
+     "va",
+     "bs"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=900074857a244202abf45147e595f828",
+    "detail": null,
+    "github": null
+   },
+   "tasks": [
+    {
+     "jobName": "Test_Triton_Ascend",
+     "type": "test",
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "cases": [],
+     "emptyTestResult": true,
+     "stepErrMsgs": []
+    },
+    {
+     "jobName": "Test_Triton_Ascend",
+     "type": "log",
+     "fallback": true,
+     "logFile": "job_logs/95_Ascend_164_Test_Triton_Ascend.log",
+     "logBytes": 20367,
+     "logLines": 220,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "errorLines": [
+      "L137: [2026/12/02 16:06:38.884 GMT+08:00] 2026-12-02 16:06:38 ERROR 404: Not Found.",
+      "L184: [2026/12/02 16:06:39.168 GMT+08:00] 2026-12-02 16:06:39 ERROR 404: Not Found.",
+      "L216: [2026/12/02 16:06:39.452 GMT+08:00] 2026-12-02 16:06:39 ERROR 429: (no description).",
+      "L218: [2026/12/02 16:06:39.482 GMT+08:00] [ERROR]  : script returned exit code 8, exitMessage is: command run failed",
+      "L220: [2026/12/02 16:06:44.413 GMT+08:00] Finished: FAILURE"
+     ],
+     "subTasks": []
+    }
+   ],
+   "cases": [],
+   "errorMessages": [
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/95_Ascend_164_Test_Triton_Ascend.log",
+     "line": 137,
+     "level": "LOG",
+     "text": "[2026/12/02 16:06:38.884 GMT+08:00] 2026-12-02 16:06:38 ERROR 404: Not Found."
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/95_Ascend_164_Test_Triton_Ascend.log",
+     "line": 184,
+     "level": "LOG",
+     "text": "[2026/12/02 16:06:39.168 GMT+08:00] 2026-12-02 16:06:39 ERROR 404: Not Found."
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/95_Ascend_164_Test_Triton_Ascend.log",
+     "line": 216,
+     "level": "LOG",
+     "text": "[2026/12/02 16:06:39.452 GMT+08:00] 2026-12-02 16:06:39 ERROR 429: (no description)."
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/95_Ascend_164_Test_Triton_Ascend.log",
+     "line": 218,
+     "level": "LOG",
+     "text": "[2026/12/02 16:06:39.482 GMT+08:00] [ERROR]  : script returned exit code 8, exitMessage is: command run failed"
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/95_Ascend_164_Test_Triton_Ascend.log",
+     "line": 220,
+     "level": "LOG",
+     "text": "[2026/12/02 16:06:44.413 GMT+08:00] Finished: FAILURE"
+    }
+   ],
+   "evidence": {
+    "files": [
+     "job_logs/95_Ascend_164_Test_Triton_Ascend.log"
+    ],
+    "missing": [
+     "Test_Triton_Ascend"
+    ],
+    "github": null
+   },
+   "counts": {
+    "tasks": 2,
+    "testTasks": 1,
+    "logTasks": 1,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 5,
+    "evidenceFiles": 1
+   },
+   "verdict": {
+    "category": "env_not_ready",
+    "text": "用例未拉起（测试环境异常）",
+    "confidence": 0.5,
+    "level": "中",
+    "basis": [
+     "test 任务 Test_Triton_Ascend 测试结果为空（用例未拉起），已回退整 job 日志",
+     "基线 0.30",
+     "证据文件落盘 1 份 +0.25",
+     "任务日志命中错误行 +0.15",
+     "任务 Test_Triton_Ascend 无任何证据 −0.20"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": "ERROR 429: (no description).",
+    "issueType": "网络/下载失败",
+    "issueDetail": "拉取上传脚本被代码托管侧限流拒绝",
+    "rootCause": "失败在结果上传的准备步骤：作业需要先到代码托管仓拉取上传脚本 upload_to_openlibing.py，该请求被对端以 429（请求过多/限流）拒绝，下载工具以退出码 8 结束，作业随即判失败。测试用例本身未受影响，问题在代码托管侧对该文件的下载限流。",
+    "advice": "改用不易命中限流的方式获取上传脚本：下载增加带退避的重试，或将脚本随仓库分发、走内部镜像，避免每次运行都请求同一地址。\n\n验证方式：重跑该流水线，upload_to_openlibing.py 能正常下载、作业退出码为 0，日志中不再出现 429。",
+    "cites": [
+     "job_logs/95_Ascend_164_Test_Triton_Ascend.log:L216"
+    ],
+    "possibilities": [],
+    "keyErrorCheck": "命中 job_logs/95_Ascend_164_Test_Triton_Ascend.log:L216",
+    "updatedAt": "2026-12-03 10:05:57",
+    "firstAnalyzedAt": "2026-12-03 10:05:57",
+    "revisions": 1,
+    "source": "agent"
+   }
+  },
+  {
+   "recordId": "Triton_Ascend|Ascend#165",
+   "date": "2026-12-02",
+   "component": "Triton_Ascend",
+   "pipeline": "Ascend",
+   "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+   "platform": "codearts",
+   "buildNumber": 165,
+   "pipelineRunId": "95f2c4caac004b06a9016dd1982f46a1",
+   "status": "FAILED",
+   "failedTaskType": "测试任务",
+   "startedAt": "2026-12-02T17:00:26",
+   "endedAt": "2026-12-02T18:35:59",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-02T18:35:59",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": 1,
+    "dims": [
+     "va",
+     "bs"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=95f2c4caac004b06a9016dd1982f46a1",
+    "detail": null,
+    "github": null
+   },
+   "tasks": [
+    {
+     "jobName": "test",
+     "type": "test",
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "cases": [],
+     "emptyTestResult": true,
+     "stepErrMsgs": []
+    },
+    {
+     "jobName": "Test_Triton_Ascend",
+     "type": "test",
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "cases": [],
+     "emptyTestResult": true,
+     "stepErrMsgs": []
+    },
+    {
+     "jobName": "test",
+     "type": "log",
+     "fallback": true,
+     "logFile": "job_logs/97_Ascend_165_test.log",
+     "logBytes": 370,
+     "logLines": 3,
+     "download": "paging",
+     "truncated": true,
+     "excerpt": null,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}"
+     ],
+     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "errorLines": [
+      "L1: [2026/12/02 18:34:57.607 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.",
+      "L2: [2026/12/02 18:34:57.608 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
+     ],
+     "subTasks": []
+    },
+    {
+     "jobName": "Test_Triton_Ascend",
+     "type": "log",
+     "fallback": true,
+     "logFile": "job_logs/96_Ascend_165_Test_Triton_Ascend.log",
+     "logBytes": 12642,
+     "logLines": 130,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "errorLines": [
+      "L126: [2026/12/02 18:35:56.971 GMT+08:00] 2026-12-02 18:35:56 ERROR 404: Not Found.",
+      "L128: [2026/12/02 18:35:57.000 GMT+08:00] [ERROR]  : script returned exit code 8, exitMessage is: command run failed",
+      "L130: [2026/12/02 18:36:01.287 GMT+08:00] Finished: FAILURE"
+     ],
+     "subTasks": []
+    }
+   ],
+   "cases": [],
+   "errorMessages": [
+    {
+     "task": "test",
+     "source": "job_logs/97_Ascend_165_test.log",
+     "line": 1,
+     "level": "LOG",
+     "text": "[2026/12/02 18:34:57.607 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error."
+    },
+    {
+     "task": "test",
+     "source": "job_logs/97_Ascend_165_test.log",
+     "line": 2,
+     "level": "LOG",
+     "text": "[2026/12/02 18:34:57.608 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
+    },
+    {
+     "task": "test",
+     "source": "job_logs/97_Ascend_165_test.log",
+     "line": null,
+     "level": "JOB",
+     "text": "步骤test执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "isWrapper": true
+    },
+    {
+     "task": "test",
+     "source": "job_logs/97_Ascend_165_test.log",
+     "line": null,
+     "level": "STEP",
+     "text": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "isWrapper": true
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/96_Ascend_165_Test_Triton_Ascend.log",
+     "line": 126,
+     "level": "LOG",
+     "text": "[2026/12/02 18:35:56.971 GMT+08:00] 2026-12-02 18:35:56 ERROR 404: Not Found."
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/96_Ascend_165_Test_Triton_Ascend.log",
+     "line": 128,
+     "level": "LOG",
+     "text": "[2026/12/02 18:35:57.000 GMT+08:00] [ERROR]  : script returned exit code 8, exitMessage is: command run failed"
+    },
+    {
+     "task": "Test_Triton_Ascend",
+     "source": "job_logs/96_Ascend_165_Test_Triton_Ascend.log",
+     "line": 130,
+     "level": "LOG",
+     "text": "[2026/12/02 18:36:01.287 GMT+08:00] Finished: FAILURE"
+    }
+   ],
+   "evidence": {
+    "files": [
+     "job_logs/96_Ascend_165_Test_Triton_Ascend.log",
+     "job_logs/97_Ascend_165_test.log"
+    ],
+    "missing": [
+     "Test_Triton_Ascend",
+     "test"
+    ],
+    "github": null
+   },
+   "counts": {
+    "tasks": 4,
+    "testTasks": 2,
+    "logTasks": 2,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 7,
+    "evidenceFiles": 2
+   },
+   "verdict": {
+    "category": "env_not_ready",
+    "text": "用例未拉起（测试环境异常）",
+    "confidence": 0.3,
+    "level": "低",
+    "basis": [
+     "test 任务 test 测试结果为空（用例未拉起），已回退整 job 日志",
+     "基线 0.30",
+     "证据文件落盘 2 份 +0.25",
+     "任务日志命中错误行 +0.15",
+     "任务 test 无任何证据 −0.20",
+     "任务 Test_Triton_Ascend 无任何证据 −0.20"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": "ERROR 404: Not Found.",
+    "issueType": "网络/下载失败",
+    "issueDetail": "结果目录返回 404 致测试任务取数失败",
+    "rootCause": "失败在测试任务取结果环节：作业从平台结果目录拉取本次运行的 pipeline_results 时该地址返回 404（结果目录不存在或未生成），下载工具以退出码 8 结束，测试任务判失败，外层调度步骤随之报任务执行失败。问题在结果数据缺失或结果地址失效，不是用例断言失败。",
+    "advice": "核对该次运行的结果目录是否已在平台侧生成；若上游未产出结果文件，先修复产出环节再重跑。\n\n验证方式：重跑该流水线，结果目录可正常下载（返回 200），测试任务退出码为 0、日志中不再出现 404。",
+    "cites": [
+     "job_logs/96_Ascend_165_Test_Triton_Ascend.log:L126"
+    ],
+    "possibilities": [],
+    "keyErrorCheck": "命中 job_logs/96_Ascend_165_Test_Triton_Ascend.log:L126",
+    "updatedAt": "2026-12-03 10:05:57",
+    "firstAnalyzedAt": "2026-12-03 10:05:57",
+    "revisions": 1,
+    "source": "agent"
+   }
+  }
+ ]
+}

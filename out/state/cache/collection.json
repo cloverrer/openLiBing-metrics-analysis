@@ -1,30 +1,191 @@
 {
  "version": 2,
  "lastFetch": {
-  "at": "2026-12-02 09:21:34",
-  "start": "2026-12-01",
-  "end": "2026-12-01",
-  "runsWritten": 4,
-  "runsComplete": 2
+  "at": "2026-12-03 09:56:51",
+  "start": "2026-12-02",
+  "end": "2026-12-02",
+  "runsWritten": 18,
+  "runsComplete": 11
  },
  "runs": {
-  "MindStudio|Mindformers#6e7e6dc634534e81bdfb7c9b626bc97d": {
-   "key": "MindStudio|Mindformers",
-   "rn": 7,
-   "rid": "6e7e6dc634534e81bdfb7c9b626bc97d",
+  "AscendForPyTorch|pytorch_master#5e288fa466724115a95f16b9f7cf84d7": {
+   "key": "AscendForPyTorch|pytorch_master",
+   "rn": 1,
+   "rid": "5e288fa466724115a95f16b9f7cf84d7",
    "status": "FAILED",
-   "st": "12-01 07:01",
-   "startISO": "2026-12-01T07:01:07",
-   "endISO": "2026-12-01T08:10:13",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=6841f28235e24fa19107eec6f0c1753a&projectId=300037&pipelineRunId=6e7e6dc634534e81bdfb7c9b626bc97d",
+   "st": "12-02 03:30",
+   "startISO": "2026-12-02T03:30:54",
+   "endISO": "2026-12-02T05:49:41",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=dcc1073c975f435d88d2374ce2329e6d&projectId=4&pipelineRunId=5e288fa466724115a95f16b9f7cf84d7",
    "detailUrl": null,
-   "collectedAt": "2026-12-02 09:21:34",
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "AscendForPyTorch",
+    "projectId": 4,
+    "pipelineId": "dcc1073c975f435d88d2374ce2329e6d",
+    "pipeline": "pytorch_master",
+    "pipelineName": "Nightly-CI-Version-pipeline_pytorch_master",
+    "platform": "gitcode"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": null,
+   "caseErrors": [],
+   "errors": [
+    {
+     "src": "step3",
+     "key": "AscendForPyTorch|pytorch_master",
+     "rn": 1,
+     "err": "T4 重试 2 次后仍失败"
+    }
+   ],
+   "complete": false,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/AscendForPyTorch/pytorch_master"
+  },
+  "MindIE|MindIE-SD#13172c3e79a343688aa1acb9c05a20ef": {
+   "key": "MindIE|MindIE-SD",
+   "rn": 136,
+   "rid": "13172c3e79a343688aa1acb9c05a20ef",
+   "status": "CANCELED",
+   "st": "12-02 16:14",
+   "startISO": "2026-12-02T16:14:30",
+   "endISO": "2026-12-02T16:40:51",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=921e6a7215ec4bf3972bbe13e9e41bb6&projectId=300036&pipelineRunId=13172c3e79a343688aa1acb9c05a20ef",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "MindIE",
+    "projectId": 300036,
+    "pipelineId": "921e6a7215ec4bf3972bbe13e9e41bb6",
+    "pipeline": "MindIE-SD",
+    "pipelineName": "Nightly-CI-Component-pipeline_MindIE-SD",
+    "platform": "codearts"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": null,
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/MindIE/MindIE-SD"
+  },
+  "MindIE|MindIE-Motor#ae1c93440fee4d9dbc8a90372303e09c": {
+   "key": "MindIE|MindIE-Motor",
+   "rn": 157,
+   "rid": "ae1c93440fee4d9dbc8a90372303e09c",
+   "status": "CANCELED",
+   "st": "12-02 11:34",
+   "startISO": "2026-12-02T11:34:20",
+   "endISO": "2026-12-02T14:21:04",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=d05b26dfc2e5450e8fff23ddf4cd0eb6&projectId=300036&pipelineRunId=ae1c93440fee4d9dbc8a90372303e09c",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "MindIE",
+    "projectId": 300036,
+    "pipelineId": "d05b26dfc2e5450e8fff23ddf4cd0eb6",
+    "pipeline": "MindIE-Motor",
+    "pipelineName": "Nightly-CI-Component-pipeline_MindIE-Motor",
+    "platform": "codearts"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": null,
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/MindIE/MindIE-Motor"
+  },
+  "MindStudio|ops-nn#229ddd316b8b4d4b86acef3b30eac9aa": {
+   "key": "MindStudio|ops-nn",
+   "rn": 28,
+   "rid": "229ddd316b8b4d4b86acef3b30eac9aa",
+   "status": "FAILED",
+   "st": "12-02 02:02",
+   "startISO": "2026-12-02T02:02:14",
+   "endISO": "2026-12-02T06:33:55",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=3c2a2d632c444838a463290236594cfd&projectId=300037&pipelineRunId=229ddd316b8b4d4b86acef3b30eac9aa",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "MindStudio",
+    "projectId": 300037,
+    "pipelineId": "3c2a2d632c444838a463290236594cfd",
+    "pipeline": "ops-nn",
+    "pipelineName": "Nightly-CI-Component-pipeline_ops-nn",
+    "platform": "gitcode"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": null,
+   "caseErrors": [],
+   "errors": [
+    {
+     "src": "step3",
+     "key": "MindStudio|ops-nn",
+     "rn": 28,
+     "err": "T4 重试 2 次后仍失败"
+    }
+   ],
+   "complete": false,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/MindStudio/ops-nn"
+  },
+  "MindStudio|ops-nn#176e95e4e634441aac23005b50752caf": {
+   "key": "MindStudio|ops-nn",
+   "rn": 29,
+   "rid": "176e95e4e634441aac23005b50752caf",
+   "status": "FAILED",
+   "st": "12-02 14:17",
+   "startISO": "2026-12-02T14:17:33",
+   "endISO": "2026-12-02T19:05:34",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=3c2a2d632c444838a463290236594cfd&projectId=300037&pipelineRunId=176e95e4e634441aac23005b50752caf",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "MindStudio",
+    "projectId": 300037,
+    "pipelineId": "3c2a2d632c444838a463290236594cfd",
+    "pipeline": "ops-nn",
+    "pipelineName": "Nightly-CI-Component-pipeline_ops-nn",
+    "platform": "gitcode"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": null,
+   "caseErrors": [],
+   "errors": [
+    {
+     "src": "step3",
+     "key": "MindStudio|ops-nn",
+     "rn": 29,
+     "err": "T4 重试 2 次后仍失败"
+    }
+   ],
+   "complete": false,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/MindStudio/ops-nn"
+  },
+  "MindStudio|Mindformers#12cc546945bb46818a9990217fa2262e": {
+   "key": "MindStudio|Mindformers",
+   "rn": 8,
+   "rid": "12cc546945bb46818a9990217fa2262e",
+   "status": "FAILED",
+   "st": "12-02 07:01",
+   "startISO": "2026-12-02T07:01:42",
+   "endISO": "2026-12-02T08:12:14",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=6841f28235e24fa19107eec6f0c1753a&projectId=300037&pipelineRunId=12cc546945bb46818a9990217fa2262e",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
    "pipelineMeta": {
     "product": "MindStudio",
     "projectId": 300037,
     "pipelineId": "6841f28235e24fa19107eec6f0c1753a",
     "pipeline": "Mindformers",
-    "pipelineName": "Nightly-CI-Version-pipeline_Mindformers",
+    "pipelineName": "Nightly-CI-Component_Mindformers",
     "platform": "gitcode"
    },
    "tasks": [],
@@ -36,30 +197,30 @@
     {
      "src": "step3",
      "key": "MindStudio|Mindformers",
-     "rn": 7,
+     "rn": 8,
      "err": "T4 重试 2 次后仍失败"
     }
    ],
    "complete": false,
-   "archiveDir": "archive/2026/2026-12/2026-12-01/MindStudio/Mindformers"
+   "archiveDir": "archive/2026/2026-12/2026-12-02/MindStudio/Mindformers"
   },
-  "Ascend-CANN|Mindformers#6e7e6dc634534e81bdfb7c9b626bc97d": {
-   "key": "Ascend-CANN|Mindformers",
-   "rn": 7,
-   "rid": "6e7e6dc634534e81bdfb7c9b626bc97d",
+  "MindStudio|ops-cv#a99000a64f7d4ebf83f8699cd6c37809": {
+   "key": "MindStudio|ops-cv",
+   "rn": 22,
+   "rid": "a99000a64f7d4ebf83f8699cd6c37809",
    "status": "FAILED",
-   "st": "12-01 07:01",
-   "startISO": "2026-12-01T07:01:07",
-   "endISO": "2026-12-01T08:10:13",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=6841f28235e24fa19107eec6f0c1753a&projectId=300057&pipelineRunId=6e7e6dc634534e81bdfb7c9b626bc97d",
+   "st": "12-02 01:05",
+   "startISO": "2026-12-02T01:05:33",
+   "endISO": "2026-12-02T02:12:17",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=8a1bd40fe3944c10bbb52168c051cb27&projectId=300037&pipelineRunId=a99000a64f7d4ebf83f8699cd6c37809",
    "detailUrl": null,
-   "collectedAt": "2026-12-02 09:21:34",
+   "collectedAt": "2026-12-03 09:56:51",
    "pipelineMeta": {
-    "product": "Ascend-CANN",
-    "projectId": 300057,
-    "pipelineId": "6841f28235e24fa19107eec6f0c1753a",
-    "pipeline": "Mindformers",
-    "pipelineName": "Nightly-CI-Version-pipeline_Mindformers",
+    "product": "MindStudio",
+    "projectId": 300037,
+    "pipelineId": "8a1bd40fe3944c10bbb52168c051cb27",
+    "pipeline": "ops-cv",
+    "pipelineName": "Nightly-CI-Component-pipeline_ops-cv",
     "platform": "gitcode"
    },
    "tasks": [],
@@ -70,182 +231,788 @@
    "errors": [
     {
      "src": "step3",
-     "key": "Ascend-CANN|Mindformers",
-     "rn": 7,
+     "key": "MindStudio|ops-cv",
+     "rn": 22,
      "err": "T4 重试 2 次后仍失败"
     }
    ],
    "complete": false,
-   "archiveDir": "archive/2026/2026-12/2026-12-01/Ascend-CANN/Mindformers"
+   "archiveDir": "archive/2026/2026-12/2026-12-02/MindStudio/ops-cv"
   },
-  "BeiMing-I|BeiMing#79b8196217ad4039bc02baf7ffcb114a": {
-   "key": "BeiMing-I|BeiMing",
-   "rn": 293,
-   "rid": "79b8196217ad4039bc02baf7ffcb114a",
+  "MindStudio|msprof~722a80#0e7f2e7708ba47159737a57103b8bd95": {
+   "key": "MindStudio|msprof~722a80",
+   "rn": 26,
+   "rid": "0e7f2e7708ba47159737a57103b8bd95",
    "status": "FAILED",
-   "st": "12-01 12:00",
-   "startISO": "2026-12-01T12:00:48",
-   "endISO": "2026-12-01T14:49:00",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=b51d159e1b9d4c6798dcda723e1876db&projectId=300122&pipelineRunId=79b8196217ad4039bc02baf7ffcb114a",
+   "st": "12-01 04:01",
+   "startISO": "2026-12-01T04:01:35",
+   "endISO": "2026-12-02T22:24:25",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=8de50ff8f02649c5bdf68699a00e0001&projectId=300037&pipelineRunId=0e7f2e7708ba47159737a57103b8bd95",
    "detailUrl": null,
-   "collectedAt": "2026-12-02 09:21:34",
+   "collectedAt": "2026-12-03 09:56:51",
    "pipelineMeta": {
-    "product": "BeiMing-I",
-    "projectId": 300122,
-    "pipelineId": "b51d159e1b9d4c6798dcda723e1876db",
-    "pipeline": "BeiMing",
-    "pipelineName": "Nightly-CI-Version-pipeline_BeiMing",
-    "platform": "codearts"
+    "product": "MindStudio",
+    "projectId": 300037,
+    "pipelineId": "8de50ff8f02649c5bdf68699a00e0001",
+    "pipeline": "msprof~722a80",
+    "pipelineName": "Nightly-CI-Component-pipeline_msprof",
+    "platform": "gitcode"
    },
-   "tasks": [
-    {
-     "key": "BeiMing-I|BeiMing",
-     "pipeline": "BeiMing",
-     "pipelineName": "Nightly-CI-Version-pipeline_BeiMing",
-     "projectId": 300122,
-     "pipelineId": "b51d159e1b9d4c6798dcda723e1876db",
-     "rid": "79b8196217ad4039bc02baf7ffcb114a",
-     "rn": 293,
-     "st": "12-01 12:00",
-     "jobId": "f5efbeb7a306423a928b70359030ea23",
-     "jobName": "Deploy_Test_ubturbo_smap",
-     "stepIds": [
-      "09929c25d63a4fe6a1a8b14fb9e2a44a"
-     ],
-     "steps": [
-      {
-       "id": "09929c25d63a4fe6a1a8b14fb9e2a44a",
-       "name": "Deploy_Test_ubturbo_smap",
-       "status": "FAILED",
-       "errMsg": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-       "lastDispatchId": "90d64e2d49234edeafd5236560e7f02f",
-       "jobIdParam": null
-      }
-     ],
-     "jobErrMsg": "步骤Deploy_Test_ubturbo_smap执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-     "jobLastDispatchId": "8c65c45e869e4dadbaeb72da988a0fda",
-     "route": "log",
-     "isBuild": false,
-     "buildJobId": null
-    },
-    {
-     "key": "BeiMing-I|BeiMing",
-     "pipeline": "BeiMing",
-     "pipelineName": "Nightly-CI-Version-pipeline_BeiMing",
-     "projectId": 300122,
-     "pipelineId": "b51d159e1b9d4c6798dcda723e1876db",
-     "rid": "79b8196217ad4039bc02baf7ffcb114a",
-     "rn": 293,
-     "st": "12-01 12:00",
-     "jobId": "b318d54fc301493891429a2a0079cb79",
-     "jobName": "Deploy_Test_ubturbo_smap_memory_fragment",
-     "stepIds": [
-      "73592d570f194c73ab1324a16b1fae95"
-     ],
-     "steps": [
-      {
-       "id": "73592d570f194c73ab1324a16b1fae95",
-       "name": "Deploy_Test_ubturbo_smap_memory_fragment",
-       "status": "FAILED",
-       "errMsg": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-       "lastDispatchId": "14b0ad2dd5594230b1e278494e9202d6",
-       "jobIdParam": null
-      }
-     ],
-     "jobErrMsg": "步骤Deploy_Test_ubturbo_smap_memory_fragment执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-     "jobLastDispatchId": "c201a918d591471bb125a7f32131666e",
-     "route": "log",
-     "isBuild": false,
-     "buildJobId": null
-    }
-   ],
+   "tasks": [],
    "testEvidence": [],
-   "logEvidence": [
-    {
-     "route": "log",
-     "key": "BeiMing-I|BeiMing",
-     "pipeline": "BeiMing",
-     "rn": 293,
-     "st": "12-01 12:00",
-     "rid": "79b8196217ad4039bc02baf7ffcb114a",
-     "jobId": "f5efbeb7a306423a928b70359030ea23",
-     "jobName": "Deploy_Test_ubturbo_smap",
-     "fallback": false,
-     "stepErrMsgs": [
-      "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}"
-     ],
-     "jobErrMsg": "步骤Deploy_Test_ubturbo_smap执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-     "logFile": "job_logs/92_BeiMing_293_Deploy_Test_ubturbo_smap.log",
-     "logBytes": 370,
-     "logLines": 3,
-     "download": "paging",
-     "truncated": true,
-     "excerpt": null,
-     "errorLines": [
-      "L1: [2026/12/01 13:36:08.766 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.",
-      "L2: [2026/12/01 13:36:08.766 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
-     ],
-     "subTasks": []
-    },
-    {
-     "route": "log",
-     "key": "BeiMing-I|BeiMing",
-     "pipeline": "BeiMing",
-     "rn": 293,
-     "st": "12-01 12:00",
-     "rid": "79b8196217ad4039bc02baf7ffcb114a",
-     "jobId": "b318d54fc301493891429a2a0079cb79",
-     "jobName": "Deploy_Test_ubturbo_smap_memory_fragment",
-     "fallback": false,
-     "stepErrMsgs": [
-      "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}"
-     ],
-     "jobErrMsg": "步骤Deploy_Test_ubturbo_smap_memory_fragment执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
-     "logFile": "job_logs/93_BeiMing_293_Deploy_Test_ubturbo_smap_memory_fragment.log",
-     "logBytes": 370,
-     "logLines": 3,
-     "download": "paging",
-     "truncated": true,
-     "excerpt": null,
-     "errorLines": [
-      "L1: [2026/12/01 14:29:09.178 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.",
-      "L2: [2026/12/01 14:29:09.179 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
-     ],
-     "subTasks": []
-    }
-   ],
+   "logEvidence": [],
    "github": null,
    "caseErrors": [],
    "errors": [
     {
-     "src": "step5",
-     "key": "BeiMing-I|BeiMing",
-     "rn": 293,
-     "jobName": "Deploy_Test_ubturbo_smap",
-     "err": "export failed: create: 查询执行任务日志信息失败（已重试 3 次）"
-    },
-    {
-     "src": "step5",
-     "key": "BeiMing-I|BeiMing",
-     "rn": 293,
-     "jobName": "Deploy_Test_ubturbo_smap_memory_fragment",
-     "err": "export failed: create: 查询执行任务日志信息失败（已重试 3 次）"
+     "src": "step3",
+     "key": "MindStudio|msprof~722a80",
+     "rn": 26,
+     "err": "T4 重试 2 次后仍失败"
     }
    ],
-   "complete": true,
-   "archiveDir": "archive/2026/2026-12/2026-12-01/BeiMing-I/BeiMing"
+   "complete": false,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/MindStudio/msprof~722a80"
   },
-  "Triton_Ascend|Ascend#b65e0f93a2444fb98c0eea0570609936": {
-   "key": "Triton_Ascend|Ascend",
-   "rn": 162,
-   "rid": "b65e0f93a2444fb98c0eea0570609936",
+  "MindStudio|msserviceprofiler~613162#a522b0e3a0864acdba6f35e198053327": {
+   "key": "MindStudio|msserviceprofiler~613162",
+   "rn": 24,
+   "rid": "a522b0e3a0864acdba6f35e198053327",
    "status": "FAILED",
-   "st": "12-01 17:00",
-   "startISO": "2026-12-01T17:00:26",
-   "endISO": "2026-12-01T18:10:07",
-   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=b65e0f93a2444fb98c0eea0570609936",
+   "st": "12-02 02:03",
+   "startISO": "2026-12-02T02:03:16",
+   "endISO": "2026-12-02T03:17:48",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=8e59476bde3e4ab48228cb3542e1c0d1&projectId=300037&pipelineRunId=a522b0e3a0864acdba6f35e198053327",
    "detailUrl": null,
-   "collectedAt": "2026-12-02 09:21:34",
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "MindStudio",
+    "projectId": 300037,
+    "pipelineId": "8e59476bde3e4ab48228cb3542e1c0d1",
+    "pipeline": "msserviceprofiler~613162",
+    "pipelineName": "Nightly-CI-Component-pipeline_msserviceprofiler",
+    "platform": "gitcode"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": null,
+   "caseErrors": [],
+   "errors": [
+    {
+     "src": "step3",
+     "key": "MindStudio|msserviceprofiler~613162",
+     "rn": 24,
+     "err": "T4 重试 2 次后仍失败"
+    }
+   ],
+   "complete": false,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/MindStudio/msserviceprofiler~613162"
+  },
+  "vllm-ascend|a2.yaml#46679795900": {
+   "key": "vllm-ascend|a2.yaml",
+   "rn": 15665,
+   "rid": "46679795900",
+   "status": "FAILED",
+   "st": "12-02 00:53",
+   "startISO": "2026-12-02T00:53:59",
+   "endISO": "2026-12-02T01:47:39",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=228664975&projectId=300127&pipelineRunId=46679795900",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "vllm-ascend",
+    "projectId": 300127,
+    "pipelineId": "228664975",
+    "pipeline": "a2.yaml",
+    "pipelineName": "schedule_nightly_test_a2.yaml",
+    "platform": "github"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": {
+    "route": "github",
+    "key": "vllm-ascend|a2.yaml",
+    "rn": 15665,
+    "rid": "46679795900",
+    "st": "12-02 00:53",
+    "runId": 46679795900,
+    "repo": "vllm-project/vllm-ascend",
+    "displayTitle": "Nightly-A2 (scheduled)",
+    "event": "workflow_dispatch",
+    "status": "FAILED",
+    "duration": 53.67,
+    "runStatus": {
+     "status": "completed",
+     "conclusion": "failure",
+     "updatedAt": "2026-12-01T17:47:39Z",
+     "attempt": 2
+    },
+    "_v": 2,
+    "mode": "none",
+    "why": "全部 job 成功/跳过",
+    "totalJobs": 17,
+    "failedJobs": [],
+    "cancelledJobs": [],
+    "jobs": [],
+    "missing": [],
+    "systemLogs": [],
+    "ghComplete": true,
+    "cached": false
+   },
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/vllm-ascend/a2.yaml"
+  },
+  "vllm-ascend|a2.yaml#46738381977": {
+   "key": "vllm-ascend|a2.yaml",
+   "rn": 15666,
+   "rid": "46738381977",
+   "status": "FAILED",
+   "st": "12-02 06:43",
+   "startISO": "2026-12-02T06:43:56",
+   "endISO": "2026-12-02T07:43:03",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=228664975&projectId=300127&pipelineRunId=46738381977",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "vllm-ascend",
+    "projectId": 300127,
+    "pipelineId": "228664975",
+    "pipeline": "a2.yaml",
+    "pipelineName": "schedule_nightly_test_a2.yaml",
+    "platform": "github"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": {
+    "route": "github",
+    "key": "vllm-ascend|a2.yaml",
+    "rn": 15666,
+    "rid": "46738381977",
+    "st": "12-02 06:43",
+    "runId": 46738381977,
+    "repo": "vllm-project/vllm-ascend",
+    "displayTitle": "Nightly-A2 (scheduled)",
+    "event": "workflow_dispatch",
+    "status": "FAILED",
+    "duration": 59.12,
+    "runStatus": {
+     "status": "completed",
+     "conclusion": "failure",
+     "updatedAt": "2026-12-01T23:43:03Z",
+     "attempt": 2
+    },
+    "_v": 2,
+    "mode": "none",
+    "why": "全部 job 成功/跳过",
+    "totalJobs": 17,
+    "failedJobs": [],
+    "cancelledJobs": [],
+    "jobs": [],
+    "missing": [],
+    "systemLogs": [],
+    "ghComplete": true,
+    "cached": false
+   },
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/vllm-ascend/a2.yaml"
+  },
+  "vllm-ascend|a2.yaml#46803380995": {
+   "key": "vllm-ascend|a2.yaml",
+   "rn": 15669,
+   "rid": "46803380995",
+   "status": "FAILED",
+   "st": "12-02 18:26",
+   "startISO": "2026-12-02T18:26:29",
+   "endISO": "2026-12-02T19:45:18",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=228664975&projectId=300127&pipelineRunId=46803380995",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "vllm-ascend",
+    "projectId": 300127,
+    "pipelineId": "228664975",
+    "pipeline": "a2.yaml",
+    "pipelineName": "schedule_nightly_test_a2.yaml",
+    "platform": "github"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": {
+    "route": "github",
+    "key": "vllm-ascend|a2.yaml",
+    "rn": 15669,
+    "rid": "46803380995",
+    "st": "12-02 18:26",
+    "runId": 46803380995,
+    "repo": "vllm-project/vllm-ascend",
+    "displayTitle": "Nightly-A2 (scheduled)",
+    "event": "workflow_dispatch",
+    "status": "FAILED",
+    "duration": 78.82,
+    "runStatus": {
+     "status": "completed",
+     "conclusion": "failure",
+     "updatedAt": "2026-12-02T11:45:18Z",
+     "attempt": 4
+    },
+    "_v": 2,
+    "mode": "perjob",
+    "why": "失败 job 1 个（≤5，逐 job 精取）",
+    "totalJobs": 17,
+    "failedJobs": [
+     {
+      "name": "single-node-accuracy-tests (main, accuracy-group-1, linux-aarch64-a2b3-1, Qwen3-VL-8B-Instruct-W8... / [\n  \"Qwen3-VL-8B-Instruct-W8A8\",\n  \"Qwen3-8B\",\n  \"Qwen2-Audio-7B-Instruct\",\n  \"Qwen3-8B-W8A8\",\n  \"Qwen3-VL-8B-Instruct\",\n  \"Minitron-8B-Base\"\n] accuracy test",
+      "id": 143390617138,
+      "steps": [
+       {
+        "name": "Run vllm-project/vllm-ascend accuracy test",
+        "conclusion": "failure"
+       },
+       {
+        "name": "Generate step summary",
+        "conclusion": "failure"
+       },
+       {
+        "name": "Stop containers",
+        "conclusion": "failure"
+       }
+      ]
+     }
+    ],
+    "cancelledJobs": [],
+    "jobs": [
+     {
+      "name": "single-node-accuracy-tests (main, accuracy-group-1, linux-aarch64-a2b3-1, Qwen3-VL-8B-Instruct-W8... / [\n  \"Qwen3-VL-8B-Instruct-W8A8\",\n  \"Qwen3-8B\",\n  \"Qwen2-Audio-7B-Instruct\",\n  \"Qwen3-8B-W8A8\",\n  \"Qwen3-VL-8B-Instruct\",\n  \"Minitron-8B-Base\"\n] accuracy test",
+      "id": 143390617138,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T10:35:36Z",
+      "completedAt": "2026-12-02T11:45:17Z",
+      "logFile": "github_logs/gh_46803380995/143390617138_single-node-accuracy-tests (main, accuracy-group-1, linux-aarch64-a2b3-1, Qwen3-~4c2e95.txt",
+      "logBytes": 1008968,
+      "logLines": 8464,
+      "errorLines": [
+       "L7896: ##[error]Error: failed to sync /__w/_temp from the job pod: execCpFromPod: incomplete transfer of /__w/_temp from pod linux-aarch64-a2b3-fed-1-runner-v526s-workflow after 5 attempt(s), 0 bytes received in the last attempt ([object Object]); the runner-side copy was left untouched",
+       "L7897: ##[error]Process completed with exit code 1.",
+       "L7898: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator.",
+       "L8085: ##[error]Error: HTTP-Code: 401",
+       "L8089: ##[error]Process completed with exit code 1.",
+       "L8090: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator.",
+       "L8290: ##[error]Error: HTTP-Code: 401",
+       "L8294: ##[error]Process completed with exit code 1.",
+       "L8295: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator.",
+       "L8458: ##[error]Error: HTTP-Code: 401",
+       "L8462: ##[error]Process completed with exit code 1.",
+       "L8463: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+      ],
+      "githubSteps": [
+       {
+        "name": "Run vllm-project/vllm-ascend accuracy test",
+        "conclusion": "failure"
+       },
+       {
+        "name": "Generate step summary",
+        "conclusion": "failure"
+       },
+       {
+        "name": "Stop containers",
+        "conclusion": "failure"
+       }
+      ],
+      "isTestJob": true,
+      "testResults": null
+     }
+    ],
+    "missing": [],
+    "systemLogs": [],
+    "ghComplete": true,
+    "cached": false
+   },
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/vllm-ascend/a2.yaml"
+  },
+  "vllm-ascend|a3.yaml#46679804476": {
+   "key": "vllm-ascend|a3.yaml",
+   "rn": 16772,
+   "rid": "46679804476",
+   "status": "FAILED",
+   "st": "12-02 08:46",
+   "startISO": "2026-12-02T08:46:13",
+   "endISO": "2026-12-02T09:47:23",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=228664976&projectId=300127&pipelineRunId=46679804476",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "vllm-ascend",
+    "projectId": 300127,
+    "pipelineId": "228664976",
+    "pipeline": "a3.yaml",
+    "pipelineName": "schedule_nightly_test_a3.yaml",
+    "platform": "github"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": {
+    "route": "github",
+    "key": "vllm-ascend|a3.yaml",
+    "rn": 16772,
+    "rid": "46679804476",
+    "st": "12-02 08:46",
+    "runId": 46679804476,
+    "repo": "vllm-project/vllm-ascend",
+    "displayTitle": "Nightly-A3 (scheduled)",
+    "event": "workflow_dispatch",
+    "status": "FAILED",
+    "duration": 61.17,
+    "runStatus": {
+     "status": "completed",
+     "conclusion": "failure",
+     "updatedAt": "2026-12-02T01:47:23Z",
+     "attempt": 2
+    },
+    "_v": 2,
+    "mode": "perjob",
+    "why": "失败 job 1 个（≤5，逐 job 精取）",
+    "totalJobs": 22,
+    "failedJobs": [
+     {
+      "name": "multi-node (releases-v0.34.0, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.yaml, tests/SIT/ca... / QWEN3_235B_PD_3_5K_1_5k.yaml",
+      "id": 143121253145,
+      "steps": [
+       {
+        "name": "Stream logs",
+        "conclusion": "failure"
+       }
+      ]
+     }
+    ],
+    "cancelledJobs": [],
+    "jobs": [
+     {
+      "name": "multi-node (releases-v0.34.0, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.yaml, tests/SIT/ca... / QWEN3_235B_PD_3_5K_1_5k.yaml",
+      "id": 143121253145,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T00:46:43Z",
+      "completedAt": "2026-12-02T01:46:51Z",
+      "logFile": "github_logs/gh_46679804476/143121253145_multi-node (releases-v0.34.0, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.y~a551a8.txt",
+      "logBytes": 403397,
+      "logLines": 3316,
+      "errorLines": [
+       "L1925: Traceback (most recent call last):",
+       "L1939: Traceback (most recent call last):",
+       "L1959: [2026-12-02 01:43:28] [ERROR] The following aisbench case failed: {'case_type': 'performance', 'dataset_path': 'vllm-ascend/GSM8K-in3500-bs8000-qwen3', 'request_conf': 'vllm_api_stream_chat', 'dataset_conf': 'gsm8k/gsm8k_gen_0_shot_cot_str_perf', 'num_prompts': 760, 'max_out_len': 1500, 'batch_size': 190, 'request_rate': 0, 'baseline': 3583.8747, 'threshold': 0.97, 'benchmark_name': 'perf_1', 'ben",
+       "L1978: Traceback (most recent call last):",
+       "L1992: Traceback (most recent call last):",
+       "L2035: Traceback (most recent call last):",
+       "L2049: Traceback (most recent call last):",
+       "L2124: error_msg = f\"The following aisbench case failed: {failed_case}, reason is {error_info}\"",
+       "L2161: \u001b[0;31mFAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml ✗ ERROR: Some tests failed\u001b[0m",
+       "L2163: ##[error]Error: failed to run script step:",
+       "L2164: ✗ exit code: 1",
+       "L2186: \u001b[0;31mFAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml ✗ ERROR: Some tests failed\u001b[0m",
+       "L2188: ##[error]Process completed with exit code 1.",
+       "L2189: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator.",
+       "L2824: ##[error]Upload failed. See log:",
+       "L2843: ##[error]Error: failed to run script step:",
+       "L2844: ✗ exit code: 1",
+       "L2861: ##[error]Process completed with exit code 1.",
+       "L2862: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+      ],
+      "githubSteps": [
+       {
+        "name": "Stream logs",
+        "conclusion": "failure"
+       }
+      ],
+      "isTestJob": true,
+      "testResults": {
+       "failedModels": [],
+       "aisbenchFailed": [
+        {
+         "line": 1959,
+         "case": "{'case_type': 'performance', 'dataset_path': 'vllm-ascend/GSM8K-in3500-bs8000-qwen3', 'request_conf': 'vllm_api_stream_chat', 'dataset_conf': 'gsm8k/gsm8k_gen_0_shot_cot_str_perf', 'num_prompts': 760, 'max_out_len': 1500, 'batch_size': 190, 'request_rate': 0, 'baseline': 3583.8747, 'threshold': 0.97",
+         "reason": "AISBench exited with code 1; log: /vllm-workspace/vllm-ascend/outputs/aisbench_runs/QWEN3_235B_PD_3_5K_1_5k__perf_1-bas9yz2z/output_performance.txt"
+        },
+        {
+         "line": 2124,
+         "case": "{failed_case}",
+         "reason": "{error_info}\""
+        }
+       ],
+       "benchmarkFailed": [
+        {
+         "line": 1906,
+         "name": "perf_1",
+         "reason": "AISBench exited with code 1; log: /vllm-workspace/vllm-ascend/outputs/aisbench_runs/QWEN3_235B_PD_3_5K_1_5k__perf_1-bas9yz2z/output_performance.txt"
+        },
+        {
+         "line": 2121,
+         "name": "%s",
+         "reason": "%s\", idx, total, benchmark_name, e)"
+        }
+       ],
+       "failedTagTests": [
+        {
+         "line": 2161,
+         "tag": "FAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml",
+         "msg": "ERROR: Some tests failed"
+        }
+       ],
+       "pytestFailed": [
+        {
+         "line": 2156,
+         "test": "tests/e2e/common/multi_node/test_multi_node.py::test_multi_node",
+         "error": "Asse..."
+        }
+       ],
+       "pytestSummaries": [
+        {
+         "line": 2157,
+         "summary": "1 failed, 18 warnings in 3330.84s (0:55:30)"
+        }
+       ]
+      }
+     }
+    ],
+    "missing": [],
+    "systemLogs": [],
+    "ghComplete": true,
+    "cached": false
+   },
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/vllm-ascend/a3.yaml"
+  },
+  "vllm-ascend|a3.yaml#46738388155": {
+   "key": "vllm-ascend|a3.yaml",
+   "rn": 16773,
+   "rid": "46738388155",
+   "status": "FAILED",
+   "st": "12-02 09:19",
+   "startISO": "2026-12-02T09:19:56",
+   "endISO": "2026-12-02T11:02:27",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=228664976&projectId=300127&pipelineRunId=46738388155",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "vllm-ascend",
+    "projectId": 300127,
+    "pipelineId": "228664976",
+    "pipeline": "a3.yaml",
+    "pipelineName": "schedule_nightly_test_a3.yaml",
+    "platform": "github"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": {
+    "route": "github",
+    "key": "vllm-ascend|a3.yaml",
+    "rn": 16773,
+    "rid": "46738388155",
+    "st": "12-02 09:19",
+    "runId": 46738388155,
+    "repo": "vllm-project/vllm-ascend",
+    "displayTitle": "Nightly-A3 (scheduled)",
+    "event": "workflow_dispatch",
+    "status": "FAILED",
+    "duration": 102.52,
+    "runStatus": {
+     "status": "completed",
+     "conclusion": "failure",
+     "updatedAt": "2026-12-02T03:02:27Z",
+     "attempt": 2
+    },
+    "_v": 2,
+    "mode": "perjob",
+    "why": "失败 job 1 个（≤5，逐 job 精取）",
+    "totalJobs": 22,
+    "failedJobs": [
+     {
+      "name": "multi-node (main, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.yaml, tests/SIT/cases/models/c... / QWEN3_235B_PD_3_5K_1_5k.yaml",
+      "id": 143137193774,
+      "steps": [
+       {
+        "name": "Stream logs",
+        "conclusion": "failure"
+       }
+      ]
+     }
+    ],
+    "cancelledJobs": [],
+    "jobs": [
+     {
+      "name": "multi-node (main, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.yaml, tests/SIT/cases/models/c... / QWEN3_235B_PD_3_5K_1_5k.yaml",
+      "id": 143137193774,
+      "conclusion": "failure",
+      "startedAt": "2026-12-01T20:32:09Z",
+      "completedAt": "2026-12-01T22:56:07Z",
+      "logFile": "github_logs/gh_46738388155/143137193774_multi-node (main, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.yaml, tests_S~3b3d87.txt",
+      "logBytes": 475893,
+      "logLines": 4065,
+      "errorLines": [
+       "L2664: Traceback (most recent call last):",
+       "L2678: Traceback (most recent call last):",
+       "L2698: [2026-12-01 22:53:10] [ERROR] The following aisbench case failed: {'case_type': 'performance', 'dataset_path': 'vllm-ascend/GSM8K-in3500-bs8000-qwen3', 'request_conf': 'vllm_api_stream_chat', 'dataset_conf': 'gsm8k/gsm8k_gen_0_shot_cot_str_perf', 'num_prompts': 760, 'max_out_len': 1500, 'batch_size': 190, 'request_rate': 0, 'baseline': 3583.8747, 'threshold': 0.97, 'benchmark_name': 'perf_1', 'ben",
+       "L2717: Traceback (most recent call last):",
+       "L2731: Traceback (most recent call last):",
+       "L2774: Traceback (most recent call last):",
+       "L2788: Traceback (most recent call last):",
+       "L2863: error_msg = f\"The following aisbench case failed: {failed_case}, reason is {error_info}\"",
+       "L2900: \u001b[0;31mFAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml ✗ ERROR: Some tests failed\u001b[0m",
+       "L2902: ##[error]Error: failed to run script step:",
+       "L2903: ✗ exit code: 1",
+       "L2925: \u001b[0;31mFAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml ✗ ERROR: Some tests failed\u001b[0m",
+       "L2927: ##[error]Process completed with exit code 1.",
+       "L2928: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator.",
+       "L3573: ##[error]Upload failed. See log:",
+       "L3591: ##[error]Error: failed to run script step:",
+       "L3592: ✗ exit code: 1",
+       "L3609: ##[error]Process completed with exit code 1.",
+       "L3610: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+      ],
+      "githubSteps": [
+       {
+        "name": "Stream logs",
+        "conclusion": "failure"
+       }
+      ],
+      "isTestJob": true,
+      "testResults": {
+       "failedModels": [],
+       "aisbenchFailed": [
+        {
+         "line": 2698,
+         "case": "{'case_type': 'performance', 'dataset_path': 'vllm-ascend/GSM8K-in3500-bs8000-qwen3', 'request_conf': 'vllm_api_stream_chat', 'dataset_conf': 'gsm8k/gsm8k_gen_0_shot_cot_str_perf', 'num_prompts': 760, 'max_out_len': 1500, 'batch_size': 190, 'request_rate': 0, 'baseline': 3583.8747, 'threshold': 0.97",
+         "reason": "AISBench exited with code 1; log: /vllm-workspace/vllm-ascend/outputs/aisbench_runs/QWEN3_235B_PD_3_5K_1_5k__perf_1-7lp1o_ef/output_performance.txt"
+        },
+        {
+         "line": 2863,
+         "case": "{failed_case}",
+         "reason": "{error_info}\""
+        }
+       ],
+       "benchmarkFailed": [
+        {
+         "line": 2645,
+         "name": "perf_1",
+         "reason": "AISBench exited with code 1; log: /vllm-workspace/vllm-ascend/outputs/aisbench_runs/QWEN3_235B_PD_3_5K_1_5k__perf_1-7lp1o_ef/output_performance.txt"
+        },
+        {
+         "line": 2860,
+         "name": "%s",
+         "reason": "%s\", idx, total, benchmark_name, e)"
+        }
+       ],
+       "failedTagTests": [
+        {
+         "line": 2900,
+         "tag": "FAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml",
+         "msg": "ERROR: Some tests failed"
+        }
+       ],
+       "pytestFailed": [
+        {
+         "line": 2895,
+         "test": "tests/e2e/common/multi_node/test_multi_node.py::test_multi_node",
+         "error": "Asse..."
+        }
+       ],
+       "pytestSummaries": [
+        {
+         "line": 2896,
+         "summary": "1 failed, 18 warnings in 2981.89s (0:49:41)"
+        }
+       ]
+      }
+     }
+    ],
+    "missing": [],
+    "systemLogs": [],
+    "ghComplete": true,
+    "cached": false
+   },
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/vllm-ascend/a3.yaml"
+  },
+  "vllm-ascend|a3.yaml#46803384764": {
+   "key": "vllm-ascend|a3.yaml",
+   "rn": 16777,
+   "rid": "46803384764",
+   "status": "FAILED",
+   "st": "12-02 16:12",
+   "startISO": "2026-12-02T16:12:31",
+   "endISO": "2026-12-02T17:53:39",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=228664976&projectId=300127&pipelineRunId=46803384764",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "vllm-ascend",
+    "projectId": 300127,
+    "pipelineId": "228664976",
+    "pipeline": "a3.yaml",
+    "pipelineName": "schedule_nightly_test_a3.yaml",
+    "platform": "github"
+   },
+   "tasks": [],
+   "testEvidence": [],
+   "logEvidence": [],
+   "github": {
+    "route": "github",
+    "key": "vllm-ascend|a3.yaml",
+    "rn": 16777,
+    "rid": "46803384764",
+    "st": "12-02 16:12",
+    "runId": 46803384764,
+    "repo": "vllm-project/vllm-ascend",
+    "displayTitle": "Nightly-A3 (scheduled)",
+    "event": "workflow_dispatch",
+    "status": "FAILED",
+    "duration": 101.13,
+    "runStatus": {
+     "status": "completed",
+     "conclusion": "failure",
+     "updatedAt": "2026-12-02T09:53:39Z",
+     "attempt": 2
+    },
+    "_v": 2,
+    "mode": "perjob",
+    "why": "失败 job 1 个（≤5，逐 job 精取）",
+    "totalJobs": 22,
+    "failedJobs": [
+     {
+      "name": "multi-node (main, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.yaml, tests/SIT/cases/models/c... / QWEN3_235B_PD_3_5K_1_5k.yaml",
+      "id": 143315164409,
+      "steps": [
+       {
+        "name": "Stream logs",
+        "conclusion": "failure"
+       }
+      ]
+     }
+    ],
+    "cancelledJobs": [],
+    "jobs": [
+     {
+      "name": "multi-node (main, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.yaml, tests/SIT/cases/models/c... / QWEN3_235B_PD_3_5K_1_5k.yaml",
+      "id": 143315164409,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T08:13:04Z",
+      "completedAt": "2026-12-02T09:26:40Z",
+      "logFile": "github_logs/gh_46803384764/143315164409_multi-node (main, QWEN3_235B_PD_3_5K_1_5k, QWEN3_235B_PD_3_5K_1_5k.yaml, tests_S~3b3d87.txt",
+      "logBytes": 424476,
+      "logLines": 3487,
+      "errorLines": [
+       "L2039: Traceback (most recent call last):",
+       "L2053: Traceback (most recent call last):",
+       "L2073: [2026-12-02 09:22:59] [ERROR] The following aisbench case failed: {'case_type': 'performance', 'dataset_path': 'vllm-ascend/GSM8K-in3500-bs8000-qwen3', 'request_conf': 'vllm_api_stream_chat', 'dataset_conf': 'gsm8k/gsm8k_gen_0_shot_cot_str_perf', 'num_prompts': 760, 'max_out_len': 1500, 'batch_size': 190, 'request_rate': 0, 'baseline': 3583.8747, 'threshold': 0.97, 'benchmark_name': 'perf_1', 'ben",
+       "L2092: Traceback (most recent call last):",
+       "L2106: Traceback (most recent call last):",
+       "L2149: Traceback (most recent call last):",
+       "L2163: Traceback (most recent call last):",
+       "L2238: error_msg = f\"The following aisbench case failed: {failed_case}, reason is {error_info}\"",
+       "L2275: \u001b[0;31mFAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml ✗ ERROR: Some tests failed\u001b[0m",
+       "L2277: ##[error]Error: failed to run script step:",
+       "L2278: ✗ exit code: 1",
+       "L2300: \u001b[0;31mFAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml ✗ ERROR: Some tests failed\u001b[0m",
+       "L2302: ##[error]Process completed with exit code 1.",
+       "L2303: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator.",
+       "L2938: ##[error]Upload failed. See log:",
+       "L3017: ##[error]Error: failed to run script step:",
+       "L3018: ✗ exit code: 1",
+       "L3032: ##[error]Process completed with exit code 1.",
+       "L3033: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+      ],
+      "githubSteps": [
+       {
+        "name": "Stream logs",
+        "conclusion": "failure"
+       }
+      ],
+      "isTestJob": true,
+      "testResults": {
+       "failedModels": [],
+       "aisbenchFailed": [
+        {
+         "line": 2073,
+         "case": "{'case_type': 'performance', 'dataset_path': 'vllm-ascend/GSM8K-in3500-bs8000-qwen3', 'request_conf': 'vllm_api_stream_chat', 'dataset_conf': 'gsm8k/gsm8k_gen_0_shot_cot_str_perf', 'num_prompts': 760, 'max_out_len': 1500, 'batch_size': 190, 'request_rate': 0, 'baseline': 3583.8747, 'threshold': 0.97",
+         "reason": "AISBench exited with code 1; log: /vllm-workspace/vllm-ascend/outputs/aisbench_runs/QWEN3_235B_PD_3_5K_1_5k__perf_1-_123psqa/output_performance.txt"
+        },
+        {
+         "line": 2238,
+         "case": "{failed_case}",
+         "reason": "{error_info}\""
+        }
+       ],
+       "benchmarkFailed": [
+        {
+         "line": 2020,
+         "name": "perf_1",
+         "reason": "AISBench exited with code 1; log: /vllm-workspace/vllm-ascend/outputs/aisbench_runs/QWEN3_235B_PD_3_5K_1_5k__perf_1-_123psqa/output_performance.txt"
+        },
+        {
+         "line": 2235,
+         "name": "%s",
+         "reason": "%s\", idx, total, benchmark_name, e)"
+        }
+       ],
+       "failedTagTests": [
+        {
+         "line": 2275,
+         "tag": "FAIL_TAG_QWEN3_235B_PD_3_5K_1_5k.yaml",
+         "msg": "ERROR: Some tests failed"
+        }
+       ],
+       "pytestFailed": [
+        {
+         "line": 2270,
+         "test": "tests/e2e/common/multi_node/test_multi_node.py::test_multi_node",
+         "error": "Asse..."
+        }
+       ],
+       "pytestSummaries": [
+        {
+         "line": 2271,
+         "summary": "1 failed, 18 warnings in 2975.23s (0:49:35)"
+        }
+       ]
+      }
+     }
+    ],
+    "missing": [],
+    "systemLogs": [],
+    "ghComplete": true,
+    "cached": false
+   },
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/vllm-ascend/a3.yaml"
+  },
+  "Triton_Ascend|Ascend#c94a7cbc365145b5b8087d7aaffc4561": {
+   "key": "Triton_Ascend|Ascend",
+   "rn": 163,
+   "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+   "status": "FAILED",
+   "st": "12-02 08:00",
+   "startISO": "2026-12-02T08:00:40",
+   "endISO": "2026-12-02T14:02:39",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=c94a7cbc365145b5b8087d7aaffc4561",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
    "pipelineMeta": {
     "product": "Triton_Ascend",
     "projectId": 300130,
@@ -261,26 +1028,26 @@
      "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
      "projectId": 300130,
      "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
-     "rid": "b65e0f93a2444fb98c0eea0570609936",
-     "rn": 162,
-     "st": "12-01 17:00",
-     "jobId": "683a71ed022249f986c5af0506a201a4",
+     "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+     "rn": 163,
+     "st": "12-02 08:00",
+     "jobId": "16d2f9eb2d37439db7446b66784dbe39",
      "jobName": "Test_Triton_Ascend",
      "stepIds": [
-      "6448153e8345412194a7d4e3f141f0f4"
+      "8d464b3b196a40a39cb8c1140cc9b03a"
      ],
      "steps": [
       {
-       "id": "6448153e8345412194a7d4e3f141f0f4",
+       "id": "8d464b3b196a40a39cb8c1140cc9b03a",
        "name": "Test_Triton_Ascend",
        "status": "FAILED",
        "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-       "lastDispatchId": "0a6f0a0d1f844148a6e9b38693d2cc6f",
+       "lastDispatchId": "5862d927fd2f438193ef10160ab98d24",
        "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
       }
      ],
      "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-     "jobLastDispatchId": "e1b24b5ee50e4e1b9980428885402daf",
+     "jobLastDispatchId": "b0a21d94a5e545f3b38f376334f534b7",
      "route": "test",
      "isBuild": false,
      "buildJobId": "48c3b7763886441dafd7fdcb5550116f"
@@ -292,28 +1059,28 @@
      "key": "Triton_Ascend|Ascend",
      "pipeline": "Ascend",
      "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
-     "rn": 162,
-     "st": "12-01 17:00",
+     "rn": 163,
+     "st": "12-02 08:00",
      "projectId": 300130,
      "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
-     "rid": "b65e0f93a2444fb98c0eea0570609936",
-     "jobId": "683a71ed022249f986c5af0506a201a4",
+     "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+     "jobId": "16d2f9eb2d37439db7446b66784dbe39",
      "jobName": "Test_Triton_Ascend",
      "stepIds": [
-      "6448153e8345412194a7d4e3f141f0f4"
+      "8d464b3b196a40a39cb8c1140cc9b03a"
      ],
      "steps": [
       {
-       "id": "6448153e8345412194a7d4e3f141f0f4",
+       "id": "8d464b3b196a40a39cb8c1140cc9b03a",
        "name": "Test_Triton_Ascend",
        "status": "FAILED",
        "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-       "lastDispatchId": "0a6f0a0d1f844148a6e9b38693d2cc6f",
+       "lastDispatchId": "5862d927fd2f438193ef10160ab98d24",
        "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
       }
      ],
      "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-     "jobLastDispatchId": "e1b24b5ee50e4e1b9980428885402daf",
+     "jobLastDispatchId": "b0a21d94a5e545f3b38f376334f534b7",
      "code": 200,
      "summary": {
       "total": 0,
@@ -330,32 +1097,32 @@
      "route": "log",
      "key": "Triton_Ascend|Ascend",
      "pipeline": "Ascend",
-     "rn": 162,
-     "st": "12-01 17:00",
-     "rid": "b65e0f93a2444fb98c0eea0570609936",
-     "jobId": "683a71ed022249f986c5af0506a201a4",
+     "rn": 163,
+     "st": "12-02 08:00",
+     "rid": "c94a7cbc365145b5b8087d7aaffc4561",
+     "jobId": "16d2f9eb2d37439db7446b66784dbe39",
      "jobName": "Test_Triton_Ascend",
      "fallback": true,
      "stepErrMsgs": [
       "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
      ],
      "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
-     "logFile": "job_logs/91_Ascend_162_Test_Triton_Ascend.log",
+     "logFile": "job_logs/94_Ascend_163_Test_Triton_Ascend.log",
      "logBytes": 51948,
      "logLines": 495,
      "download": "export",
      "truncated": false,
      "excerpt": null,
      "errorLines": [
-      "L137: [2026/12/01 18:09:34.775 GMT+08:00] 2026-12-01 18:09:34 ERROR 404: Not Found.",
-      "L433: [2026/12/01 18:09:35.632 GMT+08:00] 2026-12-01 18:09:35 ERROR 404: Not Found.",
-      "L485: [2026/12/01 18:09:55.197 GMT+08:00] 2026-12-01 18:09:52,136 - ERROR - Failed to upload files to OpenLibing: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
-      "L486: [2026/12/01 18:09:55.197 GMT+08:00] Traceback (most recent call last):",
-      "L490: [2026/12/01 18:09:55.197 GMT+08:00]     raise HTTPError(http_error_msg, response=self)",
-      "L491: [2026/12/01 18:09:55.198 GMT+08:00] requests.exceptions.HTTPError: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
-      "L492: [2026/12/01 18:09:55.198 GMT+08:00] 2026-12-01 18:09:52,138 - ERROR - Upload failed: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
-      "L493: [2026/12/01 18:09:55.227 GMT+08:00] [ERROR]  : script returned exit code 1, exitMessage is: command run failed",
-      "L495: [2026/12/01 18:09:59.836 GMT+08:00] Finished: FAILURE"
+      "L137: [2026/12/02 14:02:25.778 GMT+08:00] 2026-12-02 14:02:25 ERROR 404: Not Found.",
+      "L433: [2026/12/02 14:02:26.353 GMT+08:00] 2026-12-02 14:02:26 ERROR 404: Not Found.",
+      "L485: [2026/12/02 14:02:34.290 GMT+08:00] 2026-12-02 14:02:33,159 - ERROR - Failed to upload files to OpenLibing: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L486: [2026/12/02 14:02:34.290 GMT+08:00] Traceback (most recent call last):",
+      "L490: [2026/12/02 14:02:34.290 GMT+08:00]     raise HTTPError(http_error_msg, response=self)",
+      "L491: [2026/12/02 14:02:34.290 GMT+08:00] requests.exceptions.HTTPError: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L492: [2026/12/02 14:02:34.290 GMT+08:00] 2026-12-02 14:02:33,160 - ERROR - Upload failed: 413 Client Error: Request Entity Too Large for url: https://apig.openlibing.com/openlibing-sync/sync/testcase/metadata/upload",
+      "L493: [2026/12/02 14:02:34.319 GMT+08:00] [ERROR]  : script returned exit code 1, exitMessage is: command run failed",
+      "L495: [2026/12/02 14:02:39.867 GMT+08:00] Finished: FAILURE"
      ]
     }
    ],
@@ -363,7 +1130,357 @@
    "caseErrors": [],
    "errors": [],
    "complete": true,
-   "archiveDir": "archive/2026/2026-12/2026-12-01/Triton_Ascend/Ascend"
+   "archiveDir": "archive/2026/2026-12/2026-12-02/Triton_Ascend/Ascend"
+  },
+  "Triton_Ascend|Ascend#900074857a244202abf45147e595f828": {
+   "key": "Triton_Ascend|Ascend",
+   "rn": 164,
+   "rid": "900074857a244202abf45147e595f828",
+   "status": "FAILED",
+   "st": "12-02 14:27",
+   "startISO": "2026-12-02T14:27:55",
+   "endISO": "2026-12-02T16:06:46",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=900074857a244202abf45147e595f828",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "Triton_Ascend",
+    "projectId": 300130,
+    "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+    "pipeline": "Ascend",
+    "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+    "platform": "codearts"
+   },
+   "tasks": [
+    {
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "900074857a244202abf45147e595f828",
+     "rn": 164,
+     "st": "12-02 14:27",
+     "jobId": "67c220094c364f8abbe7235f536531e5",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "423b495093eb4fdbbe50459f3f28236d"
+     ],
+     "steps": [
+      {
+       "id": "423b495093eb4fdbbe50459f3f28236d",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "ac7b4b189973419a92d189130b836d33",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "77673322bc9a42fd94292a79b9cca469",
+     "route": "test",
+     "isBuild": false,
+     "buildJobId": "48c3b7763886441dafd7fdcb5550116f"
+    }
+   ],
+   "testEvidence": [
+    {
+     "route": "test",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "rn": 164,
+     "st": "12-02 14:27",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "900074857a244202abf45147e595f828",
+     "jobId": "67c220094c364f8abbe7235f536531e5",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "423b495093eb4fdbbe50459f3f28236d"
+     ],
+     "steps": [
+      {
+       "id": "423b495093eb4fdbbe50459f3f28236d",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "ac7b4b189973419a92d189130b836d33",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "77673322bc9a42fd94292a79b9cca469",
+     "code": 200,
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "failedCases": [],
+     "empty": true
+    }
+   ],
+   "logEvidence": [
+    {
+     "route": "log",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "rn": 164,
+     "st": "12-02 14:27",
+     "rid": "900074857a244202abf45147e595f828",
+     "jobId": "67c220094c364f8abbe7235f536531e5",
+     "jobName": "Test_Triton_Ascend",
+     "fallback": true,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "logFile": "job_logs/95_Ascend_164_Test_Triton_Ascend.log",
+     "logBytes": 20367,
+     "logLines": 220,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "errorLines": [
+      "L137: [2026/12/02 16:06:38.884 GMT+08:00] 2026-12-02 16:06:38 ERROR 404: Not Found.",
+      "L184: [2026/12/02 16:06:39.168 GMT+08:00] 2026-12-02 16:06:39 ERROR 404: Not Found.",
+      "L216: [2026/12/02 16:06:39.452 GMT+08:00] 2026-12-02 16:06:39 ERROR 429: (no description).",
+      "L218: [2026/12/02 16:06:39.482 GMT+08:00] [ERROR]  : script returned exit code 8, exitMessage is: command run failed",
+      "L220: [2026/12/02 16:06:44.413 GMT+08:00] Finished: FAILURE"
+     ]
+    }
+   ],
+   "github": null,
+   "caseErrors": [],
+   "errors": [],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/Triton_Ascend/Ascend"
+  },
+  "Triton_Ascend|Ascend#95f2c4caac004b06a9016dd1982f46a1": {
+   "key": "Triton_Ascend|Ascend",
+   "rn": 165,
+   "rid": "95f2c4caac004b06a9016dd1982f46a1",
+   "status": "FAILED",
+   "st": "12-02 17:00",
+   "startISO": "2026-12-02T17:00:26",
+   "endISO": "2026-12-02T18:35:59",
+   "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=9a4886d40e544cecb7da63c9597490a6&projectId=300130&pipelineRunId=95f2c4caac004b06a9016dd1982f46a1",
+   "detailUrl": null,
+   "collectedAt": "2026-12-03 09:56:51",
+   "pipelineMeta": {
+    "product": "Triton_Ascend",
+    "projectId": 300130,
+    "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+    "pipeline": "Ascend",
+    "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+    "platform": "codearts"
+   },
+   "tasks": [
+    {
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "jobId": "146f14bcf5c8479783cef08fc6ddf0f8",
+     "jobName": "test",
+     "stepIds": [
+      "b4fdf87d807c4de5b8da6dd65a047a07"
+     ],
+     "steps": [
+      {
+       "id": "b4fdf87d807c4de5b8da6dd65a047a07",
+       "name": "test",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+       "lastDispatchId": "89ab158dfea34435a3eb0fb6724366d0",
+       "jobIdParam": null
+      }
+     ],
+     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "jobLastDispatchId": "f7d3ed810fc748258c1a73a2199c8a2b",
+     "route": "test",
+     "isBuild": false,
+     "buildJobId": null
+    },
+    {
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "jobId": "148b2a1de0944352a3cfb3110e9f8ff1",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "85890ba675bb4298a87beee0f6af419d"
+     ],
+     "steps": [
+      {
+       "id": "85890ba675bb4298a87beee0f6af419d",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "74413d5ec9ba4b688a7add54ca586823",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "b1b40bb7bafe47249de91c825d14fea6",
+     "route": "test",
+     "isBuild": false,
+     "buildJobId": "48c3b7763886441dafd7fdcb5550116f"
+    }
+   ],
+   "testEvidence": [
+    {
+     "route": "test",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "jobId": "146f14bcf5c8479783cef08fc6ddf0f8",
+     "jobName": "test",
+     "stepIds": [
+      "b4fdf87d807c4de5b8da6dd65a047a07"
+     ],
+     "steps": [
+      {
+       "id": "b4fdf87d807c4de5b8da6dd65a047a07",
+       "name": "test",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+       "lastDispatchId": "89ab158dfea34435a3eb0fb6724366d0",
+       "jobIdParam": null
+      }
+     ],
+     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "jobLastDispatchId": "f7d3ed810fc748258c1a73a2199c8a2b",
+     "code": 200,
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "failedCases": [],
+     "empty": true
+    },
+    {
+     "route": "test",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "pipelineName": "Nightly-CI-Version-pipeline_Triton_Ascend",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "projectId": 300130,
+     "pipelineId": "9a4886d40e544cecb7da63c9597490a6",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "jobId": "148b2a1de0944352a3cfb3110e9f8ff1",
+     "jobName": "Test_Triton_Ascend",
+     "stepIds": [
+      "85890ba675bb4298a87beee0f6af419d"
+     ],
+     "steps": [
+      {
+       "id": "85890ba675bb4298a87beee0f6af419d",
+       "name": "Test_Triton_Ascend",
+       "status": "FAILED",
+       "errMsg": "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+       "lastDispatchId": "74413d5ec9ba4b688a7add54ca586823",
+       "jobIdParam": "48c3b7763886441dafd7fdcb5550116f"
+      }
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "jobLastDispatchId": "b1b40bb7bafe47249de91c825d14fea6",
+     "code": 200,
+     "summary": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "passRate": "0.00%"
+     },
+     "failedCases": [],
+     "empty": true
+    }
+   ],
+   "logEvidence": [
+    {
+     "route": "log",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "jobId": "146f14bcf5c8479783cef08fc6ddf0f8",
+     "jobName": "test",
+     "fallback": true,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}"
+     ],
+     "jobErrMsg": "步骤test执行失败，错误信息：{\"errorMessage\":\" 任务执行失败!\",\"errorCode\":\"DEV-JENKINS-10002\"}",
+     "logFile": "job_logs/97_Ascend_165_test.log",
+     "logBytes": 370,
+     "logLines": 3,
+     "download": "paging",
+     "truncated": true,
+     "excerpt": null,
+     "errorLines": [
+      "L1: [2026/12/02 18:34:57.607 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.",
+      "L2: [2026/12/02 18:34:57.608 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!"
+     ]
+    },
+    {
+     "route": "log",
+     "key": "Triton_Ascend|Ascend",
+     "pipeline": "Ascend",
+     "rn": 165,
+     "st": "12-02 17:00",
+     "rid": "95f2c4caac004b06a9016dd1982f46a1",
+     "jobId": "148b2a1de0944352a3cfb3110e9f8ff1",
+     "jobName": "Test_Triton_Ascend",
+     "fallback": true,
+     "stepErrMsgs": [
+      "{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}"
+     ],
+     "jobErrMsg": "步骤Test_Triton_Ascend执行失败，错误信息：{\"errorMessage\":\" 构建任务执行失败!\",\"errorCode\":\"DEV-CODECI-35002\"}",
+     "logFile": "job_logs/96_Ascend_165_Test_Triton_Ascend.log",
+     "logBytes": 12642,
+     "logLines": 130,
+     "download": "export",
+     "truncated": false,
+     "excerpt": null,
+     "errorLines": [
+      "L126: [2026/12/02 18:35:56.971 GMT+08:00] 2026-12-02 18:35:56 ERROR 404: Not Found.",
+      "L128: [2026/12/02 18:35:57.000 GMT+08:00] [ERROR]  : script returned exit code 8, exitMessage is: command run failed",
+      "L130: [2026/12/02 18:36:01.287 GMT+08:00] Finished: FAILURE"
+     ]
+    }
+   ],
+   "github": null,
+   "caseErrors": [],
+   "errors": [
+    {
+     "src": "step5",
+     "key": "Triton_Ascend|Ascend",
+     "rn": 165,
+     "jobName": "test",
+     "err": "export failed: create: 查询执行任务日志信息失败（已重试 3 次）"
+    }
+   ],
+   "complete": true,
+   "archiveDir": "archive/2026/2026-12/2026-12-02/Triton_Ascend/Ascend"
   }
  }
 }
