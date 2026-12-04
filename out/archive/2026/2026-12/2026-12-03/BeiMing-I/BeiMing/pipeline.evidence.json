@@ -1,0 +1,90 @@
+{
+ "schema": "pipeline-evidence/1",
+ "files": {
+  "job_logs/100_BeiMing_296_Deploy_Test_ubturbo_smap.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "3453a9c0f9c5b9e09127e40ec1e7923350da5c61",
+   "lines": [
+    "[2026/12/03 09:32:46.966 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/12/03 09:32:46.966 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/12/03 09:32:47.055 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  },
+  "job_logs/101_BeiMing_296_Deploy_Test_ubs_mem.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "d79e2beaebe794dcc139a20b2c499e5b0460082f",
+   "lines": [
+    "[2026/12/03 12:06:19.951 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/12/03 12:06:19.951 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/12/03 12:06:20.052 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  },
+  "job_logs/102_BeiMing_296_Deploy_Test_ubs-virt.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "e010501c2ff22cdabf0c9dcb446a2c7dc0702900",
+   "lines": [
+    "[2026/12/03 00:49:09.748 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/12/03 00:49:09.749 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/12/03 00:49:09.835 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  },
+  "job_logs/103_BeiMing_296_Deploy_Test_ubturbo_smap_memory_fragment.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "51fc61bd11e7f74b38c676dbb9dd684c7016bc06",
+   "lines": [
+    "[2026/12/03 00:36:54.930 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/12/03 00:36:54.931 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/12/03 00:36:55.023 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  },
+  "job_logs/105_BeiMing_296_Deploy_Test_ubs_virt_container.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "d6712ec0e47fef63b6dc8cecf29354aec33f2894",
+   "lines": [
+    "[2026/12/03 09:27:14.900 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/12/03 09:27:14.900 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/12/03 09:27:14.985 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  },
+  "job_logs/99_BeiMing_296_Deploy_Test_ubs_engine.log": {
+   "bytes": 370,
+   "lineCount": 3,
+   "eol": true,
+   "sha1": "f6342a6862fce89bc37c9b78908ae753857a343a",
+   "lines": [
+    "[2026/12/03 00:50:27.637 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : [frame] query step status with error.\r",
+    "[2026/12/03 00:50:27.637 GMT+08:00] [ERROR] [real_stage:official_devcloud_jenkins] : 错误信息: DEV-JENKINS-10002, 任务执行失败!\r",
+    "[2026/12/03 00:50:27.741 GMT+08:00] [INFO] [real_stage:official_devcloud_jenkins] : 该步骤执行完成\r"
+   ]
+  }
+ },
+ "counts": {
+  "files": 6,
+  "bytes": 2220,
+  "lines": 18
+ },
+ "_doc": {
+  "step": "step_7_archive",
+  "title": "证据原文（单文件）",
+  "source": "job_logs/ case_logs/ github_logs/ 下的原始文件逐行内嵌",
+  "criteria": "files 的键 = 相对本流水线目录的证据路径（与各步 JSON 里的引用一致）；values.lines 是原文逐行内容（1 起，行号与原文件相同）；bytes/sha1/eol 可无损还原并校验",
+  "date": "2026-12-03",
+  "component": "BeiMing-I",
+  "pipeline": "BeiMing"
+ },
+ "pathBase": "files 的键相对本流水线目录（与 pipeline.json 里 logFile/cites 的写法一致）",
+ "lineBase": 1,
+ "date": "2026-12-03",
+ "component": "BeiMing-I",
+ "pipeline": "BeiMing"
+}

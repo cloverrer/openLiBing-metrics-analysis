@@ -1,0 +1,2899 @@
+{
+ "_doc": {
+  "step": "step_7_archive",
+  "title": "流水线归档（单文件）",
+  "source": "第 1~6 步中间产物（out/work/）",
+  "criteria": "同一条流水线在同一个归档日的全部内容装进两份文件：每步正文见 steps，逐条执行记录见 records，证据原文见同目录 pipeline.evidence.json 的 files（键=相对本目录的路径，行号 1 起）",
+  "dateField": "pipelineRunEndtime",
+  "generatedAt": "2026-12-04 09:05:10",
+  "component": "SgLang",
+  "pipeline": "nightly-test-npu.yml",
+  "date": "2026-12-03",
+  "recordCount": 7
+ },
+ "schema": "pipeline/1",
+ "date": "2026-12-03",
+ "component": "SgLang",
+ "pipeline": "nightly-test-npu.yml",
+ "pipelineName": "nightly-test-npu.yml",
+ "platform": "github",
+ "key": "SgLang|nightly-test-npu.yml",
+ "dateBasis": {
+  "field": "pipelineRunEndtime",
+  "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）",
+  "value": "2026-12-03",
+  "runs": [
+   {
+    "rn": 2408,
+    "status": "FAILED",
+    "endedAt": "2026-12-03 20:54:50"
+   },
+   {
+    "rn": 2402,
+    "status": "FAILED",
+    "endedAt": "2026-12-03 18:58:11"
+   },
+   {
+    "rn": 2401,
+    "status": "FAILED",
+    "endedAt": "2026-12-03 19:24:32"
+   },
+   {
+    "rn": 2400,
+    "status": "FAILED",
+    "endedAt": "2026-12-03 18:49:19"
+   },
+   {
+    "rn": 2398,
+    "status": "FAILED",
+    "endedAt": "2026-12-03 18:12:26"
+   },
+   {
+    "rn": 2397,
+    "status": "FAILED",
+    "endedAt": "2026-12-03 11:49:45"
+   },
+   {
+    "rn": 2394,
+    "status": "FAILED",
+    "endedAt": "2026-12-03 06:12:19"
+   }
+  ]
+ },
+ "counts": {
+  "records": 7,
+  "tasks": 11,
+  "cases": 0,
+  "errorMessages": 54
+ },
+ "evidence": {
+  "files": 33,
+  "bytes": 9061504,
+  "lines": 63313,
+  "missing": [],
+  "pathBase": "证据正文在 pipeline.evidence.json 的 files，键 = 相对本目录的证据路径（与 steps/records 里 logFile / cites 的写法完全一致），行号 1 起与原文件相同",
+  "rule": "证据原文逐行内嵌（lines[] + eol + sha1 可无损还原）；只增不删：重跑不会删掉已归档的历史证据；files/bytes/lines 是本目录累积全量，不是本次新增"
+ },
+ "source": {
+  "workDir": "work",
+  "generatedAt": "2026-12-04 09:05:09",
+  "note": "由 steps/step_7_archive.py 从第 1~6 步产物逐层归档"
+ },
+ "pathBase": "steps[].正文 / records[] 均在本文件；证据正文见同目录 pipeline.evidence.json 的 files；本目录路径见 _day.json 与 _index.json",
+ "steps": {
+  "step_1_lights": {
+   "_doc": {
+    "step": "step_1_lights",
+    "title": "第 1 步 夜间统计与待分析圈定",
+    "source": "openLiBing 夜间统计看板（产品维度指标）",
+    "criteria": "默认取「前一个工作日」单日（跳过周末与法定节假日，config.date_range 留空时生效）：取 config.products 指定的开源组件在该日的版本可用度/编译成功率，比率按我们采集到的执行记录重算（归档只存数值，不存黄/绿/红）；本产品下任一指标未达 100%（或版本不可用）的流水线进入待分析集合",
+    "dateField": "统计区间（start~end，含端点）",
+    "generatedAt": "2026-12-04 09:05:10",
+    "component": "SgLang",
+    "pipeline": "nightly-test-npu.yml",
+    "date": "2026-12-03"
+   },
+   "dateRange": {
+    "start": "2026-12-03",
+    "end": "2026-12-03"
+   },
+   "product": {
+    "product": "SgLang",
+    "projectId": 300134,
+    "versionAvailabilityRate": 0.0,
+    "buildSuccessRate": null,
+    "pipelineCount": 1,
+    "badPipelineCount": 1,
+    "badPipelineCountVA": 1,
+    "badPipelineCountBS": 0,
+    "analyze": true,
+    "collectedPipelineCount": 1,
+    "rateRule": "runs",
+    "recompute": true,
+    "scheduledOnly": false,
+    "versionAvailabilityDetail": {
+     "pipelineCount": 1,
+     "sumRate": 0.0,
+     "avgRate": 0.0,
+     "workdayCount": 1,
+     "rule": "组件级 = 各流水线版本可用度之和 / 流水线条数（流水线级 = 可用日 / 该流水线有执行记录的天数；当天有运行开始或结束才算「有执行记录」，跨午夜运行的开始日也进分母；当日有 iva=true 的运行结束才算可用日；当天完全没启动、没跑过的日子不进分母；区间内无运行记录的流水线不参与均值）"
+    }
+   },
+   "pipeline": {
+    "key": "SgLang|nightly-test-npu.yml",
+    "product": "SgLang",
+    "projectId": 300134,
+    "pipelineName": "nightly-test-npu.yml",
+    "pipelineShortName": "nightly-test-npu.yml",
+    "pipelineId": "209837578",
+    "platform": "github",
+    "versionAvailabilityRate": 0,
+    "buildSuccessRate": null,
+    "dims": [
+     "va"
+    ],
+    "rateRule": "runs",
+    "recompute": true,
+    "scheduledOnly": false
+   },
+   "selection": {
+    "inBadPipelines": true,
+    "dims": [
+     "va"
+    ],
+    "rateRule": "runs",
+    "reason": "全量采集：该流水线区间内共 7 次运行（当日 7 次），其中 7 次失败/取消进入根因取证；版本可用度与编译成功率一律按全部运行逐日重算（不看板返回值）"
+   }
+  },
+  "step_2_runs": {
+   "_doc": {
+    "step": "step_2_runs",
+    "title": "第 2 步 执行记录圈定（N2）",
+    "source": "openLiBing 流水线 N2 执行列表",
+    "criteria": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）；仅保留工作日；VA 轨道=当日无 isVersionAvailable=true 的待查运行，BS 轨道=豁免日补圈的 Build* 失败运行",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-04 09:05:10",
+    "component": "SgLang",
+    "pipeline": "nightly-test-npu.yml",
+    "date": "2026-12-03"
+   },
+   "dateRange": {
+    "start": "2026-12-03",
+    "end": "2026-12-03"
+   },
+   "date": "2026-12-03",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "failedRuns": [
+    {
+     "rn": 2394,
+     "rid": "46922944377",
+     "status": "FAILED",
+     "start": "12-03 00:09",
+     "startISO": "2026-12-03T00:09:31",
+     "endISO": "2026-12-03T06:12:19",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=46922944377",
+     "dims": [
+      "va"
+     ],
+     "track": "va",
+     "ftt": null,
+     "platform": "github",
+     "ghTitle": "Nightly Test (NPU)",
+     "ghEvent": "schedule",
+     "ghRepo": "https://github.com/sgl-project/sglang.git",
+     "ghDuration": 362.8,
+     "cached": false
+    },
+    {
+     "rn": 2397,
+     "rid": "47025459613",
+     "status": "FAILED",
+     "start": "12-03 11:25",
+     "startISO": "2026-12-03T11:25:05",
+     "endISO": "2026-12-03T11:49:45",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47025459613",
+     "dims": [
+      "va"
+     ],
+     "track": "va",
+     "ftt": null,
+     "platform": "github",
+     "ghTitle": "[Test] [NPU] glm5.3-flash: Add GLM-5.3-Flash W8A8 1P1D 16P perf and accuracy cases",
+     "ghEvent": "pull_request",
+     "ghRepo": "https://github.com/sgl-project/sglang.git",
+     "ghDuration": 24.67,
+     "cached": false
+    },
+    {
+     "rn": 2398,
+     "rid": "47070013419",
+     "status": "FAILED",
+     "start": "12-03 17:07",
+     "startISO": "2026-12-03T17:07:02",
+     "endISO": "2026-12-03T18:12:26",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47070013419",
+     "dims": [
+      "va"
+     ],
+     "track": "va",
+     "ftt": null,
+     "platform": "github",
+     "ghTitle": "[Test] [NPU] glm5.3-flash: Add GLM-5.3-Flash W8A8 1P1D 16P perf and accuracy cases",
+     "ghEvent": "pull_request",
+     "ghRepo": "https://github.com/sgl-project/sglang.git",
+     "ghDuration": 65.4,
+     "cached": false
+    },
+    {
+     "rn": 2400,
+     "rid": "47089854660",
+     "status": "FAILED",
+     "start": "12-03 18:49",
+     "startISO": "2026-12-03T18:49:19",
+     "endISO": "2026-12-03T18:49:19",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47089854660",
+     "dims": [
+      "va"
+     ],
+     "track": "va",
+     "ftt": null,
+     "platform": "github",
+     "ghTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "ghEvent": "pull_request",
+     "ghRepo": "https://github.com/sgl-project/sglang.git",
+     "ghDuration": 0,
+     "cached": false
+    },
+    {
+     "rn": 2402,
+     "rid": "47091311860",
+     "status": "FAILED",
+     "start": "12-03 18:58",
+     "startISO": "2026-12-03T18:58:11",
+     "endISO": "2026-12-03T18:58:11",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47091311860",
+     "dims": [
+      "va"
+     ],
+     "track": "va",
+     "ftt": null,
+     "platform": "github",
+     "ghTitle": "[Test] [NPU] glm5.3-flash: Add GLM-5.3-Flash W8A8 1P1D 16P perf and accuracy cases",
+     "ghEvent": "pull_request",
+     "ghRepo": "https://github.com/sgl-project/sglang.git",
+     "ghDuration": 0,
+     "cached": false
+    },
+    {
+     "rn": 2401,
+     "rid": "47091267213",
+     "status": "FAILED",
+     "start": "12-03 19:00",
+     "startISO": "2026-12-03T19:00:24",
+     "endISO": "2026-12-03T19:24:32",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47091267213",
+     "dims": [
+      "va"
+     ],
+     "track": "va",
+     "ftt": null,
+     "platform": "github",
+     "ghTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "ghEvent": "pull_request",
+     "ghRepo": "https://github.com/sgl-project/sglang.git",
+     "ghDuration": 24.13,
+     "cached": false
+    },
+    {
+     "rn": 2408,
+     "rid": "47110303747",
+     "status": "FAILED",
+     "start": "12-03 20:54",
+     "startISO": "2026-12-03T20:54:50",
+     "endISO": "2026-12-03T20:54:50",
+     "detailUrl": null,
+     "openlibingUrl": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47110303747",
+     "dims": [
+      "va"
+     ],
+     "track": "va",
+     "ftt": null,
+     "platform": "github",
+     "ghTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "ghEvent": "pull_request",
+     "ghRepo": "https://github.com/sgl-project/sglang.git",
+     "ghDuration": 0,
+     "cached": false
+    }
+   ],
+   "days": {
+    "12-03": [
+     "FAILED",
+     "FAILED",
+     "FAILED",
+     "FAILED",
+     "FAILED",
+     "FAILED",
+     "FAILED"
+    ]
+   },
+   "runs": [
+    {
+     "rn": 2408,
+     "pipelineRunId": "47110303747",
+     "start": "2026-12-03 20:54:50",
+     "end": "2026-12-03 20:54:50",
+     "status": "FAILED",
+     "endedDate": "2026-12-03",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    },
+    {
+     "rn": 2402,
+     "pipelineRunId": "47091311860",
+     "start": "2026-12-03 18:58:11",
+     "end": "2026-12-03 18:58:11",
+     "status": "FAILED",
+     "endedDate": "2026-12-03",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    },
+    {
+     "rn": 2401,
+     "pipelineRunId": "47091267213",
+     "start": "2026-12-03 19:00:24",
+     "end": "2026-12-03 19:24:32",
+     "status": "FAILED",
+     "endedDate": "2026-12-03",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    },
+    {
+     "rn": 2400,
+     "pipelineRunId": "47089854660",
+     "start": "2026-12-03 18:49:19",
+     "end": "2026-12-03 18:49:19",
+     "status": "FAILED",
+     "endedDate": "2026-12-03",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    },
+    {
+     "rn": 2398,
+     "pipelineRunId": "47070013419",
+     "start": "2026-12-03 17:07:02",
+     "end": "2026-12-03 18:12:26",
+     "status": "FAILED",
+     "endedDate": "2026-12-03",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    },
+    {
+     "rn": 2397,
+     "pipelineRunId": "47025459613",
+     "start": "2026-12-03 11:25:05",
+     "end": "2026-12-03 11:49:45",
+     "status": "FAILED",
+     "endedDate": "2026-12-03",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    },
+    {
+     "rn": 2394,
+     "pipelineRunId": "46922944377",
+     "start": "2026-12-03 00:09:31",
+     "end": "2026-12-03 06:12:19",
+     "status": "FAILED",
+     "endedDate": "2026-12-03",
+     "included": true,
+     "reason": "结束时间在归档日内，纳入当日待分析（失败/取消，取证）"
+    }
+   ],
+   "runHistory": [
+    {
+     "rn": 2408,
+     "start": "2026-12-03 20:54:50",
+     "end": "2026-12-03 20:54:50",
+     "status": "FAILED",
+     "rid": "47110303747",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47110303747",
+     "bc": null,
+     "bpc": null,
+     "cpr": null,
+     "iva": false,
+     "ftt": null
+    },
+    {
+     "rn": 2402,
+     "start": "2026-12-03 18:58:11",
+     "end": "2026-12-03 18:58:11",
+     "status": "FAILED",
+     "rid": "47091311860",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47091311860",
+     "bc": null,
+     "bpc": null,
+     "cpr": null,
+     "iva": false,
+     "ftt": null
+    },
+    {
+     "rn": 2401,
+     "start": "2026-12-03 19:00:24",
+     "end": "2026-12-03 19:24:32",
+     "status": "FAILED",
+     "rid": "47091267213",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47091267213",
+     "bc": null,
+     "bpc": null,
+     "cpr": null,
+     "iva": false,
+     "ftt": null
+    },
+    {
+     "rn": 2400,
+     "start": "2026-12-03 18:49:19",
+     "end": "2026-12-03 18:49:19",
+     "status": "FAILED",
+     "rid": "47089854660",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47089854660",
+     "bc": null,
+     "bpc": null,
+     "cpr": null,
+     "iva": false,
+     "ftt": null
+    },
+    {
+     "rn": 2398,
+     "start": "2026-12-03 17:07:02",
+     "end": "2026-12-03 18:12:26",
+     "status": "FAILED",
+     "rid": "47070013419",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47070013419",
+     "bc": null,
+     "bpc": null,
+     "cpr": null,
+     "iva": false,
+     "ftt": null
+    },
+    {
+     "rn": 2397,
+     "start": "2026-12-03 11:25:05",
+     "end": "2026-12-03 11:49:45",
+     "status": "FAILED",
+     "rid": "47025459613",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47025459613",
+     "bc": null,
+     "bpc": null,
+     "cpr": null,
+     "iva": false,
+     "ftt": null
+    },
+    {
+     "rn": 2394,
+     "start": "2026-12-03 00:09:31",
+     "end": "2026-12-03 06:12:19",
+     "status": "FAILED",
+     "rid": "46922944377",
+     "url": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=46922944377",
+     "bc": null,
+     "bpc": null,
+     "cpr": null,
+     "iva": false,
+     "ftt": null
+    }
+   ],
+   "meta": {
+    "workdays": [
+     "2026-12-03"
+    ],
+    "workdayCount": 1,
+    "skippedNonWorkdayRuns": 0,
+    "skippedRunningRuns": 0,
+    "workdayNotes": [
+     "法定工作日历: timor.tech API（1 年）"
+    ],
+    "vaDayRule": "VA 日可用口径（双指标）：当天任一次运行 服务端 isVersionAvailable=true（任务构建成功且测试用例通过率 100%，casePassRate 为空/-- 视为失败）→ 当天可用；scheduledOnly 产品（config.analysis_policy.scheduled_only）先剔除全部含 PR 的运行，仅以定时任务运行（displayTitle 含 (scheduled)）判定 —— 当天有成功的定时运行才算可用，否则当天全部失败的定时运行都进入根因分析；执行记录即 N2 nightly-dashboard-detail 逐运行明细（同运行多条评估记录保留结束时间最新一条）",
+    "dashFailed": [],
+    "rule": "执行记录取自 N2 nightly-dashboard-detail 逐运行明细（不再调流水线执行历史接口），按结束时间归属统计周期与日期（跨午夜运行归到结束日，无结束时间不纳入），仅统计工作日（含法定调休补班），周末与法定假不分析；VA 轨道按 isVersionAvailable 双指标口径按天豁免，BS 轨道任务级语义补圈豁免日失败运行（dims=bs）；N2 失败的流水线无执行记录（记 dashFailed 待办）；runHistory 附编译次数/编译成功次数/失败任务类型（未失败为 null）与构建号跳转链接（github 平台流水线不计算编译成功率，bc/bpc 置 null 不展示）；缓存复用前校准运行状态（N2 状态/结束时间与缓存记录比对，重试重跑变更即重抓）"
+   },
+   "keptRuns": 7,
+   "keptFailedRuns": 7,
+   "excludedRuns": 0,
+   "note": null
+  },
+  "step_3_tasks": {
+   "_doc": {
+    "step": "step_3_tasks",
+    "title": "第 3 步 失败任务分流（T4）",
+    "source": "openLiBing 流水线运行详情（任务列表）",
+    "criteria": "仅取状态为失败的任务；UNSELECTED/CANCELED/IGNORED/INIT 跳过；含测试结果的任务走测试取证（第 4 步），其余走日志取证（第 5 步），github 平台运行改走第 5c 步",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-04 09:05:10",
+    "component": "SgLang",
+    "pipeline": "nightly-test-npu.yml",
+    "date": "2026-12-03"
+   },
+   "test": [],
+   "log": [],
+   "skipped": [],
+   "errors": [],
+   "counts": {
+    "test": 0,
+    "log": 0,
+    "skipped": 0
+   }
+  },
+  "step_4_cases": {
+   "_doc": {
+    "step": "step_4_cases",
+    "title": "第 4 步 测试用例取证（T6）",
+    "source": "openLiBing 测试报告页 + 用例日志下载",
+    "criteria": "取失败任务的失败用例、错误信息、深度学习命中行，并下载用例日志到 case_logs/",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-04 09:05:10",
+    "component": "SgLang",
+    "pipeline": "nightly-test-npu.yml",
+    "date": "2026-12-03"
+   },
+   "results": [],
+   "caseErrors": [],
+   "errors": [],
+   "counts": {
+    "tasks": 0,
+    "failedCases": 0,
+    "caseLogs": 0,
+    "caseErrors": 0
+   }
+  },
+  "step_5_logs": {
+   "_doc": {
+    "step": "step_5_logs",
+    "title": "第 5 步 任务日志取证（T5）",
+    "source": "openLiBing 任务日志导出/分页接口",
+    "criteria": "对每个失败任务导出整份日志落 job_logs/，并按关键字扫描错误行",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-04 09:05:10",
+    "component": "SgLang",
+    "pipeline": "nightly-test-npu.yml",
+    "date": "2026-12-03"
+   },
+   "results": [],
+   "errors": [],
+   "counts": {
+    "tasks": 0,
+    "logFiles": 0,
+    "errorLines": 0
+   }
+  },
+  "step_5b_subtasks": {
+   "_doc": {
+    "step": "step_5b_subtasks",
+    "title": "第 5b 步 buildflow 子任务下钻（T7）",
+    "source": "openLiBing buildflow 子任务页",
+    "criteria": "对 buildflow 任务的失败子任务逐个取真实编译报错与子任务日志",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-04 09:05:10",
+    "component": "SgLang",
+    "pipeline": "nightly-test-npu.yml",
+    "date": "2026-12-03"
+   },
+   "items": [],
+   "counts": {
+    "tasks": 0,
+    "subTasks": 0,
+    "failed": 0,
+    "logs": 0
+   }
+  },
+  "step_5c_github": {
+   "_doc": {
+    "step": "step_5c_github",
+    "title": "第 5c 步 GitHub 平台运行取证",
+    "source": "GitHub Actions API（jobs / logs / 测试结果）",
+    "criteria": "对 github 平台运行按 job 分流取日志，测试 job 解析测试结果定位到用例",
+    "dateField": "run.updated_at（等价于执行结束时间）",
+    "generatedAt": "2026-12-04 09:05:10",
+    "component": "SgLang",
+    "pipeline": "nightly-test-npu.yml",
+    "date": "2026-12-03"
+   },
+   "results": [
+    {
+     "route": "github",
+     "key": "SgLang|nightly-test-npu.yml",
+     "rn": 2394,
+     "rid": "46922944377",
+     "st": "12-03 00:09",
+     "runId": 46922944377,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "Nightly Test (NPU)",
+     "event": "schedule",
+     "status": "FAILED",
+     "duration": 362.8,
+     "runStatus": {
+      "status": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-02T22:12:19Z",
+      "attempt": 1
+     },
+     "_v": 2,
+     "mode": "zip",
+     "why": "失败 job 7 个（>5，整包一次下载更省时）",
+     "totalJobs": 28,
+     "failedJobs": [
+      {
+       "name": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+       "id": 143609483172,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+       "id": 143654563130,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+       "id": 143669132097,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+       "id": 143716274003,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test/registered/npu/accuracy/kimi_k3/test_npu_kimi_... / kimi_k3_w4a8_32p_gpqa",
+       "id": 143732534550,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix, 4, test/registered/npu/perfo... / kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix",
+       "id": 143792566420,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "check-all-jobs",
+       "id": 143827203585,
+       "steps": [
+        {
+         "name": "Generate results table",
+         "conclusion": "failure"
+        }
+       ]
+      }
+     ],
+     "cancelledJobs": [],
+     "jobs": [
+      {
+       "name": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+       "id": 143609483172,
+       "conclusion": "failure",
+       "startedAt": "2026-12-02T16:09:53Z",
+       "completedAt": "2026-12-02T18:22:42Z",
+       "logFile": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+       "logBytes": 2704630,
+       "logLines": 17752,
+       "errorLines": [
+        "L569: cat: /proc/sys/kernel/sched_migration_cost_ns: No such file or directory",
+        "L571: /__w/_temp/8198b43e-be40-47a3-bd88-c8139a724be7.sh: line 123: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L572: /__w/_temp/8198b43e-be40-47a3-bd88-c8139a724be7.sh: line 124: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L13110: [2026-12-02 16:54:55 DP3 TP3 EP3 PID5336] Scheduler hit an exception: Traceback (most recent call last):",
+        "L13152: [2026-12-02 16:54:55 DP2 TP2 EP2 PID5335] Scheduler hit an exception: Traceback (most recent call last):",
+        "L13196: Traceback (most recent call last):",
+        "L17696: ##[error]Error: failed to run script step:",
+        "L17697: ✗ exit code: 255",
+        "L17721: ##[error]Process completed with exit code 1.",
+        "L17722: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+       "id": 143654563130,
+       "conclusion": "failure",
+       "startedAt": "2026-12-02T17:57:05Z",
+       "completedAt": "2026-12-02T18:22:45Z",
+       "logFile": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+       "logBytes": 94524,
+       "logLines": 896,
+       "errorLines": [
+        "L586: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L587: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L644: Traceback (most recent call last):",
+        "L659: Traceback (most recent call last):",
+        "L686: Traceback (most recent call last):",
+        "L699: Traceback (most recent call last):",
+        "L707: ##[error]Error: failed to run script step:",
+        "L708: ✗ exit code: 1",
+        "L724: Traceback (most recent call last):",
+        "L732: ##[error]Process completed with exit code 1.",
+        "L733: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ],
+       "isTestJob": true,
+       "testResults": null
+      },
+      {
+       "name": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+       "id": 143669132097,
+       "conclusion": "failure",
+       "startedAt": "2026-12-02T18:23:09Z",
+       "completedAt": "2026-12-02T18:48:12Z",
+       "logFile": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+       "logBytes": 365276,
+       "logLines": 1607,
+       "errorLines": [
+        "L604: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L605: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L1337: Traceback (most recent call last):",
+        "L1368: Traceback (most recent call last):",
+        "L1380: Traceback (most recent call last):",
+        "L1392: Traceback (most recent call last):",
+        "L1407: Traceback (most recent call last):",
+        "L1415: ##[error]Error: failed to run script step:",
+        "L1416: ✗ exit code: 1",
+        "L1432: Traceback (most recent call last):",
+        "L1440: ##[error]Process completed with exit code 1.",
+        "L1441: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ],
+       "isTestJob": true,
+       "testResults": null
+      },
+      {
+       "name": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+       "id": 143716274003,
+       "conclusion": "failure",
+       "startedAt": "2026-12-02T19:28:24Z",
+       "completedAt": "2026-12-02T19:50:47Z",
+       "logFile": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+       "logBytes": 112467,
+       "logLines": 1069,
+       "errorLines": [
+        "L611: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L612: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L669: Traceback (most recent call last):",
+        "L691: Traceback (most recent call last):",
+        "L714: Traceback (most recent call last):",
+        "L736: Traceback (most recent call last):",
+        "L761: Traceback (most recent call last):",
+        "L784: Traceback (most recent call last):",
+        "L807: Traceback (most recent call last):",
+        "L829: Traceback (most recent call last):",
+        "L840: Traceback (most recent call last):",
+        "L852: Traceback (most recent call last):",
+        "L867: Traceback (most recent call last):",
+        "L875: ##[error]Error: failed to run script step:",
+        "L876: ✗ exit code: 1",
+        "L892: Traceback (most recent call last):",
+        "L900: ##[error]Process completed with exit code 1.",
+        "L901: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ],
+       "isTestJob": true,
+       "testResults": null
+      },
+      {
+       "name": "multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test/registered/npu/accuracy/kimi_k3/test_npu_kimi_... / kimi_k3_w4a8_32p_gpqa",
+       "id": 143732534550,
+       "conclusion": "failure",
+       "startedAt": "2026-12-02T19:51:13Z",
+       "completedAt": "2026-12-02T20:42:10Z",
+       "logFile": "github_logs/gh_46922944377/3_multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test_registered_npu_accuracy_kimi_~477515.txt",
+       "logBytes": 2537730,
+       "logLines": 18313,
+       "errorLines": [
+        "L624: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L625: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L12688: 2026-12-03 04:15:47.397485 ERROR [676-676][AccLink acc_tcp_port_util.cpp:40 BindTcpPortV4] bind ipv4 tcp port failed, port=12528, errno=98, errstr=Address already in use",
+        "L12689: 2026-12-03 04:15:47.397498 ERROR [676-676][AccLink acc_tcp_port_util.cpp:59 BindTcpPortV6] bind ipv6 tcp port failed, port=12528, errno=98, errstr=Address already in use",
+        "L17906: [2026-12-03 04:32:25] Initialization failed. warmup error: Traceback (most recent call last):",
+        "L17928: Traceback (most recent call last):",
+        "L17951: Traceback (most recent call last):",
+        "L17978: Traceback (most recent call last):",
+        "L17988: Traceback (most recent call last):",
+        "L18052: Traceback (most recent call last):",
+        "L18078: Traceback (most recent call last):",
+        "L18092: Traceback (most recent call last):",
+        "L18100: ##[error]Error: failed to run script step:",
+        "L18101: ✗ exit code: 1",
+        "L18117: Traceback (most recent call last):",
+        "L18125: ##[error]Process completed with exit code 1.",
+        "L18126: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ],
+       "isTestJob": true,
+       "testResults": null
+      },
+      {
+       "name": "multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix, 4, test/registered/npu/perfo... / kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix",
+       "id": 143792566420,
+       "conclusion": "failure",
+       "startedAt": "2026-12-02T21:19:19Z",
+       "completedAt": "2026-12-02T22:12:13Z",
+       "logFile": "github_logs/gh_46922944377/1_multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix, 4, test_reg~afd684.txt",
+       "logBytes": 1477345,
+       "logLines": 14907,
+       "errorLines": [
+        "L624: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L625: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L14636: Traceback (most recent call last):",
+        "L14670: Traceback (most recent call last):",
+        "L14682: Traceback (most recent call last):",
+        "L14694: Traceback (most recent call last):",
+        "L14708: Traceback (most recent call last):",
+        "L14716: ##[error]Error: failed to run script step:",
+        "L14717: ✗ exit code: 1",
+        "L14733: Traceback (most recent call last):",
+        "L14741: ##[error]Process completed with exit code 1.",
+        "L14742: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ],
+       "isTestJob": true,
+       "testResults": null
+      },
+      {
+       "name": "check-all-jobs",
+       "id": 143827203585,
+       "conclusion": "failure",
+       "startedAt": "2026-12-02T22:12:16Z",
+       "completedAt": "2026-12-02T22:12:18Z",
+       "logFile": "github_logs/gh_46922944377/0_check-all-jobs.txt",
+       "logBytes": 7325,
+       "logLines": 109,
+       "errorLines": [
+        "L108: ##[error]Process completed with exit code 1."
+       ],
+       "githubSteps": [
+        {
+         "name": "Generate results table",
+         "conclusion": "failure"
+        }
+       ]
+      }
+     ],
+     "missing": [],
+     "systemLogs": [
+      "github_logs/gh_46922944377/sys_check-all-jobs.txt",
+      "github_logs/gh_46922944377/sys_multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix, 4, test_reg~afd684.txt",
+      "github_logs/gh_46922944377/sys_multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1_prefill, 4, test_registered~bbd504.txt",
+      "github_logs/gh_46922944377/sys_multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test_registered_npu_accuracy_kimi_~477515.txt",
+      "github_logs/gh_46922944377/sys_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+      "github_logs/gh_46922944377/sys_multi-node-poc (glm_5_3_w8a8_1p1d_32p_in128k_out1k_prefix90_20ms, 2, 2, 1, test_~cae9bb.txt",
+      "github_logs/gh_46922944377/sys_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+      "github_logs/gh_46922944377/sys_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+      "github_logs/gh_46922944377/sys_multi-node-poc (deepseek_v4_flash_w8a8_1p1d_16p_in128k_out1k_prefix90_20ms, 1, 1~5c11ad.txt",
+      "github_logs/gh_46922944377/sys_nightly-test-4-npu-a3 _ run (0).txt",
+      "github_logs/gh_46922944377/sys_nightly-test-4-npu-a3 _ run (1).txt",
+      "github_logs/gh_46922944377/sys_nightly-acc-test-16-npu-a3 _ nightly-acc-test-16-npu-a3.txt",
+      "github_logs/gh_46922944377/sys_nightly-test-8-npu-a3 _ run (0).txt",
+      "github_logs/gh_46922944377/sys_nightly-perf-test-16-npu-a3 _ nightly-perf-test-16-npu-a3.txt",
+      "github_logs/gh_46922944377/sys_nightly-perf-test-2-npu-a3 _ nightly-perf-test-2-npu-a3.txt",
+      "github_logs/gh_46922944377/sys_nightly-perf-test-4-npu-a3 _ nightly-perf-test-4-npu-a3.txt",
+      "github_logs/gh_46922944377/sys_nightly-test-2-npu-a3 _ run (0).txt",
+      "github_logs/gh_46922944377/sys_nightly-test-1-npu-a3 _ run (0).txt",
+      "github_logs/gh_46922944377/sys_sgl-router-build-aarch64 _ Restore sgl-router.txt",
+      "github_logs/gh_46922944377/sys_nightly-test-16-npu-a3 _ run (0).txt",
+      "github_logs/gh_46922944377/sys_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+      "github_logs/gh_46922944377/sys_set-image-config.txt"
+     ],
+     "ghComplete": true,
+     "cached": false
+    },
+    {
+     "route": "github",
+     "key": "SgLang|nightly-test-npu.yml",
+     "rn": 2398,
+     "rid": "47070013419",
+     "st": "12-03 17:07",
+     "runId": 47070013419,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[Test] [NPU] glm5.3-flash: Add GLM-5.3-Flash W8A8 1P1D 16P perf and accuracy cases",
+     "event": "pull_request",
+     "status": "FAILED",
+     "duration": 65.4,
+     "runStatus": {
+      "status": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-03T10:12:26Z",
+      "attempt": 2
+     },
+     "_v": 2,
+     "mode": "perjob",
+     "why": "失败 job 3 个（≤5，逐 job 精取）",
+     "totalJobs": 21,
+     "failedJobs": [
+      {
+       "name": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+       "id": 144136674912,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+       "id": 144159778773,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "check-all-jobs",
+       "id": 144173963829,
+       "steps": [
+        {
+         "name": "Generate results table",
+         "conclusion": "failure"
+        }
+       ]
+      }
+     ],
+     "cancelledJobs": [],
+     "jobs": [
+      {
+       "name": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+       "id": 144136674912,
+       "conclusion": "failure",
+       "startedAt": "2026-12-03T09:08:00Z",
+       "completedAt": "2026-12-03T09:47:59Z",
+       "logFile": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+       "logBytes": 338128,
+       "logLines": 2453,
+       "errorLines": [
+        "L579: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L580: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L2184: Traceback (most recent call last):",
+        "L2218: Traceback (most recent call last):",
+        "L2229: Traceback (most recent call last):",
+        "L2242: Traceback (most recent call last):",
+        "L2255: Traceback (most recent call last):",
+        "L2263: ##[error]Error: failed to run script step:",
+        "L2264: ✗ exit code: 1",
+        "L2280: Traceback (most recent call last):",
+        "L2288: ##[error]Process completed with exit code 1.",
+        "L2289: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ],
+       "isTestJob": true,
+       "testResults": null
+      },
+      {
+       "name": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+       "id": 144159778773,
+       "conclusion": "failure",
+       "startedAt": "2026-12-03T09:48:26Z",
+       "completedAt": "2026-12-03T10:12:18Z",
+       "logFile": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+       "logBytes": 140402,
+       "logLines": 1049,
+       "errorLines": [
+        "L579: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L580: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L797: 2026-12-03 10:08:32,852 - ERROR - Traceback (most recent call last):",
+        "L807: 2026-12-03 10:08:32,852 - ERROR - Traceback (most recent call last):",
+        "L838: Traceback (most recent call last):",
+        "L851: Traceback (most recent call last):",
+        "L859: ##[error]Error: failed to run script step:",
+        "L860: ✗ exit code: 1",
+        "L876: Traceback (most recent call last):",
+        "L884: ##[error]Process completed with exit code 1.",
+        "L885: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ],
+       "isTestJob": true,
+       "testResults": null
+      },
+      {
+       "name": "check-all-jobs",
+       "id": 144173963829,
+       "conclusion": "failure",
+       "startedAt": "2026-12-03T10:12:21Z",
+       "completedAt": "2026-12-03T10:12:25Z",
+       "logFile": "github_logs/gh_47070013419/144173963829_check-all-jobs.txt",
+       "logBytes": 7491,
+       "logLines": 111,
+       "errorLines": [
+        "L110: ##[error]Process completed with exit code 1."
+       ],
+       "githubSteps": [
+        {
+         "name": "Generate results table",
+         "conclusion": "failure"
+        }
+       ]
+      }
+     ],
+     "missing": [],
+     "systemLogs": [],
+     "ghComplete": true,
+     "cached": false
+    },
+    {
+     "route": "github",
+     "key": "SgLang|nightly-test-npu.yml",
+     "rn": 2400,
+     "rid": "47089854660",
+     "st": "12-03 18:49",
+     "runId": 47089854660,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "event": "pull_request",
+     "status": "FAILED",
+     "duration": 0,
+     "runStatus": {
+      "status": "completed",
+      "conclusion": "action_required",
+      "updatedAt": "2026-12-03T10:49:19Z",
+      "attempt": 1
+     },
+     "_v": 2,
+     "mode": "none",
+     "why": "全部 job 成功/跳过",
+     "totalJobs": 0,
+     "failedJobs": [],
+     "cancelledJobs": [],
+     "jobs": [],
+     "missing": [],
+     "systemLogs": [],
+     "ghComplete": true,
+     "cached": false
+    },
+    {
+     "route": "github",
+     "key": "SgLang|nightly-test-npu.yml",
+     "rn": 2402,
+     "rid": "47091311860",
+     "st": "12-03 18:58",
+     "runId": 47091311860,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[Test] [NPU] glm5.3-flash: Add GLM-5.3-Flash W8A8 1P1D 16P perf and accuracy cases",
+     "event": "pull_request",
+     "status": "FAILED",
+     "duration": 0,
+     "runStatus": {
+      "status": "completed",
+      "conclusion": "action_required",
+      "updatedAt": "2026-12-03T10:58:11Z",
+      "attempt": 1
+     },
+     "_v": 2,
+     "mode": "none",
+     "why": "全部 job 成功/跳过",
+     "totalJobs": 0,
+     "failedJobs": [],
+     "cancelledJobs": [],
+     "jobs": [],
+     "missing": [],
+     "systemLogs": [],
+     "ghComplete": true,
+     "cached": false
+    },
+    {
+     "route": "github",
+     "key": "SgLang|nightly-test-npu.yml",
+     "rn": 2401,
+     "rid": "47091267213",
+     "st": "12-03 19:00",
+     "runId": 47091267213,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "event": "pull_request",
+     "status": "FAILED",
+     "duration": 24.13,
+     "runStatus": {
+      "status": "completed",
+      "conclusion": "failure",
+      "updatedAt": "2026-12-03T11:24:32Z",
+      "attempt": 2
+     },
+     "_v": 2,
+     "mode": "perjob",
+     "why": "失败 job 1 个（≤5，逐 job 精取）",
+     "totalJobs": 19,
+     "failedJobs": [
+      {
+       "name": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+       "id": 144202203604,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      }
+     ],
+     "cancelledJobs": [],
+     "jobs": [
+      {
+       "name": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+       "id": 144202203604,
+       "conclusion": "failure",
+       "startedAt": "2026-12-03T11:01:17Z",
+       "completedAt": "2026-12-03T11:24:30Z",
+       "logFile": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+       "logBytes": 1245897,
+       "logLines": 4749,
+       "errorLines": [
+        "L581: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+        "L582: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+        "L775: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L776: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L777: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L778: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L779: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L780: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L781: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L782: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L783: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L784: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L785: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L806: ValueError: Warmup failed - Please make sure benchmark arguments are correctly specified. Error: Traceback (most recent call last):",
+        "L814: Traceback (most recent call last):",
+        "L828: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L829: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L830: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L831: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L832: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+        "L835: Traceback (most recent call last):",
+        "L4211: Traceback (most recent call last):",
+        "L4364: Traceback (most recent call last):",
+        "L4445: Traceback (most recent call last):",
+        "L4473: Traceback (most recent call last):",
+        "L4485: Traceback (most recent call last):",
+        "L4496: Traceback (most recent call last):",
+        "L4522: Traceback (most recent call last):",
+        "L4534: Traceback (most recent call last):",
+        "L4549: Traceback (most recent call last):",
+        "L4557: ##[error]Error: failed to run script step:",
+        "L4558: ✗ exit code: 1",
+        "L4574: Traceback (most recent call last):",
+        "L4582: ##[error]Process completed with exit code 1.",
+        "L4583: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+       ],
+       "githubSteps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ],
+       "isTestJob": true,
+       "testResults": null
+      }
+     ],
+     "missing": [],
+     "systemLogs": [],
+     "ghComplete": true,
+     "cached": false
+    },
+    {
+     "route": "github",
+     "key": "SgLang|nightly-test-npu.yml",
+     "rn": 2408,
+     "rid": "47110303747",
+     "st": "12-03 20:54",
+     "runId": 47110303747,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "event": "pull_request",
+     "status": "FAILED",
+     "duration": 0,
+     "runStatus": {
+      "status": "completed",
+      "conclusion": "action_required",
+      "updatedAt": "2026-12-03T12:54:50Z",
+      "attempt": 1
+     },
+     "_v": 2,
+     "mode": "none",
+     "why": "全部 job 成功/跳过",
+     "totalJobs": 0,
+     "failedJobs": [],
+     "cancelledJobs": [],
+     "jobs": [],
+     "missing": [],
+     "systemLogs": [],
+     "ghComplete": true,
+     "cached": false
+    }
+   ],
+   "errors": [
+    {
+     "key": "SgLang|nightly-test-npu.yml",
+     "rn": 2397,
+     "rid": "47025459613",
+     "err": "collect: <HTTPError 502: 'Bad Gateway'>"
+    }
+   ],
+   "counts": {
+    "runs": 6,
+    "jobs": 11,
+    "missing": 0
+   }
+  },
+  "step_6_records": {
+   "_doc": {
+    "step": "step_6_records",
+    "title": "第 6 步 证据合并与执行记录",
+    "source": "第 2~5c 步归档产物",
+    "criteria": "以「一次执行」为最小单位合并任务、用例、错误信息、证据与构建编号，形成可直接展示与逐条分析的记录",
+    "dateField": "pipelineRunEndtime",
+    "generatedAt": "2026-12-04 09:05:10",
+    "component": "SgLang",
+    "pipeline": "nightly-test-npu.yml",
+    "date": "2026-12-03",
+    "recordCount": 7
+   },
+   "date": "2026-12-03",
+   "component": "SgLang",
+   "pipeline": "nightly-test-npu.yml",
+   "counts": {
+    "records": 7,
+    "tasks": 11,
+    "cases": 0,
+    "errorMessages": 54
+   },
+   "pathBase": "记录正文在本文件顶层 records[]（不再拆 records/run_<构建号>.json）",
+   "recordDoc": "单条执行记录：任务/用例/错误信息/证据/定性/置信度/构建编号（每条记录不再单独带 _doc，题头见本字段）"
+  }
+ },
+ "stepIndex": [
+  {
+   "step": "step_1_lights",
+   "bytes": 2276,
+   "title": "第 1 步 夜间统计与待分析圈定",
+   "source": "openLiBing 夜间统计看板（产品维度指标）",
+   "criteria": "默认取「前一个工作日」单日（跳过周末与法定节假日，config.date_range 留空时生效）：取 config.products 指定的开源组件在该日的版本可用度/编译成功率，比率按我们采集到的执行记录重算（归档只存数值，不存黄/绿/红）；本产品下任一指标未达 100%（或版本不可用）的流水线进入待分析集合",
+   "dateField": "统计区间（start~end，含端点）"
+  },
+  {
+   "step": "step_2_runs",
+   "bytes": 10555,
+   "title": "第 2 步 执行记录圈定（N2）",
+   "source": "openLiBing 流水线 N2 执行列表",
+   "criteria": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）；仅保留工作日；VA 轨道=当日无 isVersionAvailable=true 的待查运行，BS 轨道=豁免日补圈的 Build* 失败运行",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_3_tasks",
+   "bytes": 622,
+   "title": "第 3 步 失败任务分流（T4）",
+   "source": "openLiBing 流水线运行详情（任务列表）",
+   "criteria": "仅取状态为失败的任务；UNSELECTED/CANCELED/IGNORED/INIT 跳过；含测试结果的任务走测试取证（第 4 步），其余走日志取证（第 5 步），github 平台运行改走第 5c 步",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_4_cases",
+   "bytes": 542,
+   "title": "第 4 步 测试用例取证（T6）",
+   "source": "openLiBing 测试报告页 + 用例日志下载",
+   "criteria": "取失败任务的失败用例、错误信息、深度学习命中行，并下载用例日志到 case_logs/",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_5_logs",
+   "bytes": 478,
+   "title": "第 5 步 任务日志取证（T5）",
+   "source": "openLiBing 任务日志导出/分页接口",
+   "criteria": "对每个失败任务导出整份日志落 job_logs/，并按关键字扫描错误行",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_5b_subtasks",
+   "bytes": 471,
+   "title": "第 5b 步 buildflow 子任务下钻（T7）",
+   "source": "openLiBing buildflow 子任务页",
+   "criteria": "对 buildflow 任务的失败子任务逐个取真实编译报错与子任务日志",
+   "dateField": "pipelineRunEndtime"
+  },
+  {
+   "step": "step_5c_github",
+   "bytes": 30844,
+   "title": "第 5c 步 GitHub 平台运行取证",
+   "source": "GitHub Actions API（jobs / logs / 测试结果）",
+   "criteria": "对 github 平台运行按 job 分流取日志，测试 job 解析测试结果定位到用例",
+   "dateField": "run.updated_at（等价于执行结束时间）"
+  },
+  {
+   "step": "step_6_records",
+   "bytes": 869,
+   "title": "第 6 步 证据合并与执行记录",
+   "source": "第 2~5c 步归档产物",
+   "criteria": "以「一次执行」为最小单位合并任务、用例、错误信息、证据与构建编号，形成可直接展示与逐条分析的记录",
+   "dateField": "pipelineRunEndtime"
+  }
+ ],
+ "records": [
+  {
+   "recordId": "SgLang|nightly-test-npu.yml#2394",
+   "date": "2026-12-03",
+   "component": "SgLang",
+   "pipeline": "nightly-test-npu.yml",
+   "pipelineName": "nightly-test-npu.yml",
+   "platform": "github",
+   "buildNumber": 2394,
+   "pipelineRunId": "46922944377",
+   "status": "FAILED",
+   "failedTaskType": null,
+   "startedAt": "2026-12-03T00:09:31",
+   "endedAt": "2026-12-03T06:12:19",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-03T06:12:19",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": null,
+    "dims": [
+     "va"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=46922944377",
+    "detail": null,
+    "github": "https://github.com/sgl-project/sglang/actions/runs/46922944377"
+   },
+   "tasks": [
+    {
+     "jobName": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "logBytes": 2704630,
+     "logLines": 17752,
+     "download": "github-zip",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L569: cat: /proc/sys/kernel/sched_migration_cost_ns: No such file or directory",
+      "L571: /__w/_temp/8198b43e-be40-47a3-bd88-c8139a724be7.sh: line 123: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L572: /__w/_temp/8198b43e-be40-47a3-bd88-c8139a724be7.sh: line 124: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L13110: [2026-12-02 16:54:55 DP3 TP3 EP3 PID5336] Scheduler hit an exception: Traceback (most recent call last):",
+      "L13152: [2026-12-02 16:54:55 DP2 TP2 EP2 PID5335] Scheduler hit an exception: Traceback (most recent call last):",
+      "L13196: Traceback (most recent call last):",
+      "L17696: ##[error]Error: failed to run script step:",
+      "L17697: ✗ exit code: 255",
+      "L17721: ##[error]Process completed with exit code 1.",
+      "L17722: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 143609483172,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T16:09:53Z",
+      "completedAt": "2026-12-02T18:22:42Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     }
+    },
+    {
+     "jobName": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+     "logBytes": 94524,
+     "logLines": 896,
+     "download": "github-zip",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L586: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L587: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L644: Traceback (most recent call last):",
+      "L707: ##[error]Error: failed to run script step:",
+      "L708: ✗ exit code: 1",
+      "L732: ##[error]Process completed with exit code 1.",
+      "L733: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 143654563130,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T17:57:05Z",
+      "completedAt": "2026-12-02T18:22:45Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     },
+     "isTestJob": true,
+     "testResults": null
+    },
+    {
+     "jobName": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "logBytes": 365276,
+     "logLines": 1607,
+     "download": "github-zip",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L604: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L605: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L1337: Traceback (most recent call last):",
+      "L1415: ##[error]Error: failed to run script step:",
+      "L1416: ✗ exit code: 1",
+      "L1440: ##[error]Process completed with exit code 1.",
+      "L1441: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 143669132097,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T18:23:09Z",
+      "completedAt": "2026-12-02T18:48:12Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     },
+     "isTestJob": true,
+     "testResults": null
+    },
+    {
+     "jobName": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "logBytes": 112467,
+     "logLines": 1069,
+     "download": "github-zip",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L611: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L612: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L669: Traceback (most recent call last):",
+      "L875: ##[error]Error: failed to run script step:",
+      "L876: ✗ exit code: 1",
+      "L900: ##[error]Process completed with exit code 1.",
+      "L901: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 143716274003,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T19:28:24Z",
+      "completedAt": "2026-12-02T19:50:47Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     },
+     "isTestJob": true,
+     "testResults": null
+    },
+    {
+     "jobName": "multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test/registered/npu/accuracy/kimi_k3/test_npu_kimi_... / kimi_k3_w4a8_32p_gpqa",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_46922944377/3_multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test_registered_npu_accuracy_kimi_~477515.txt",
+     "logBytes": 2537730,
+     "logLines": 18313,
+     "download": "github-zip",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L624: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L625: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L12688: 2026-12-03 04:15:47.397485 ERROR [676-676][AccLink acc_tcp_port_util.cpp:40 BindTcpPortV4] bind ipv4 tcp port failed, port=12528, errno=98, errstr=Address already in use",
+      "L12689: 2026-12-03 04:15:47.397498 ERROR [676-676][AccLink acc_tcp_port_util.cpp:59 BindTcpPortV6] bind ipv6 tcp port failed, port=12528, errno=98, errstr=Address already in use",
+      "L17906: [2026-12-03 04:32:25] Initialization failed. warmup error: Traceback (most recent call last):",
+      "L17928: Traceback (most recent call last):",
+      "L18100: ##[error]Error: failed to run script step:",
+      "L18101: ✗ exit code: 1",
+      "L18125: ##[error]Process completed with exit code 1.",
+      "L18126: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 143732534550,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T19:51:13Z",
+      "completedAt": "2026-12-02T20:42:10Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     },
+     "isTestJob": true,
+     "testResults": null
+    },
+    {
+     "jobName": "multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix, 4, test/registered/npu/perfo... / kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_46922944377/1_multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix, 4, test_reg~afd684.txt",
+     "logBytes": 1477345,
+     "logLines": 14907,
+     "download": "github-zip",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L624: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L625: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L14636: Traceback (most recent call last):",
+      "L14716: ##[error]Error: failed to run script step:",
+      "L14717: ✗ exit code: 1",
+      "L14741: ##[error]Process completed with exit code 1.",
+      "L14742: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 143792566420,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T21:19:19Z",
+      "completedAt": "2026-12-02T22:12:13Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     },
+     "isTestJob": true,
+     "testResults": null
+    },
+    {
+     "jobName": "check-all-jobs",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_46922944377/0_check-all-jobs.txt",
+     "logBytes": 7325,
+     "logLines": 109,
+     "download": "github-zip",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L108: ##[error]Process completed with exit code 1."
+     ],
+     "githubJob": {
+      "id": 143827203585,
+      "conclusion": "failure",
+      "startedAt": "2026-12-02T22:12:16Z",
+      "completedAt": "2026-12-02T22:12:18Z",
+      "steps": [
+       {
+        "name": "Generate results table",
+        "conclusion": "failure"
+       }
+      ]
+     }
+    }
+   ],
+   "cases": [],
+   "errorMessages": [
+    {
+     "task": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "source": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "line": 569,
+     "level": "LOG",
+     "text": "cat: /proc/sys/kernel/sched_migration_cost_ns: No such file or directory"
+    },
+    {
+     "task": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "source": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "line": 571,
+     "level": "LOG",
+     "text": "/__w/_temp/8198b43e-be40-47a3-bd88-c8139a724be7.sh: line 123: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "source": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "line": 572,
+     "level": "LOG",
+     "text": "/__w/_temp/8198b43e-be40-47a3-bd88-c8139a724be7.sh: line 124: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "source": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "line": 13110,
+     "level": "LOG",
+     "text": "[2026-12-02 16:54:55 DP3 TP3 EP3 PID5336] Scheduler hit an exception: Traceback (most recent call last):"
+    },
+    {
+     "task": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "source": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "line": 17696,
+     "level": "LOG",
+     "text": "##[error]Error: failed to run script step:"
+    },
+    {
+     "task": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "source": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "line": 17697,
+     "level": "LOG",
+     "text": "✗ exit code: 255"
+    },
+    {
+     "task": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "source": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "line": 17721,
+     "level": "LOG",
+     "text": "##[error]Process completed with exit code 1."
+    },
+    {
+     "task": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+     "source": "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "line": 17722,
+     "level": "LOG",
+     "text": "##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+     "line": 586,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+     "line": 587,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+     "line": 644,
+     "level": "LOG",
+     "text": "Traceback (most recent call last):"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+     "line": 707,
+     "level": "LOG",
+     "text": "##[error]Error: failed to run script step:"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+     "line": 708,
+     "level": "LOG",
+     "text": "✗ exit code: 1"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+     "line": 732,
+     "level": "LOG",
+     "text": "##[error]Process completed with exit code 1."
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt",
+     "line": 733,
+     "level": "LOG",
+     "text": "##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "line": 604,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "line": 605,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "line": 1337,
+     "level": "LOG",
+     "text": "Traceback (most recent call last):"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "line": 1415,
+     "level": "LOG",
+     "text": "##[error]Error: failed to run script step:"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "line": 1416,
+     "level": "LOG",
+     "text": "✗ exit code: 1"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "line": 1440,
+     "level": "LOG",
+     "text": "##[error]Process completed with exit code 1."
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "line": 1441,
+     "level": "LOG",
+     "text": "##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+    },
+    {
+     "task": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+     "source": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "line": 611,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+     "source": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "line": 612,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+     "source": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "line": 669,
+     "level": "LOG",
+     "text": "Traceback (most recent call last):"
+    },
+    {
+     "task": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+     "source": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "line": 875,
+     "level": "LOG",
+     "text": "##[error]Error: failed to run script step:"
+    },
+    {
+     "task": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+     "source": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "line": 876,
+     "level": "LOG",
+     "text": "✗ exit code: 1"
+    },
+    {
+     "task": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+     "source": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "line": 900,
+     "level": "LOG",
+     "text": "##[error]Process completed with exit code 1."
+    },
+    {
+     "task": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+     "source": "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "line": 901,
+     "level": "LOG",
+     "text": "##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+    },
+    {
+     "task": "multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test/registered/npu/accuracy/kimi_k3/test_npu_kimi_... / kimi_k3_w4a8_32p_gpqa",
+     "source": "github_logs/gh_46922944377/3_multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test_registered_npu_accuracy_kimi_~477515.txt",
+     "line": 624,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory"
+    }
+   ],
+   "evidence": {
+    "files": [
+     "github_logs/gh_46922944377/0_check-all-jobs.txt",
+     "github_logs/gh_46922944377/1_multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix, 4, test_reg~afd684.txt",
+     "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "github_logs/gh_46922944377/3_multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test_registered_npu_accuracy_kimi_~477515.txt",
+     "github_logs/gh_46922944377/4_multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test_r~965b61.txt",
+     "github_logs/gh_46922944377/7_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~327148.txt",
+     "github_logs/gh_46922944377/8_multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_registe~45495f.txt"
+    ],
+    "missing": [],
+    "github": {
+     "runId": 46922944377,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "Nightly Test (NPU)",
+     "mode": "zip",
+     "totalJobs": 28,
+     "failedJobs": [
+      {
+       "name": "nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5",
+       "id": 143609483172,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc (deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/accuracy/... / deepseek_v4_flash_0731_w8a8_1p1d_16p_gpqa",
+       "id": 143654563130,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+       "id": 143669132097,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc-accuracy-odd-day (glm_5_3_w8a8_1p1d_32p_dcp_gpqa, 2, 2, 1, test/registered/npu/acc... / glm_5_3_w8a8_1p1d_32p_dcp_gpqa",
+       "id": 143716274003,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-mix-poc (kimi_k3_w4a8_32p_gpqa, 4, test/registered/npu/accuracy/kimi_k3/test_npu_kimi_... / kimi_k3_w4a8_32p_gpqa",
+       "id": 143732534550,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-mix-poc (kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix, 4, test/registered/npu/perfo... / kimi_k3_w4a8_32p_mix_in128k_out1k_decode_prefix",
+       "id": 143792566420,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "check-all-jobs",
+       "id": 143827203585,
+       "steps": [
+        {
+         "name": "Generate results table",
+         "conclusion": "failure"
+        }
+       ]
+      }
+     ],
+     "missing": [],
+     "complete": true
+    }
+   },
+   "counts": {
+    "tasks": 7,
+    "testTasks": 0,
+    "logTasks": 7,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 30,
+    "evidenceFiles": 7
+   },
+   "verdict": {
+    "category": "job_failure",
+    "text": "任务失败",
+    "confidence": 0.7,
+    "level": "中",
+    "basis": [
+     "任务 nightly-acc-test-4-npu-a5 / nightly-acc-test-4-npu-a5 日志命中 10 条错误行（非编译特征），见 github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5 _ nightly-acc-test-4-npu-a5.txt",
+     "基线 0.30",
+     "证据文件落盘 7 份 +0.25",
+     "任务日志命中错误行 +0.15"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": "AssertionError: Tensor-likes are not close!",
+    "issueType": "单元测试失败",
+    "issueDetail": "NPU 精度与性能用例断言不过，被测服务随之退出",
+    "rootCause": "失败在 nightly NPU 测试环节：4 卡精度用例对算子输出做数值比对时命中 assert_close(result.cpu(), expected, atol=4e-3, rtol=6e-3) 断言不过（多个算子报 Tensor-likes are not close），多机 mix 性能用例又出现时延高于基线（实测 34.9 未小于等于 31.0）的断言失败；用例判失败后被测 sglang 服务进程随之被终止，随后的 SIGQUIT、gloo 连接被对端关闭与 Scheduler hit an exception 都是服务退出的连带现象，本条 run 内 7 个测试 job 相继失败。主因是本次被测版本在精度与性能基线上不达标，属用例/基线校验失败。",
+    "advice": "由 SgLang 侧核对本次被测 commit 相对基线的算子精度与性能变更：精度上重点复查命中 Tensor-likes are not close 的量化与融合算子同参考实现的数值差异；性能上核对时延基线是否随版本调整，再决定是修实现还是更新合理基线。同批多个 job 同挂同一被测版本。\n\n验证方式：用同一被测版本重跑精度用例 nightly-acc-test-4-npu-a5 与 mix-poc 用例，要求精度断言全部通过、时延不再高于基线，run 内不再出现 Scheduler hit an exception。",
+    "cites": [
+     "github_logs/gh_46922944377/26_nightly-acc-test-4-npu-a5",
+     "_",
+     "nightly-acc-test-4-npu-a5.txt:L4282"
+    ],
+    "possibilities": [],
+    "keyErrorCheck": "cites 均不可核验（3 条，日志可能已清理）",
+    "updatedAt": "2026-12-04 09:17:31",
+    "firstAnalyzedAt": "2026-12-04 09:17:31",
+    "revisions": 1,
+    "source": "agent"
+   }
+  },
+  {
+   "recordId": "SgLang|nightly-test-npu.yml#2397",
+   "date": "2026-12-03",
+   "component": "SgLang",
+   "pipeline": "nightly-test-npu.yml",
+   "pipelineName": "nightly-test-npu.yml",
+   "platform": "github",
+   "buildNumber": 2397,
+   "pipelineRunId": "47025459613",
+   "status": "FAILED",
+   "failedTaskType": null,
+   "startedAt": "2026-12-03T11:25:05",
+   "endedAt": "2026-12-03T11:49:45",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-03T11:49:45",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": null,
+    "dims": [
+     "va"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47025459613",
+    "detail": null,
+    "github": null
+   },
+   "tasks": [],
+   "cases": [],
+   "errorMessages": [],
+   "evidence": {
+    "files": [],
+    "missing": [],
+    "github": null
+   },
+   "counts": {
+    "tasks": 0,
+    "testTasks": 0,
+    "logTasks": 0,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 0,
+    "evidenceFiles": 0
+   },
+   "verdict": {
+    "category": "evidence_missing",
+    "text": "证据缺失",
+    "confidence": 0.3,
+    "level": "低",
+    "basis": [
+     "该运行无 FAILED 任务证据，且运行平台未给出失败任务类型",
+     "基线 0.30"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": null,
+    "issueType": "无法判定",
+    "issueDetail": "该次运行无任务日志与失败用例可取证",
+    "rootCause": "该运行被平台判为失败，但归档里没有可读的任务日志与失败用例（无任务详情、无证据文件），运行状态也只有失败，没有可供定性的错误特征，取证止于运行状态这一层，无法判定具体故障点与责任方。",
+    "advice": "先在运行平台的本次 run 详情里核对该次失败的任务与实际报错；若平台未留存任务日志，需排查采集侧对该 run 的 job 与日志取证为何为空。\n\n验证方式：补齐该 run 的任务日志与失败用例后重跑本流程，要求能定性到具体故障；或该流水线下一次运行通过、不再进入待分析清单。",
+    "cites": [],
+    "possibilities": [],
+    "keyErrorCheck": "无 keyError",
+    "updatedAt": "2026-12-04 09:17:31",
+    "firstAnalyzedAt": "2026-12-04 09:17:31",
+    "revisions": 1,
+    "source": "agent"
+   }
+  },
+  {
+   "recordId": "SgLang|nightly-test-npu.yml#2398",
+   "date": "2026-12-03",
+   "component": "SgLang",
+   "pipeline": "nightly-test-npu.yml",
+   "pipelineName": "nightly-test-npu.yml",
+   "platform": "github",
+   "buildNumber": 2398,
+   "pipelineRunId": "47070013419",
+   "status": "FAILED",
+   "failedTaskType": null,
+   "startedAt": "2026-12-03T17:07:02",
+   "endedAt": "2026-12-03T18:12:26",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-03T18:12:26",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": null,
+    "dims": [
+     "va"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47070013419",
+    "detail": null,
+    "github": "https://github.com/sgl-project/sglang/actions/runs/47070013419"
+   },
+   "tasks": [
+    {
+     "jobName": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "logBytes": 338128,
+     "logLines": 2453,
+     "download": "github-perjob",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L579: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L580: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L2184: Traceback (most recent call last):",
+      "L2263: ##[error]Error: failed to run script step:",
+      "L2264: ✗ exit code: 1",
+      "L2288: ##[error]Process completed with exit code 1.",
+      "L2289: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 144136674912,
+      "conclusion": "failure",
+      "startedAt": "2026-12-03T09:08:00Z",
+      "completedAt": "2026-12-03T09:47:59Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     },
+     "isTestJob": true,
+     "testResults": null
+    },
+    {
+     "jobName": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "logBytes": 140402,
+     "logLines": 1049,
+     "download": "github-perjob",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L579: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L580: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L797: 2026-12-03 10:08:32,852 - ERROR - Traceback (most recent call last):",
+      "L838: Traceback (most recent call last):",
+      "L859: ##[error]Error: failed to run script step:",
+      "L860: ✗ exit code: 1",
+      "L884: ##[error]Process completed with exit code 1.",
+      "L885: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 144159778773,
+      "conclusion": "failure",
+      "startedAt": "2026-12-03T09:48:26Z",
+      "completedAt": "2026-12-03T10:12:18Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     },
+     "isTestJob": true,
+     "testResults": null
+    },
+    {
+     "jobName": "check-all-jobs",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_47070013419/144173963829_check-all-jobs.txt",
+     "logBytes": 7491,
+     "logLines": 111,
+     "download": "github-perjob",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L110: ##[error]Process completed with exit code 1."
+     ],
+     "githubJob": {
+      "id": 144173963829,
+      "conclusion": "failure",
+      "startedAt": "2026-12-03T10:12:21Z",
+      "completedAt": "2026-12-03T10:12:25Z",
+      "steps": [
+       {
+        "name": "Generate results table",
+        "conclusion": "failure"
+       }
+      ]
+     }
+    }
+   ],
+   "cases": [],
+   "errorMessages": [
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+     "source": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "line": 579,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+     "source": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "line": 580,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+     "source": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "line": 2184,
+     "level": "LOG",
+     "text": "Traceback (most recent call last):"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+     "source": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "line": 2263,
+     "level": "LOG",
+     "text": "##[error]Error: failed to run script step:"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+     "source": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "line": 2264,
+     "level": "LOG",
+     "text": "✗ exit code: 1"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+     "source": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "line": 2288,
+     "level": "LOG",
+     "text": "##[error]Process completed with exit code 1."
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+     "source": "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "line": 2289,
+     "level": "LOG",
+     "text": "##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "line": 579,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "line": 580,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "line": 797,
+     "level": "LOG",
+     "text": "2026-12-03 10:08:32,852 - ERROR - Traceback (most recent call last):"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "line": 838,
+     "level": "LOG",
+     "text": "Traceback (most recent call last):"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "line": 859,
+     "level": "LOG",
+     "text": "##[error]Error: failed to run script step:"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "line": 860,
+     "level": "LOG",
+     "text": "✗ exit code: 1"
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "line": 884,
+     "level": "LOG",
+     "text": "##[error]Process completed with exit code 1."
+    },
+    {
+     "task": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+     "source": "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "line": 885,
+     "level": "LOG",
+     "text": "##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+    },
+    {
+     "task": "check-all-jobs",
+     "source": "github_logs/gh_47070013419/144173963829_check-all-jobs.txt",
+     "line": 110,
+     "level": "LOG",
+     "text": "##[error]Process completed with exit code 1."
+    }
+   ],
+   "evidence": {
+    "files": [
+     "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "github_logs/gh_47070013419/144159778773_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test_~069d4a.txt",
+     "github_logs/gh_47070013419/144173963829_check-all-jobs.txt"
+    ],
+    "missing": [],
+    "github": {
+     "runId": 47070013419,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[Test] [NPU] glm5.3-flash: Add GLM-5.3-Flash W8A8 1P1D 16P perf and accuracy cases",
+     "mode": "perjob",
+     "totalJobs": 21,
+     "failedJobs": [
+      {
+       "name": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms",
+       "id": 144136674912,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_gpqa, 1, 1, 1, test/registered/npu/ac... / glm_5_3_flash_w8a8_1p1d_16p_gpqa",
+       "id": 144159778773,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      },
+      {
+       "name": "check-all-jobs",
+       "id": 144173963829,
+       "steps": [
+        {
+         "name": "Generate results table",
+         "conclusion": "failure"
+        }
+       ]
+      }
+     ],
+     "missing": [],
+     "complete": true
+    }
+   },
+   "counts": {
+    "tasks": 3,
+    "testTasks": 0,
+    "logTasks": 3,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 16,
+    "evidenceFiles": 3
+   },
+   "verdict": {
+    "category": "job_failure",
+    "text": "任务失败",
+    "confidence": 0.7,
+    "level": "中",
+    "basis": [
+     "任务 multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms, 1, 1, 1,... / glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix100_20ms 日志命中 7 条错误行（非编译特征），见 github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests (glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt",
+     "基线 0.30",
+     "证据文件落盘 3 份 +0.25",
+     "任务日志命中错误行 +0.15"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": "Exception: The test result was FAILED!",
+    "issueType": "单元测试失败",
+    "issueDetail": "多机性能用例连续两次未过，判用例失败",
+    "rootCause": "失败在 nightly 多机性能测试环节：multi-node-poc-specified-tests 拉起 glm_5_3 系列性能用例后，用例连续两次尝试仍未通过，测试框架逐 pod 监控日志后抛出 The test result was FAILED 判定失败；本条 run 内 3 个测试 job（两条性能用例加 check-all-jobs）一并失败。证据止于测试结果这一层（未见更细的断言原文），但从「连续 attempt 2 仍失败」看，更像该性能用例在当前被测版本上确定不达标。",
+    "advice": "由 SgLang 侧用同一被测版本单独复跑 glm_5_3 性能用例，确认是性能不达标还是运行环境波动；若每次都失败，核对本次版本的性能改动与用例基线后修正实现或基线。\n\n验证方式：重跑该 run 的性能用例，要求两次尝试内通过、不再出现 The test result was FAILED。",
+    "cites": [
+     "github_logs/gh_47070013419/144136674912_multi-node-poc-specified-tests",
+     "(glm_5_3_flash_w8a8_1p1d_16p_in128k_out1k_prefix1~cec8bd.txt:L2261"
+    ],
+    "possibilities": [],
+    "keyErrorCheck": "cites 均不可核验（2 条，日志可能已清理）",
+    "updatedAt": "2026-12-04 09:17:31",
+    "firstAnalyzedAt": "2026-12-04 09:17:31",
+    "revisions": 1,
+    "source": "agent"
+   }
+  },
+  {
+   "recordId": "SgLang|nightly-test-npu.yml#2400",
+   "date": "2026-12-03",
+   "component": "SgLang",
+   "pipeline": "nightly-test-npu.yml",
+   "pipelineName": "nightly-test-npu.yml",
+   "platform": "github",
+   "buildNumber": 2400,
+   "pipelineRunId": "47089854660",
+   "status": "FAILED",
+   "failedTaskType": null,
+   "startedAt": "2026-12-03T18:49:19",
+   "endedAt": "2026-12-03T18:49:19",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-03T18:49:19",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": null,
+    "dims": [
+     "va"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47089854660",
+    "detail": null,
+    "github": "https://github.com/sgl-project/sglang/actions/runs/47089854660"
+   },
+   "tasks": [],
+   "cases": [],
+   "errorMessages": [],
+   "evidence": {
+    "files": [],
+    "missing": [],
+    "github": {
+     "runId": 47089854660,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "mode": "none",
+     "totalJobs": 0,
+     "failedJobs": [],
+     "missing": [],
+     "complete": true
+    }
+   },
+   "counts": {
+    "tasks": 0,
+    "testTasks": 0,
+    "logTasks": 0,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 0,
+    "evidenceFiles": 0
+   },
+   "verdict": {
+    "category": "evidence_missing",
+    "text": "证据缺失",
+    "confidence": 0.3,
+    "level": "低",
+    "basis": [
+     "该运行无 FAILED 任务证据，且运行平台未给出失败任务类型",
+     "基线 0.30"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": null,
+    "issueType": "无法判定",
+    "issueDetail": "该次运行无任务日志与失败用例可取证",
+    "rootCause": "该运行被平台判为失败，但归档里没有可读的任务日志与失败用例（无任务详情、无证据文件），运行状态也只有失败，没有可供定性的错误特征，取证止于运行状态这一层，无法判定具体故障点与责任方。",
+    "advice": "先在运行平台的本次 run 详情里核对该次失败的任务与实际报错；若平台未留存任务日志，需排查采集侧对该 run 的 job 与日志取证为何为空。\n\n验证方式：补齐该 run 的任务日志与失败用例后重跑本流程，要求能定性到具体故障；或该流水线下一次运行通过、不再进入待分析清单。",
+    "cites": [],
+    "possibilities": [],
+    "keyErrorCheck": "无 keyError",
+    "updatedAt": "2026-12-04 09:17:31",
+    "firstAnalyzedAt": "2026-12-04 09:17:31",
+    "revisions": 1,
+    "source": "agent"
+   }
+  },
+  {
+   "recordId": "SgLang|nightly-test-npu.yml#2401",
+   "date": "2026-12-03",
+   "component": "SgLang",
+   "pipeline": "nightly-test-npu.yml",
+   "pipelineName": "nightly-test-npu.yml",
+   "platform": "github",
+   "buildNumber": 2401,
+   "pipelineRunId": "47091267213",
+   "status": "FAILED",
+   "failedTaskType": null,
+   "startedAt": "2026-12-03T19:00:24",
+   "endedAt": "2026-12-03T19:24:32",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-03T19:24:32",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": null,
+    "dims": [
+     "va"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47091267213",
+    "detail": null,
+    "github": "https://github.com/sgl-project/sglang/actions/runs/47091267213"
+   },
+   "tasks": [
+    {
+     "jobName": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "type": "log",
+     "platform": "github",
+     "logFile": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "logBytes": 1245897,
+     "logLines": 4749,
+     "download": "github-perjob",
+     "truncated": false,
+     "stepErrMsgs": [],
+     "jobErrMsg": null,
+     "errorLines": [
+      "L581: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory",
+      "L582: /root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory",
+      "L775: output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess",
+      "L806: ValueError: Warmup failed - Please make sure benchmark arguments are correctly specified. Error: Traceback (most recent call last):",
+      "L814: Traceback (most recent call last):",
+      "L4557: ##[error]Error: failed to run script step:",
+      "L4558: ✗ exit code: 1",
+      "L4582: ##[error]Process completed with exit code 1.",
+      "L4583: ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+     ],
+     "githubJob": {
+      "id": 144202203604,
+      "conclusion": "failure",
+      "startedAt": "2026-12-03T11:01:17Z",
+      "completedAt": "2026-12-03T11:24:30Z",
+      "steps": [
+       {
+        "name": "Run test",
+        "conclusion": "failure"
+       }
+      ]
+     },
+     "isTestJob": true,
+     "testResults": null
+    }
+   ],
+   "cases": [],
+   "errorMessages": [
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "line": 581,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 171: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/customize/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "line": 582,
+     "level": "LOG",
+     "text": "/root/sglang/python/sglang/test/ascend/e2e/run_npu_testcase.sh: line 172: /usr/local/Ascend/ascend-toolkit/latest/opp/vendors/custom_transformer/bin/set_env.bash: No such file or directory"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "line": 775,
+     "level": "LOG",
+     "text": "output.error='Traceback (most recent call last):\\n  File \"/usr/local/python3.12.15/lib/python3.12/site-packages/aiohttp/client_proto.py\", line 145, in connection_lost\\n    uncompleted = self._parser.feed_eof()\\n                  ^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"aiohttp/_http_parser.pyx\", line 620, in aiohttp._http_parser.HttpParser.feed_eof\\naiohttp.http_exceptions.TransferEncodingError: 400, mess"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "line": 806,
+     "level": "LOG",
+     "text": "ValueError: Warmup failed - Please make sure benchmark arguments are correctly specified. Error: Traceback (most recent call last):"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "line": 4557,
+     "level": "LOG",
+     "text": "##[error]Error: failed to run script step:"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "line": 4558,
+     "level": "LOG",
+     "text": "✗ exit code: 1"
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "line": 4582,
+     "level": "LOG",
+     "text": "##[error]Process completed with exit code 1."
+    },
+    {
+     "task": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "source": "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "line": 4583,
+     "level": "LOG",
+     "text": "##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator."
+    }
+   ],
+   "evidence": {
+    "files": [
+     "github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt"
+    ],
+    "missing": [],
+    "github": {
+     "runId": 47091267213,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "mode": "perjob",
+     "totalJobs": 19,
+     "failedJobs": [
+      {
+       "name": "multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+       "id": 144202203604,
+       "steps": [
+        {
+         "name": "Run test",
+         "conclusion": "failure"
+        }
+       ]
+      }
+     ],
+     "missing": [],
+     "complete": true
+    }
+   },
+   "counts": {
+    "tasks": 1,
+    "testTasks": 0,
+    "logTasks": 1,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 8,
+    "evidenceFiles": 1
+   },
+   "verdict": {
+    "category": "job_failure",
+    "text": "任务失败",
+    "confidence": 0.7,
+    "level": "中",
+    "basis": [
+     "任务 multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test/registered/npu/accuracy/de... / deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa 日志命中 9 条错误行（非编译特征），见 github_logs/gh_47091267213/144202203604_multi-node-poc (deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa, 2, 2, 1, test_registere~e37fe4.txt",
+     "基线 0.30",
+     "证据文件落盘 1 份 +0.25",
+     "任务日志命中错误行 +0.15"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": "ValueError: Warmup failed - Please make sure benchmark arguments are correctly specified.",
+    "issueType": "单元测试失败",
+    "issueDetail": "性能用例预热期与被测服务连接中断，未跑通",
+    "rootCause": "失败在 nightly 多机性能测试的预热阶段：benchmark 向被测 sglang 服务发起 16 路预热请求时与服务端的连接被关闭（底层为 aiohttp 的 connection_lost），benchmark 侧随即抛出 Warmup failed 判定用例失败——即被测服务在预热期已不可用或已退出，用例根本没跑到正式计时与断言环节，须由 SgLang 侧定位服务在预热阶段退出的原因。",
+    "advice": "由 SgLang 侧用同一被测版本手工拉起被测服务并复现预热流程，抓服务端日志确认其退出原因（疑似预热阶段服务崩溃或被终止）；确认后再定位是版本缺陷还是运行环境问题。\n\n验证方式：重跑该性能用例，要求预热 16 路请求全部成功、用例进入正式计时并产出指标，run 不再报 Warmup failed。",
+    "cites": [
+     "github_logs/gh_47091267213/144202203604_multi-node-poc",
+     "(deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa",
+     "2",
+     "2",
+     "1",
+     "test_registere~e37fe4.txt:L806"
+    ],
+    "possibilities": [],
+    "keyErrorCheck": "cites 均不可核验（6 条，日志可能已清理）",
+    "updatedAt": "2026-12-04 09:17:31",
+    "firstAnalyzedAt": "2026-12-04 09:17:31",
+    "revisions": 1,
+    "source": "agent"
+   }
+  },
+  {
+   "recordId": "SgLang|nightly-test-npu.yml#2402",
+   "date": "2026-12-03",
+   "component": "SgLang",
+   "pipeline": "nightly-test-npu.yml",
+   "pipelineName": "nightly-test-npu.yml",
+   "platform": "github",
+   "buildNumber": 2402,
+   "pipelineRunId": "47091311860",
+   "status": "FAILED",
+   "failedTaskType": null,
+   "startedAt": "2026-12-03T18:58:11",
+   "endedAt": "2026-12-03T18:58:11",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-03T18:58:11",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": null,
+    "dims": [
+     "va"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47091311860",
+    "detail": null,
+    "github": "https://github.com/sgl-project/sglang/actions/runs/47091311860"
+   },
+   "tasks": [],
+   "cases": [],
+   "errorMessages": [],
+   "evidence": {
+    "files": [],
+    "missing": [],
+    "github": {
+     "runId": 47091311860,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[Test] [NPU] glm5.3-flash: Add GLM-5.3-Flash W8A8 1P1D 16P perf and accuracy cases",
+     "mode": "none",
+     "totalJobs": 0,
+     "failedJobs": [],
+     "missing": [],
+     "complete": true
+    }
+   },
+   "counts": {
+    "tasks": 0,
+    "testTasks": 0,
+    "logTasks": 0,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 0,
+    "evidenceFiles": 0
+   },
+   "verdict": {
+    "category": "evidence_missing",
+    "text": "证据缺失",
+    "confidence": 0.3,
+    "level": "低",
+    "basis": [
+     "该运行无 FAILED 任务证据，且运行平台未给出失败任务类型",
+     "基线 0.30"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": null,
+    "issueType": "无法判定",
+    "issueDetail": "该次运行无任务日志与失败用例可取证",
+    "rootCause": "该运行被平台判为失败，但归档里没有可读的任务日志与失败用例（无任务详情、无证据文件），运行状态也只有失败，没有可供定性的错误特征，取证止于运行状态这一层，无法判定具体故障点与责任方。",
+    "advice": "先在运行平台的本次 run 详情里核对该次失败的任务与实际报错；若平台未留存任务日志，需排查采集侧对该 run 的 job 与日志取证为何为空。\n\n验证方式：补齐该 run 的任务日志与失败用例后重跑本流程，要求能定性到具体故障；或该流水线下一次运行通过、不再进入待分析清单。",
+    "cites": [],
+    "possibilities": [],
+    "keyErrorCheck": "无 keyError",
+    "updatedAt": "2026-12-04 09:17:31",
+    "firstAnalyzedAt": "2026-12-04 09:17:31",
+    "revisions": 1,
+    "source": "agent"
+   }
+  },
+  {
+   "recordId": "SgLang|nightly-test-npu.yml#2408",
+   "date": "2026-12-03",
+   "component": "SgLang",
+   "pipeline": "nightly-test-npu.yml",
+   "pipelineName": "nightly-test-npu.yml",
+   "platform": "github",
+   "buildNumber": 2408,
+   "pipelineRunId": "47110303747",
+   "status": "FAILED",
+   "failedTaskType": null,
+   "startedAt": "2026-12-03T20:54:50",
+   "endedAt": "2026-12-03T20:54:50",
+   "dateBasis": {
+    "field": "pipelineRunEndtime",
+    "value": "2026-12-03T20:54:50",
+    "rule": "按执行结束时间归属日期（结束时间在 [start 00:00:00, end 23:59:59] 内的执行计入该日期）"
+   },
+   "light": {
+    "vaRate": 0,
+    "bsRate": null,
+    "dims": [
+     "va"
+    ],
+    "track": "va",
+    "affects": [
+     "va"
+    ]
+   },
+   "links": {
+    "openlibing": "https://www.openlibing.com/apps/pipelineDetail?pipelineId=209837578&projectId=300134&pipelineRunId=47110303747",
+    "detail": null,
+    "github": "https://github.com/sgl-project/sglang/actions/runs/47110303747"
+   },
+   "tasks": [],
+   "cases": [],
+   "errorMessages": [],
+   "evidence": {
+    "files": [],
+    "missing": [],
+    "github": {
+     "runId": 47110303747,
+     "repo": "sgl-project/sglang",
+     "displayTitle": "[CI][NPU] Update test_npu_deepseek_v4_pro_0813_w4a8_1p1d_32p_gpqa.py",
+     "mode": "none",
+     "totalJobs": 0,
+     "failedJobs": [],
+     "missing": [],
+     "complete": true
+    }
+   },
+   "counts": {
+    "tasks": 0,
+    "testTasks": 0,
+    "logTasks": 0,
+    "buildTasks": 0,
+    "cases": 0,
+    "errorMessages": 0,
+    "evidenceFiles": 0
+   },
+   "verdict": {
+    "category": "evidence_missing",
+    "text": "证据缺失",
+    "confidence": 0.3,
+    "level": "低",
+    "basis": [
+     "该运行无 FAILED 任务证据，且运行平台未给出失败任务类型",
+     "基线 0.30"
+    ]
+   },
+   "suggestions": [],
+   "analysis": {
+    "status": "done",
+    "keyError": null,
+    "issueType": "无法判定",
+    "issueDetail": "该次运行无任务日志与失败用例可取证",
+    "rootCause": "该运行被平台判为失败，但归档里没有可读的任务日志与失败用例（无任务详情、无证据文件），运行状态也只有失败，没有可供定性的错误特征，取证止于运行状态这一层，无法判定具体故障点与责任方。",
+    "advice": "先在运行平台的本次 run 详情里核对该次失败的任务与实际报错；若平台未留存任务日志，需排查采集侧对该 run 的 job 与日志取证为何为空。\n\n验证方式：补齐该 run 的任务日志与失败用例后重跑本流程，要求能定性到具体故障；或该流水线下一次运行通过、不再进入待分析清单。",
+    "cites": [],
+    "possibilities": [],
+    "keyErrorCheck": "无 keyError",
+    "updatedAt": "2026-12-04 09:17:31",
+    "firstAnalyzedAt": "2026-12-04 09:17:31",
+    "revisions": 1,
+    "source": "agent"
+   }
+  }
+ ]
+}
